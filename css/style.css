@@ -620,6 +620,15 @@ body {
   letter-spacing: 0.05em;
 }
 
+.entry-sub-tagline {
+  font-size: 0.88rem;
+  color: var(--cyan);
+  opacity: 0.95;
+  letter-spacing: 0.03em;
+  margin-top: 0.45rem;
+  font-family: var(--font-body);
+}
+
 .entry-visual-col {
   position: relative;
   display: flex;
@@ -1407,6 +1416,81 @@ body {
   color: var(--text-primary);
 }
 
+/* Metrics Grid for Nanoparticle & Specs */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: rgba(0, 200, 255, 0.04);
+  border: 1px solid rgba(0, 200, 255, 0.15);
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+}
+
+.metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+/* Prominent Live Site Button & Project Placeholder Boxes */
+.btn-view-live {
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+  color: #ffffff;
+  border: 1px solid var(--cyan);
+  padding: 0.6rem 1.25rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.2);
+  transition: all 0.25s ease;
+}
+
+.btn-view-live:hover {
+  background: var(--cyan);
+  color: #040914;
+  box-shadow: 0 0 25px var(--cyan-glow);
+  transform: translateY(-1px);
+}
+
+.project-placeholder-box {
+  background: rgba(245, 158, 11, 0.06);
+  border: 1px dashed rgba(245, 158, 11, 0.35);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
 /* ==========================================================================
    ACT 04 — THE HUMAN (Purple Luminous Tone)
    ========================================================================== */
@@ -2186,6 +2270,42 @@ body {
   line-height: 1.45;
 }
 
+.earlier-work-entry {
+  opacity: 0.95;
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+  padding-left: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.resume-skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.resume-skill-group {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.skill-group-title {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  margin-right: 0.4rem;
+}
+
+.skill-group-items {
+  color: #e2e8f0;
+}
+
+.skill-project-tag {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
 .resume-download-bar {
   display: flex;
   justify-content: center;
@@ -2375,5 +2495,62 @@ body {
   .explorer-footer {
     flex-direction: column;
     gap: 1rem;
+  }
+}
+
+/* ==========================================================================
+   KEYBOARD ACCESSIBILITY & VISIBLE FOCUS STATES
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--cyan) !important;
+  outline-offset: 3px !important;
+}
+
+.nav-act:focus-visible,
+.nav-brand:focus-visible,
+.audio-btn:focus-visible,
+.menu-toggle:focus-visible,
+.project-tab-btn:focus-visible,
+.identity-card:focus-visible,
+.btn-featured-primary:focus-visible,
+.btn-featured-secondary:focus-visible,
+.btn-view-live:focus-visible,
+.btn-pill:focus-visible,
+.category-pill:focus-visible,
+.modal-close-btn:focus-visible,
+.btn-resume-action:focus-visible,
+.btn-back-to-top:focus-visible,
+.scroll-hint-btn:focus-visible,
+.book-spine:focus-visible {
+  outline: 2px solid var(--cyan) !important;
+  outline-offset: 3px !important;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal-item {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .pulse-ring,
+  .shimmer-dot,
+  .traveling-beam,
+  .flight-arc {
+    animation: none !important;
   }
 }

@@ -208,11 +208,11 @@
   const identityProfiles = {
     'engineer': {
       title: 'Engineer',
-      tagline: 'Architecting resilient systems from silicon to the cloud',
+      tagline: 'Embedded systems, edge AI and frontend',
       icon: '♾️',
       content: `
         <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem;">
-          Engineering to me is the disciplined translation of curiosity into high-leverage reality. Whether designing distributed edge networks that survive severe packet-loss (such as the <strong>ASON Protocol</strong>) or synthesizing nanoscale crystalline structures for environmental purification, I find immense beauty in systems that are resilient, scalable, and mathematically rigorous.
+          Engineering to me is the disciplined translation of curiosity into high-leverage reality. Whether developing on-device ambient intelligence with TinyML (such as <strong>ARIA</strong>), creating responsive client web platforms, or synthesizing plant-based nanomaterials for resistive sensing, I focus on building systems that solve tangible problems cleanly and reliably.
         </p>
         <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); padding: 1rem; border-radius: 8px;">
           <h5 style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan); text-transform: uppercase; margin-bottom: 0.5rem;">Core Tenet</h5>

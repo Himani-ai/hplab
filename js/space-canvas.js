@@ -159,10 +159,25 @@
     }
   }
 
+  // Prefers-reduced-motion detection
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   // Animation Loop
   let animationId;
   function animate(time) {
     ctx.clearRect(0, 0, width, height);
+
+    if (prefersReducedMotion.matches) {
+      // Draw static stars without rapid twinkling or movement
+      for (const star of stars) {
+        star.draw(ctx, 0, 0);
+      }
+      // Re-check periodically at low frame rate instead of continuous animation loop
+      setTimeout(() => {
+        animationId = requestAnimationFrame(animate);
+      }, 500);
+      return;
+    }
 
     // Smooth mouse parallax lerp
     mouse.x += (mouse.targetX - mouse.x) * 0.05;

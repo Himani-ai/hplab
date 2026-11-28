@@ -313,7 +313,7 @@
     `
   };
 
-  // Concise 1-2 line data records
+  // Concise data records with real depth and metrics
   const projectsData = {
     'tio2': {
       id: 'tio2',
@@ -324,56 +324,54 @@
       desc: '"Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, synthesized using a natural, plant-based approach."',
       problem: 'Conventional humidity sensors rely on synthetic industrial precursors and lack sustainable synthesis routes.',
       solution: 'TiO₂ nanoparticles derived via Tulsi leaf extract hydrothermal calcination in a silver-decorated polypyrrole matrix.',
-      impact: 'Characterized via XRD/SEM/FTIR at NCQTAM-2026 (REVA Univ); demonstrated rapid kinetics now moving to sensing circuits.',
+      impact: 'Characterized via XRD/SEM/FTIR at NCQTAM-2026 (REVA Univ); demonstrated rapid kinetics now moving to working sensing circuits.',
+      metrics: {
+        crystallite: '18nm crystallite',
+        responseTime: '[TODO: response time]',
+        humidityRange: '[TODO: humidity range tested]',
+        sensitivity: '[TODO: sensitivity]'
+      },
       tech: ['Tulsi Leaf Extract', 'Ag/PPy–TiO₂', 'XRD & SEM', 'FTIR Analysis', 'Resistive Humidity Sensing']
     },
     'ason': {
       id: 'ason',
       number: '02',
       title: 'ASON: Adaptive Self-Healing OS Network',
-      category: 'Systems · Networking · Patent Pending',
+      // Reminder: Use "Patent Pending" only if an application has actually been filed with the patent office.
+      category: 'Systems · Networking · [TODO: "Provisional application filed" or "Patent filed" or "In preparation"]',
       statusClass: 'badge-patent',
       desc: '"A research-grade system prototype unifying operating system and network awareness into a single autonomous fabric capable of observing and sustaining its own condition."',
       problem: 'Traditional systems require manual intervention when OS or network faults occur — recovery is slow and reactive.',
       solution: 'Unifies operating system and network awareness into an autonomous fabric capable of observing and sustaining its own condition.',
-      impact: 'Patent pending. Research-grade system prototype with full implementation details withheld under ongoing patent preparation.',
-      tech: ['Autonomous Fabric', 'OS & Network Awareness', 'Self-Healing', 'Fault Recovery', 'System Prototype']
+      impact: '[TODO: "Provisional application filed" or "Patent filed" or "In preparation"]. Research-grade system prototype with autonomous fault detection; high-level architecture with implementation details withheld under active patent preparation.',
+      tech: ['Autonomous Fabric', 'OS & Network Awareness', 'Self-Healing Topology', 'Fault Recovery', 'System Prototype']
     },
     'aria': {
       id: 'aria',
       number: '03',
       title: 'ARIA: Ambient Room Intelligence Assistant',
-      category: 'TinyML · IoT · Edge AI',
+      category: 'TinyML · IoT · In progress - capstone',
       statusClass: 'badge-progress',
       desc: '"A general-purpose ambient intelligence device that learns what \'normal\' looks like in any environment — and flags it when something changes."',
       problem: 'Most smart sensors read one variable in isolation and rely on high-latency, privacy-invasive cloud processing.',
-      solution: 'General-purpose ambient intelligence device learning environmental baselines with on-device TinyML inference.',
-      impact: 'Multi-sensor fusion (temp, humidity, air quality, sound, motion, light) running on-device with zero cloud dependency.',
+      solution: 'Multi-sensor fusion (temperature, humidity, air quality, sound, motion, light) with on-device TinyML inference for ambient anomaly detection.',
+      impact: 'Learns environmental baselines with inference running entirely on-device with zero cloud dependency. In progress - capstone.',
+      hardwareSpecs: '[TODO: hardware used, model type, accuracy/latency]',
       tech: ['TinyML', 'Edge AI', 'Multi-Sensor Fusion', 'Google Colab', 'On-Device Inference']
-    },
-    'ai-chatbot': {
-      id: 'ai-chatbot',
-      number: '04',
-      title: 'AI Student Feedback Chatbot',
-      category: 'AI · CBSE Capstone · 12th Standard',
-      statusClass: 'badge-live',
-      desc: '"An AI-powered chatbot that engages students right after class to assess understanding — and helps teachers see what actually landed."',
-      problem: 'Teachers often have no immediate way to know whether a lesson was understood before the next class begins.',
-      solution: 'Conversational AI engaging students right after class with automated quizzes to assess concept understanding.',
-      impact: 'Provided immediate feedback on teaching efficacy; formative hands-on foundation in real ML workflows before college.',
-      tech: ['Conversational AI', 'Assessment Workflows', 'Model Evaluation', 'CBSE Capstone']
     },
     'pictournic': {
       id: 'pictournic',
-      number: '05',
+      number: '04',
       title: 'Pictournic: Travel & Creative Portal',
       category: 'Web Development · Live · Production',
       statusClass: 'badge-live',
       desc: '"A real client website — designed and built from scratch for an inspirational travel company, blending storytelling, navigation, and modern web craft."',
-      problem: 'The travel company had no functioning digital presence after a previous attempt dragged on for nearly two years.',
-      solution: 'Complete travel portal featuring an interactive India map, 3D destination globe, and recommendation engine.',
-      impact: 'Live in production at pictournic.com, continuously iterating branding and visual polish based on client feedback.',
-      tech: ['HTML / CSS / MERN', 'Interactive India Map', 'Destination Globe', 'Travel Recommendation', 'Live at pictournic.com']
+      problem: 'The company had no functioning digital presence — a previous attempt at building their website had dragged on for nearly two years without a usable result.',
+      solution: 'Designed and developed a complete travel portal from scratch — featuring an interactive India map, destination globe, month/domestic-international travel recommendation tools, and live inquiry flows.',
+      impact: 'Live in production at pictournic.com. Continuously iterating branding, visual polish, and responsive navigation based on real client feedback.',
+      liveUrl: 'https://pictournic.com',
+      mediaPlaceholder: '[TODO: screenshot or GitHub link]',
+      tech: ['Interactive India Map', '3D Destination Globe', 'Recommendation Engine', 'Live Inquiry Flow', 'HTML5 / CSS3 / JavaScript']
     }
   };
 
@@ -442,6 +440,92 @@
     statusBadge.textContent = data.category;
     statusBadge.className = 'badge-status ' + data.statusClass;
 
+    // Render Metrics Row (TiO2)
+    const metricsGrid = document.getElementById('featured-metrics-grid');
+    if (metricsGrid) {
+      if (data.metrics) {
+        metricsGrid.style.display = 'grid';
+        metricsGrid.innerHTML = `
+          <div class="metric-item">
+            <span class="metric-label">Crystallite Size</span>
+            <span class="metric-value">${data.metrics.crystallite}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Response Time</span>
+            <span class="metric-value">${data.metrics.responseTime}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Humidity Range</span>
+            <span class="metric-value">${data.metrics.humidityRange}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Sensitivity</span>
+            <span class="metric-value">${data.metrics.sensitivity}</span>
+          </div>
+        `;
+      } else {
+        metricsGrid.style.display = 'none';
+        metricsGrid.innerHTML = '';
+      }
+    }
+
+    // Render Project-Specific Extra Content (Placeholders, Specs)
+    const extraContent = document.getElementById('featured-extra-content');
+    if (extraContent) {
+      extraContent.innerHTML = '';
+      if (data.hardwareSpecs) {
+        extraContent.innerHTML = `
+          <div class="project-placeholder-box">
+            <span>⚙️ Specs & Status:</span>
+            <code>${data.hardwareSpecs}</code>
+          </div>
+        `;
+      } else if (data.mediaPlaceholder) {
+        extraContent.innerHTML = `
+          <div class="project-placeholder-box">
+            <span>🔗 Media:</span>
+            <code>${data.mediaPlaceholder}</code>
+          </div>
+        `;
+      }
+    }
+
+    // Render Dynamic Action Buttons (including prominent "View live site" for Pictournic)
+    const actionsContainer = document.getElementById('featured-actions-container');
+    if (actionsContainer) {
+      if (data.liveUrl) {
+        actionsContainer.innerHTML = `
+          <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-live">
+            <span>VIEW LIVE SITE</span>
+            <span>↗</span>
+          </a>
+          <button class="btn-featured-primary" id="btn-open-project-details">
+            <span>DEEP DIVE SPEC</span>
+            <span>↗</span>
+          </button>
+          <a href="#act-05" class="btn-featured-secondary" id="btn-featured-secondary">
+            <span>INQUIRE / COLLABORATE</span>
+            <span>→</span>
+          </a>
+        `;
+      } else {
+        actionsContainer.innerHTML = `
+          <button class="btn-featured-primary" id="btn-open-project-details">
+            <span>DEEP DIVE SPEC</span>
+            <span>↗</span>
+          </button>
+          <a href="#act-05" class="btn-featured-secondary" id="btn-featured-secondary">
+            <span>INQUIRE / COLLABORATE</span>
+            <span>→</span>
+          </a>
+        `;
+      }
+      const newBtn = document.getElementById('btn-open-project-details');
+      if (newBtn) {
+        newBtn.addEventListener('click', () => openProjectModal(currentActiveId));
+      }
+    }
+
     // Render Tech Stack Badges
     techStackEl.innerHTML = '';
     data.tech.forEach(t => {
@@ -485,8 +569,52 @@
           <div class="breakdown-item item-impact">
             <span class="breakdown-label">Impact</span>
             <p class="breakdown-text">${data.impact}</p>
+
+            ${data.metrics ? `
+              <div class="metrics-grid">
+                <div class="metric-item">
+                  <span class="metric-label">Crystallite Size</span>
+                  <span class="metric-value">${data.metrics.crystallite}</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Response Time</span>
+                  <span class="metric-value">${data.metrics.responseTime}</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Humidity Range</span>
+                  <span class="metric-value">${data.metrics.humidityRange}</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Sensitivity</span>
+                  <span class="metric-value">${data.metrics.sensitivity}</span>
+                </div>
+              </div>
+            ` : ''}
+
+            ${data.hardwareSpecs ? `
+              <div class="project-placeholder-box">
+                <span>⚙️ Architecture & Specs:</span>
+                <code>${data.hardwareSpecs}</code>
+              </div>
+            ` : ''}
+
+            ${data.mediaPlaceholder ? `
+              <div class="project-placeholder-box">
+                <span>🔗 Media:</span>
+                <code>${data.mediaPlaceholder}</code>
+              </div>
+            ` : ''}
           </div>
         </div>
+
+        ${data.liveUrl ? `
+          <div>
+            <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-live">
+              <span>VIEW LIVE SITE</span>
+              <span>↗</span>
+            </a>
+          </div>
+        ` : ''}
 
         <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
           ${data.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
@@ -525,12 +653,27 @@
                 <p class="breakdown-text" style="font-size: 0.82rem;">${p.impact}</p>
               </div>
             </div>
+
+            ${p.liveUrl ? `
+              <div style="margin-top: 0.25rem;">
+                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-live" onclick="event.stopPropagation()">
+                  <span>VIEW LIVE SITE</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            ` : ''}
             
             <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
               ${p.tech.map(t => `<span class="tech-tag" style="font-size: 0.7rem;">${t}</span>`).join('')}
             </div>
           </div>
         `).join('')}
+
+        <!-- Earlier Work Entry -->
+        <div class="earlier-work-entry" style="padding: 1.25rem; background: rgba(255,255,255,0.02); border-radius: 8px;">
+          <h5 style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan); text-transform: uppercase; margin-bottom: 0.4rem;">Earlier Work · 12th Standard CBSE Capstone</h5>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">AI Student Feedback Chatbot — built a post-class conversational quiz tool to probe concept retention and give teachers immediate feedback on lesson clarity.</p>
+        </div>
       </div>
     `;
 
@@ -587,6 +730,20 @@
           modal.setAttribute('aria-hidden', 'true');
         }
       });
+    }
+  });
+
+  // Keyboard accessibility: Escape key closes modals
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (projectModal && projectModal.classList.contains('open')) {
+        projectModal.classList.remove('open');
+        projectModal.setAttribute('aria-hidden', 'true');
+      }
+      if (allProjectsModal && allProjectsModal.classList.contains('open')) {
+        allProjectsModal.classList.remove('open');
+        allProjectsModal.setAttribute('aria-hidden', 'true');
+      }
     }
   });
 

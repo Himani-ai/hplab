@@ -1,0 +1,595 @@
+/**
+ * Projects Manager & Interactive Lab Showcase
+ * Custom SVG vector visualizations for each project, 1-2 line concise text,
+ * cyan/purple/green border accents, and interactive modal dialogs.
+ */
+(function () {
+  // Custom SVG Visualizations for each project
+  const projectVisuals = {
+    'tio2': `
+      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="tio2-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#00c8ff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow-blur-tio2" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+        <circle cx="250" cy="170" r="135" fill="url(#tio2-glow)" />
+        <!-- Hexagonal Lattice Honeycomb -->
+        <g stroke="rgba(0, 200, 255, 0.22)" stroke-width="1.2">
+          <polygon points="250,110 295,135 295,185 250,210 205,185 205,135" fill="rgba(0, 200, 255, 0.05)" />
+          <polygon points="250,50 295,75 295,125 250,150 205,125 205,75" stroke-dasharray="4 3" opacity="0.6" />
+          <polygon points="340,110 385,135 385,185 340,210 295,185 295,135" fill="rgba(0, 200, 255, 0.03)" />
+          <polygon points="160,110 205,135 205,185 160,210 115,185 115,135" fill="rgba(0, 200, 255, 0.03)" />
+          <polygon points="250,170 295,195 295,245 250,270 205,245 205,195" stroke-dasharray="4 3" opacity="0.6" />
+          <polygon points="340,170 385,195 385,245 340,270 295,245 295,195" opacity="0.5" />
+          <polygon points="160,170 205,195 205,245 160,270 115,245 115,195" opacity="0.5" />
+        </g>
+        <!-- Tulsi Organic Chelation Rings -->
+        <circle cx="250" cy="170" r="85" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1" stroke-dasharray="6 5" fill="none" class="pulse-ring" />
+        <circle cx="250" cy="170" r="115" stroke="rgba(0, 200, 255, 0.25)" stroke-width="1" stroke-dasharray="4 4" fill="none" />
+        <!-- Bond Lines -->
+        <g stroke="#38bdf8" stroke-width="1.8">
+          <line x1="250" y1="110" x2="250" y2="170" />
+          <line x1="250" y1="170" x2="295" y2="185" />
+          <line x1="250" y1="170" x2="205" y2="185" />
+          <line x1="295" y1="135" x2="250" y2="170" />
+          <line x1="205" y1="135" x2="250" y2="170" />
+        </g>
+        <!-- Lattice Atoms -->
+        <circle cx="250" cy="170" r="9" fill="#ffffff" filter="url(#glow-blur-tio2)" />
+        <circle cx="250" cy="170" r="5" fill="#00c8ff" />
+        <circle cx="250" cy="110" r="6" fill="#ffffff" />
+        <circle cx="295" cy="135" r="5" fill="#38bdf8" />
+        <circle cx="295" cy="185" r="5" fill="#38bdf8" />
+        <circle cx="250" cy="210" r="6" fill="#ffffff" />
+        <circle cx="205" cy="185" r="5" fill="#38bdf8" />
+        <circle cx="205" cy="135" r="5" fill="#38bdf8" />
+        <!-- Silver Surface Decoration Dots -->
+        <circle cx="230" cy="130" r="3.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
+        <circle cx="275" cy="145" r="3" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
+        <circle cx="240" cy="195" r="3.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
+        <circle cx="280" cy="205" r="3" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
+        <circle cx="215" cy="165" r="3.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
+        <!-- Watermark -->
+        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">ANATASE TiO₂ LATTICE · [101] PLANE · Ag/PPy MATRIX</text>
+        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">18nm CRYSTALLITE</text>
+      </svg>
+    `,
+    'ason': `
+      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="ason-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.35"/>
+            <stop offset="70%" stop-color="#00c8ff" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow-blur-ason" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+        <!-- Background Ambient Glow -->
+        <circle cx="250" cy="155" r="130" fill="url(#ason-glow)" />
+
+        <!-- Outer Radar & Topology Range Rings (Vertically Centered at 155) -->
+        <circle cx="250" cy="155" r="115" stroke="rgba(0, 200, 255, 0.12)" stroke-width="1" stroke-dasharray="3 3" />
+        <circle cx="250" cy="155" r="95" stroke="rgba(0, 200, 255, 0.2)" stroke-width="0.8" />
+        <circle cx="250" cy="155" r="48" stroke="rgba(0, 200, 255, 0.3)" stroke-width="1" stroke-dasharray="4 4" class="pulse-ring" />
+
+        <!-- Outer Mesh Perimeter Connections (5 Satellites) -->
+        <g stroke="rgba(0, 200, 255, 0.3)" stroke-width="1.2">
+          <line x1="250" y1="60" x2="340" y2="126" />
+          <line x1="340" y1="126" x2="306" y2="232" />
+          <line x1="306" y1="232" x2="194" y2="232" />
+          <line x1="194" y1="232" x2="160" y2="126" />
+          <line x1="160" y1="126" x2="250" y2="60" />
+        </g>
+
+        <!-- Redundant Self-Healing Cross Links -->
+        <line x1="160" y1="126" x2="340" y2="126" stroke="#00c8ff" stroke-width="1.6" stroke-dasharray="6 4" class="traveling-beam" />
+        <line x1="194" y1="232" x2="340" y2="126" stroke="rgba(0, 200, 255, 0.2)" stroke-dasharray="4 4" />
+        <line x1="306" y1="232" x2="160" y2="126" stroke="rgba(0, 200, 255, 0.2)" stroke-dasharray="4 4" />
+
+        <!-- Primary Spokes from Core Controller (250, 155) -->
+        <g stroke="#38bdf8" stroke-width="1.8">
+          <line x1="250" y1="155" x2="250" y2="60" />
+          <line x1="250" y1="155" x2="340" y2="126" />
+          <line x1="250" y1="155" x2="306" y2="232" />
+          <line x1="250" y1="155" x2="194" y2="232" />
+          <line x1="250" y1="155" x2="160" y2="126" />
+        </g>
+
+        <!-- Dynamic Shimmering Packet Indicators -->
+        <circle cx="250" cy="108" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
+        <circle cx="295" cy="140" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
+        <circle cx="278" cy="193" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
+        <circle cx="222" cy="193" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
+        <circle cx="205" cy="140" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
+
+        <!-- 5 Satellite Nodes (Balanced Cyan Geometry) -->
+        <!-- Node 1: Top (250, 60) -->
+        <circle cx="250" cy="60" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
+        <circle cx="250" cy="60" r="4.5" fill="#ffffff" />
+        <text x="250" y="44" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" text-anchor="middle" letter-spacing="1">NODE-01</text>
+
+        <!-- Node 2: Top-Right (340, 126) -->
+        <circle cx="340" cy="126" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
+        <circle cx="340" cy="126" r="4.5" fill="#ffffff" />
+        <text x="355" y="130" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" letter-spacing="1">NODE-02</text>
+
+        <!-- Node 3: Bottom-Right (306, 232) -->
+        <circle cx="306" cy="232" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
+        <circle cx="306" cy="232" r="4.5" fill="#ffffff" />
+        <text x="320" y="244" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" letter-spacing="1">NODE-03</text>
+
+        <!-- Node 4: Bottom-Left (194, 232) -->
+        <circle cx="194" cy="232" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
+        <circle cx="194" cy="232" r="4.5" fill="#ffffff" />
+        <text x="180" y="244" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" text-anchor="end" letter-spacing="1">NODE-04</text>
+
+        <!-- Node 5: Top-Left (160, 126) -->
+        <circle cx="160" cy="126" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
+        <circle cx="160" cy="126" r="4.5" fill="#ffffff" />
+        <text x="145" y="130" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" text-anchor="end" letter-spacing="1">NODE-05</text>
+
+        <!-- Central Controller Core (250, 155) -->
+        <circle cx="250" cy="155" r="16" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.5" />
+        <circle cx="250" cy="155" r="9" fill="#ffffff" />
+        <circle cx="250" cy="155" r="5" fill="#00c8ff" />
+        <text x="250" y="180" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#ffffff" font-weight="600" text-anchor="middle" letter-spacing="1">CORE CONTROLLER</text>
+
+        <!-- Technical Label Below -->
+        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">FAULT DETECTION · SELF-DIAGNOSIS · AUTONOMOUS RECOVERY</text>
+        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">DISTRIBUTED MESH</text>
+      </svg>
+    `,
+    'aria': `
+      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="aria-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.32"/>
+            <stop offset="70%" stop-color="#00c8ff" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow-blur-aria" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+        <!-- Background Ambient Glow -->
+        <circle cx="250" cy="155" r="135" fill="url(#aria-glow)"/>
+
+        <!-- Concentric Radiating Sensor Waves (Centered at 250, 155) -->
+        <circle cx="250" cy="155" r="26" stroke="#00c8ff" stroke-width="1.8" opacity="0.9" class="pulse-ring" />
+        <circle cx="250" cy="155" r="52" stroke="#38bdf8" stroke-width="1.5" opacity="0.75" />
+        <circle cx="250" cy="155" r="80" stroke="rgba(0, 200, 255, 0.5)" stroke-width="1.2" stroke-dasharray="5 4" />
+        <circle cx="250" cy="155" r="108" stroke="rgba(0, 200, 255, 0.35)" stroke-width="1.1" stroke-dasharray="6 5" />
+        <circle cx="250" cy="155" r="132" stroke="rgba(0, 200, 255, 0.18)" stroke-width="0.9" stroke-dasharray="3 4" />
+
+        <!-- Sensor Grid Crosshairs & Radar Rays -->
+        <line x1="100" y1="155" x2="400" y2="155" stroke="rgba(0, 200, 255, 0.2)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="250" y1="25" x2="250" y2="285" stroke="rgba(0, 200, 255, 0.2)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="165" y1="70" x2="335" y2="240" stroke="rgba(0, 200, 255, 0.12)" stroke-width="0.8" stroke-dasharray="4 4"/>
+        <line x1="165" y1="240" x2="335" y2="70" stroke="rgba(0, 200, 255, 0.12)" stroke-width="0.8" stroke-dasharray="4 4"/>
+
+        <!-- Shimmering Wave Resonance Dots -->
+        <circle cx="250" cy="103" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
+        <circle cx="302" cy="155" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
+        <circle cx="250" cy="207" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
+        <circle cx="198" cy="155" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
+
+        <!-- 6 Multi-Sensor Radial Nodes (Symmetric, Cyan Theme) -->
+        <!-- Sensor 1: TEMP (250, 47) -->
+        <circle cx="250" cy="47" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
+        <circle cx="250" cy="47" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
+        <text x="250" y="30" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="middle" letter-spacing="1">TEMP</text>
+
+        <!-- Sensor 2: HUM (330, 85) -->
+        <circle cx="330" cy="85" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
+        <circle cx="330" cy="85" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
+        <text x="348" y="88" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" letter-spacing="1">HUM</text>
+
+        <!-- Sensor 3: AIR (330, 225) -->
+        <circle cx="330" cy="225" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
+        <circle cx="330" cy="225" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
+        <text x="348" y="228" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" letter-spacing="1">AIR</text>
+
+        <!-- Sensor 4: MOT (250, 263) -->
+        <circle cx="250" cy="263" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
+        <circle cx="250" cy="263" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
+        <text x="250" y="284" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="middle" letter-spacing="1">MOTION</text>
+
+        <!-- Sensor 5: MIC (170, 225) -->
+        <circle cx="170" cy="225" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
+        <circle cx="170" cy="225" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
+        <text x="152" y="228" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="end" letter-spacing="1">SOUND</text>
+
+        <!-- Sensor 6: LUX (170, 85) -->
+        <circle cx="170" cy="85" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
+        <circle cx="170" cy="85" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
+        <text x="152" y="88" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="end" letter-spacing="1">LUX</text>
+
+        <!-- Central Ambient Intelligence Core (250, 155) -->
+        <circle cx="250" cy="155" r="16" fill="#00c8ff" filter="url(#glow-blur-aria)" opacity="0.45" />
+        <circle cx="250" cy="155" r="8" fill="#ffffff" />
+        <circle cx="250" cy="155" r="4.5" fill="#00c8ff" />
+        <text x="250" y="178" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#ffffff" font-weight="600" text-anchor="middle" letter-spacing="1">TINYML INFERENCE</text>
+
+        <!-- Technical Label Below -->
+        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">MULTI-SENSOR FUSION · EDGE INFERENCE · TINYML</text>
+        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">ON-DEVICE HARMONICS</text>
+      </svg>
+    `,
+    'ai-chatbot': `
+      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="chat-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="chat-blur">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="250" cy="170" r="130" fill="url(#chat-glow)"/>
+        <!-- Directed Flow Lines -->
+        <path d="M120 120 L200 120 L250 170" stroke="rgba(0, 200, 255, 0.45)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <path d="M250 170 L300 120 L380 120" stroke="rgba(168, 85, 247, 0.45)" stroke-width="1.5"/>
+        <path d="M250 170 L250 240" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <!-- Left: Lesson Prompt Bubble -->
+        <rect x="50" y="95" width="130" height="50" rx="10" fill="rgba(15, 23, 42, 0.85)" stroke="rgba(0, 200, 255, 0.4)" stroke-width="1.2"/>
+        <circle cx="70" cy="120" r="10" fill="rgba(0, 200, 255, 0.15)"/>
+        <text x="70" y="124" font-family="'Inter', sans-serif" font-size="11" fill="#00c8ff" text-anchor="middle">💬</text>
+        <text x="90" y="116" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#f8fafc" font-weight="600">CLASS SESSION</text>
+        <text x="90" y="130" font-family="'Inter', sans-serif" font-size="7.5" fill="#94a3b8">Lesson Complete</text>
+        <!-- Center: AI Assessment / Parser Node -->
+        <rect x="195" y="145" width="110" height="52" rx="12" fill="rgba(20, 26, 45, 0.95)" stroke="#00c8ff" stroke-width="1.5" filter="url(#chat-blur)"/>
+        <text x="250" y="168" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00c8ff" font-weight="bold" text-anchor="middle">AI EVALUATOR</text>
+        <text x="250" y="184" font-family="'Inter', sans-serif" font-size="8" fill="#e2e8f0" text-anchor="middle">Adaptive Quiz Logic</text>
+        <!-- Right: Student Socratic Quiz Bubble -->
+        <rect x="320" y="95" width="135" height="50" rx="10" fill="rgba(25, 18, 40, 0.85)" stroke="rgba(168, 85, 247, 0.5)" stroke-width="1.2"/>
+        <circle cx="340" cy="120" r="10" fill="rgba(168, 85, 247, 0.2)"/>
+        <text x="340" y="124" font-family="'Inter', sans-serif" font-size="11" fill="#c084fc" text-anchor="middle">⚡</text>
+        <text x="360" y="116" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#f8fafc" font-weight="600">STUDENT QUIZ</text>
+        <text x="360" y="130" font-family="'Inter', sans-serif" font-size="7.5" fill="#cbd5e1">Immediate Probe</text>
+        <!-- Bottom: Teacher Insights Node -->
+        <rect x="180" y="240" width="140" height="46" rx="10" fill="rgba(10, 26, 20, 0.85)" stroke="rgba(16, 185, 129, 0.5)" stroke-width="1.2"/>
+        <circle cx="202" cy="263" r="10" fill="rgba(16, 185, 129, 0.2)"/>
+        <text x="202" y="267" font-family="'Inter', sans-serif" font-size="10" fill="#34d399" text-anchor="middle">✓</text>
+        <text x="222" y="259" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#f8fafc" font-weight="600">TEACHER INSIGHTS</text>
+        <text x="222" y="273" font-family="'Inter', sans-serif" font-size="7.5" fill="#a7f3d0">Concept Clarity Metrics</text>
+        <!-- Watermark -->
+        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.7)" letter-spacing="1.5">CONVERSATION FLOW · IMMEDIATE ASSESSMENT</text>
+        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(16, 185, 129, 0.8)" text-anchor="end" letter-spacing="1">CBSE CAPSTONE</text>
+      </svg>
+    `,
+    'pictournic': `
+      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="globe-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.25"/>
+            <stop offset="80%" stop-color="#a855f7" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="globe-blur">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="250" cy="170" r="130" fill="url(#globe-glow)"/>
+        <!-- Globe Wireframe Lines -->
+        <circle cx="250" cy="170" r="105" stroke="rgba(0, 200, 255, 0.4)" stroke-width="1.5"/>
+        <ellipse cx="250" cy="170" rx="105" ry="45" stroke="rgba(0, 200, 255, 0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+        <ellipse cx="250" cy="170" rx="45" ry="105" stroke="rgba(0, 200, 255, 0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="145" y1="170" x2="355" y2="170" stroke="rgba(0, 200, 255, 0.3)" stroke-width="1"/>
+        <line x1="250" y1="65" x2="250" y2="275" stroke="rgba(0, 200, 255, 0.3)" stroke-width="1"/>
+        <!-- Flight Route Arc -->
+        <path d="M200 180 Q250 85 305 155" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4" class="flight-arc"/>
+        <!-- Waypoints -->
+        <circle cx="200" cy="180" r="4.5" fill="#f8fafc" filter="url(#globe-blur)"/>
+        <circle cx="200" cy="180" r="9" stroke="#00c8ff" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle cx="305" cy="155" r="5" fill="#ec4899" filter="url(#globe-blur)"/>
+        <circle cx="305" cy="155" r="10" stroke="#ec4899" stroke-width="1" class="pulse-ring"/>
+        <!-- Map Pin -->
+        <g transform="translate(297, 130)">
+          <path d="M8 0C3.6 0 0 3.6 0 8C0 14 8 20 8 20C8 20 16 14 16 8C16 3.6 12.4 0 8 0ZM8 11C6.3 11 5 9.7 5 8C5 6.3 6.3 5 8 5C9.7 5 11 6.3 11 8Z" fill="#a855f7"/>
+        </g>
+        <!-- Compass Points -->
+        <circle cx="250" cy="170" r="125" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1"/>
+        <circle cx="250" cy="45" r="2" fill="#00c8ff"/>
+        <circle cx="250" cy="295" r="2" fill="#00c8ff"/>
+        <circle cx="125" cy="170" r="2" fill="#00c8ff"/>
+        <circle cx="375" cy="170" r="2" fill="#00c8ff"/>
+        <!-- Watermark -->
+        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.8)" letter-spacing="1.5">3D GLOBE & SPATIAL ITINERARY MAP</text>
+        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(168, 85, 247, 0.8)" text-anchor="end" letter-spacing="1">PICTOURNIC.COM</text>
+      </svg>
+    `
+  };
+
+  // Concise 1-2 line data records
+  const projectsData = {
+    'tio2': {
+      id: 'tio2',
+      number: '01',
+      title: 'TiO₂ Nanoparticle Research',
+      category: 'Material Science · Green Synthesis',
+      statusClass: 'badge-live',
+      desc: '"Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, synthesized using a natural, plant-based approach."',
+      problem: 'Conventional humidity sensors rely on synthetic industrial precursors and lack sustainable synthesis routes.',
+      solution: 'TiO₂ nanoparticles derived via Tulsi leaf extract hydrothermal calcination in a silver-decorated polypyrrole matrix.',
+      impact: 'Characterized via XRD/SEM/FTIR at NCQTAM-2026 (REVA Univ); demonstrated rapid kinetics now moving to sensing circuits.',
+      tech: ['Tulsi Leaf Extract', 'Ag/PPy–TiO₂', 'XRD & SEM', 'FTIR Analysis', 'Resistive Humidity Sensing']
+    },
+    'ason': {
+      id: 'ason',
+      number: '02',
+      title: 'ASON: Adaptive Self-Healing OS Network',
+      category: 'Systems · Networking · Patent Pending',
+      statusClass: 'badge-patent',
+      desc: '"A research-grade system prototype unifying operating system and network awareness into a single autonomous fabric capable of observing and sustaining its own condition."',
+      problem: 'Traditional systems require manual intervention when OS or network faults occur — recovery is slow and reactive.',
+      solution: 'Unifies operating system and network awareness into an autonomous fabric capable of observing and sustaining its own condition.',
+      impact: 'Patent pending. Research-grade system prototype with full implementation details withheld under ongoing patent preparation.',
+      tech: ['Autonomous Fabric', 'OS & Network Awareness', 'Self-Healing', 'Fault Recovery', 'System Prototype']
+    },
+    'aria': {
+      id: 'aria',
+      number: '03',
+      title: 'ARIA: Ambient Room Intelligence Assistant',
+      category: 'TinyML · IoT · Edge AI',
+      statusClass: 'badge-progress',
+      desc: '"A general-purpose ambient intelligence device that learns what \'normal\' looks like in any environment — and flags it when something changes."',
+      problem: 'Most smart sensors read one variable in isolation and rely on high-latency, privacy-invasive cloud processing.',
+      solution: 'General-purpose ambient intelligence device learning environmental baselines with on-device TinyML inference.',
+      impact: 'Multi-sensor fusion (temp, humidity, air quality, sound, motion, light) running on-device with zero cloud dependency.',
+      tech: ['TinyML', 'Edge AI', 'Multi-Sensor Fusion', 'Google Colab', 'On-Device Inference']
+    },
+    'ai-chatbot': {
+      id: 'ai-chatbot',
+      number: '04',
+      title: 'AI Student Feedback Chatbot',
+      category: 'AI · CBSE Capstone · 12th Standard',
+      statusClass: 'badge-live',
+      desc: '"An AI-powered chatbot that engages students right after class to assess understanding — and helps teachers see what actually landed."',
+      problem: 'Teachers often have no immediate way to know whether a lesson was understood before the next class begins.',
+      solution: 'Conversational AI engaging students right after class with automated quizzes to assess concept understanding.',
+      impact: 'Provided immediate feedback on teaching efficacy; formative hands-on foundation in real ML workflows before college.',
+      tech: ['Conversational AI', 'Assessment Workflows', 'Model Evaluation', 'CBSE Capstone']
+    },
+    'pictournic': {
+      id: 'pictournic',
+      number: '05',
+      title: 'Pictournic: Travel & Creative Portal',
+      category: 'Web Development · Live · Production',
+      statusClass: 'badge-live',
+      desc: '"A real client website — designed and built from scratch for an inspirational travel company, blending storytelling, navigation, and modern web craft."',
+      problem: 'The travel company had no functioning digital presence after a previous attempt dragged on for nearly two years.',
+      solution: 'Complete travel portal featuring an interactive India map, 3D destination globe, and recommendation engine.',
+      impact: 'Live in production at pictournic.com, continuously iterating branding and visual polish based on client feedback.',
+      tech: ['HTML / CSS / MERN', 'Interactive India Map', 'Destination Globe', 'Travel Recommendation', 'Live at pictournic.com']
+    }
+  };
+
+  // DOM Elements
+  const tabButtons = document.querySelectorAll('.project-tab-btn');
+  const visualContainer = document.getElementById('featured-visual-container');
+  const statusBadge = document.getElementById('featured-status-badge');
+  const titleEl = document.getElementById('featured-title');
+  const categoryEl = document.getElementById('featured-category');
+  const descEl = document.getElementById('featured-desc');
+  const problemEl = document.getElementById('featured-problem');
+  const solutionEl = document.getElementById('featured-solution');
+  const impactEl = document.getElementById('featured-impact');
+  const techStackEl = document.getElementById('featured-tech-stack');
+
+  // Modal Elements
+  const projectModal = document.getElementById('project-modal');
+  const modalProjectClose = document.getElementById('modal-project-close');
+  const modalProjectTitle = document.getElementById('modal-project-title');
+  const modalProjectBadge = document.getElementById('modal-project-badge');
+  const modalProjectBody = document.getElementById('modal-project-body');
+  const btnOpenDetails = document.getElementById('btn-open-project-details');
+
+  const allProjectsModal = document.getElementById('all-projects-modal');
+  const btnViewAll = document.getElementById('btn-view-all-projects');
+  const modalAllProjectsClose = document.getElementById('modal-all-projects-close');
+  const modalAllProjectsBody = document.getElementById('modal-all-projects-body');
+
+  let currentActiveId = 'tio2';
+
+  function updateFeaturedCard(projectId) {
+    const data = projectsData[projectId];
+    if (!data) return;
+
+    currentActiveId = projectId;
+
+    // Update active tab styling
+    tabButtons.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.projectId === projectId);
+    });
+
+    // Content fade animation
+    const container = document.getElementById('featured-project-container');
+    if (container) {
+      container.style.opacity = '0.75';
+      container.style.transform = 'translateY(4px)';
+      setTimeout(() => {
+        container.style.opacity = '1';
+        container.style.transform = 'translateY(0)';
+      }, 140);
+    }
+
+    // Inject Custom SVG Vector Visual
+    if (visualContainer && projectVisuals[projectId]) {
+      visualContainer.innerHTML = projectVisuals[projectId];
+    }
+
+    // Update textual contents (max 2 lines each)
+    titleEl.textContent = `${data.number} — ${data.title}`;
+    categoryEl.textContent = data.category;
+    descEl.textContent = data.desc;
+    problemEl.textContent = data.problem;
+    solutionEl.textContent = data.solution;
+    impactEl.textContent = data.impact;
+
+    statusBadge.textContent = data.category;
+    statusBadge.className = 'badge-status ' + data.statusClass;
+
+    // Render Tech Stack Badges
+    techStackEl.innerHTML = '';
+    data.tech.forEach(t => {
+      const tag = document.createElement('span');
+      tag.className = 'tech-tag';
+      tag.textContent = t;
+      techStackEl.appendChild(tag);
+    });
+  }
+
+  // Open Detailed Project Modal
+  function openProjectModal(projectId) {
+    const data = projectsData[projectId];
+    if (!data) return;
+
+    modalProjectTitle.textContent = `${data.number} — ${data.title}`;
+    modalProjectBadge.textContent = data.category;
+    modalProjectBadge.className = 'modal-badge ' + data.statusClass;
+
+    modalProjectBody.innerHTML = `
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="visual-canvas-frame" style="max-height: 280px; width: 100%;">
+          ${projectVisuals[projectId] || ''}
+        </div>
+
+        <div style="padding-left: 0.25rem;">
+          <p style="font-size: 0.95rem; font-style: italic; color: #94a3b8; line-height: 1.5;">${data.desc}</p>
+        </div>
+
+        <div class="breakdown-grid" style="gap: 24px;">
+          <div class="breakdown-item item-problem">
+            <span class="breakdown-label">The Problem</span>
+            <p class="breakdown-text">${data.problem}</p>
+          </div>
+
+          <div class="breakdown-item item-solution">
+            <span class="breakdown-label">Solution</span>
+            <p class="breakdown-text">${data.solution}</p>
+          </div>
+
+          <div class="breakdown-item item-impact">
+            <span class="breakdown-label">Impact</span>
+            <p class="breakdown-text">${data.impact}</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+          ${data.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+        </div>
+      </div>
+    `;
+
+    projectModal.classList.add('open');
+    projectModal.setAttribute('aria-hidden', 'false');
+  }
+
+  // Open All Projects Modal
+  function openAllProjectsModal() {
+    modalAllProjectsBody.innerHTML = `
+      <div style="display: grid; grid-template-columns: 1fr; gap: 1.75rem;">
+        ${Object.values(projectsData).map(p => `
+          <div class="contact-card" style="flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; cursor: pointer; background: rgba(14, 18, 30, 0.85);" data-open-project="${p.id}">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; width: 100%; flex-wrap: wrap; gap: 0.5rem;">
+              <h4 style="font-family: var(--font-editorial); font-size: 1.5rem; color: #fff;">${p.number} — ${p.title}</h4>
+              <span class="badge-status ${p.statusClass}" style="font-size: 0.72rem;">${p.category}</span>
+            </div>
+            
+            <p style="font-size: 0.85rem; font-style: italic; color: #94a3b8; line-height: 1.5;">${p.desc}</p>
+            
+            <div class="breakdown-grid" style="gap: 16px; width: 100%;">
+              <div class="breakdown-item item-problem" style="padding: 0.6rem 1rem;">
+                <span class="breakdown-label" style="font-size: 0.7rem;">The Problem</span>
+                <p class="breakdown-text" style="font-size: 0.82rem;">${p.problem}</p>
+              </div>
+              <div class="breakdown-item item-solution" style="padding: 0.6rem 1rem;">
+                <span class="breakdown-label" style="font-size: 0.7rem;">Solution</span>
+                <p class="breakdown-text" style="font-size: 0.82rem;">${p.solution}</p>
+              </div>
+              <div class="breakdown-item item-impact" style="padding: 0.6rem 1rem;">
+                <span class="breakdown-label" style="font-size: 0.7rem;">Impact</span>
+                <p class="breakdown-text" style="font-size: 0.82rem;">${p.impact}</p>
+              </div>
+            </div>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+              ${p.tech.map(t => `<span class="tech-tag" style="font-size: 0.7rem;">${t}</span>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    // Click handler for modal items
+    modalAllProjectsBody.querySelectorAll('[data-open-project]').forEach(card => {
+      card.addEventListener('click', () => {
+        allProjectsModal.classList.remove('open');
+        openProjectModal(card.dataset.openProject);
+      });
+    });
+
+    allProjectsModal.classList.add('open');
+    allProjectsModal.setAttribute('aria-hidden', 'false');
+  }
+
+  // Event Listeners
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.projectId;
+      updateFeaturedCard(id);
+    });
+  });
+
+  if (btnOpenDetails) {
+    btnOpenDetails.addEventListener('click', () => {
+      openProjectModal(currentActiveId);
+    });
+  }
+
+  if (modalProjectClose) {
+    modalProjectClose.addEventListener('click', () => {
+      projectModal.classList.remove('open');
+      projectModal.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  if (btnViewAll) {
+    btnViewAll.addEventListener('click', openAllProjectsModal);
+  }
+
+  if (modalAllProjectsClose) {
+    modalAllProjectsClose.addEventListener('click', () => {
+      allProjectsModal.classList.remove('open');
+      allProjectsModal.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  // Close modals on backdrop click
+  [projectModal, allProjectsModal].forEach(modal => {
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('open');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+  });
+
+  // Initial render
+  updateFeaturedCard('tio2');
+})();

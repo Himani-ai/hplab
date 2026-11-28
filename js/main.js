@@ -191,7 +191,7 @@
   if (btnDownloadResumePdf) {
     btnDownloadResumePdf.addEventListener('click', () => {
       // Generate clean printable resume window
-      window.showToast('Preparing Curriculum Vitae PDF...');
+      window.showToast('Preparing Resume PDF...');
       setTimeout(() => {
         window.print();
       }, 600);

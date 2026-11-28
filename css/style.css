@@ -1694,19 +1694,25 @@ body {
 
 .signal-layout {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 3rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
   align-items: center;
   width: 100%;
 }
 
 .signal-headline {
   font-family: var(--font-editorial);
-  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.25;
   color: #ffffff;
   margin-bottom: 0.75rem;
+}
+
+.signal-line-1,
+.signal-line-2 {
+  display: block;
+  white-space: nowrap;
 }
 
 .signal-subtext {
@@ -1887,57 +1893,86 @@ body {
 .signal-portal-wrapper {
   position: relative;
   width: 100%;
-  max-width: 480px;
+  max-width: 540px;
 }
 
 .cosmic-horizon-card {
   width: 100%;
-  height: clamp(420px, 58vh, 530px);
-  border-radius: 240px 240px 20px 20px;
+  height: clamp(480px, 64vh, 600px);
+  border-radius: 270px 270px 24px 24px;
   overflow: hidden;
   position: relative;
-  border: 1px solid rgba(0, 200, 255, 0.35);
-  box-shadow: 0 0 60px rgba(0, 200, 255, 0.22), inset 0 0 50px rgba(0, 200, 255, 0.1);
+  border: 1px solid rgba(0, 200, 255, 0.38);
+  box-shadow: 0 0 70px rgba(0, 200, 255, 0.28), inset 0 0 50px rgba(0, 200, 255, 0.15);
 }
 
 .cosmic-horizon-card::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.14) 0%, transparent 55%),
-              linear-gradient(135deg, rgba(0, 200, 255, 0.1) 0%, transparent 50%, rgba(168, 85, 247, 0.08) 100%);
+  background: radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.16) 0%, transparent 55%),
+              linear-gradient(135deg, rgba(0, 200, 255, 0.12) 0%, transparent 50%, rgba(168, 85, 247, 0.08) 100%);
   pointer-events: none;
   border-radius: inherit;
-  z-index: 2;
+  z-index: 3;
 }
 
 .signal-hero-img {
-  width: 130%;
-  height: 130%;
+  width: 160%;
+  height: 160%;
   position: absolute;
-  top: -15%;
-  left: -15%;
+  top: -30%;
+  left: -30%;
   object-fit: cover;
-  filter: contrast(1.15) brightness(0.92);
-  animation: galaxyWindowDrift 32s ease-in-out infinite alternate;
+  filter: contrast(1.15) brightness(0.95);
+  animation: galaxyCosmicDrift 18s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-@keyframes galaxyWindowDrift {
+@keyframes galaxyCosmicDrift {
   0% {
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0) scale(1) rotate(0deg);
   }
-  30% {
-    transform: translate(-3.5%, 2.5%) scale(1.05);
+  25% {
+    transform: translate(-7%, 4%) scale(1.08) rotate(1.2deg);
   }
-  65% {
-    transform: translate(2.5%, -3%) scale(1.08);
+  50% {
+    transform: translate(5%, -6%) scale(1.14) rotate(-1deg);
   }
-  85% {
-    transform: translate(-1.5%, -2%) scale(1.04);
+  75% {
+    transform: translate(-3%, -4%) scale(1.09) rotate(0.8deg);
   }
   100% {
-    transform: translate(1.5%, 2%) scale(1.02);
+    transform: translate(4%, 3%) scale(1.05) rotate(-0.5deg);
+  }
+}
+
+.galaxy-particles-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(2px 2px at 30px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 70px 110px, #00c8ff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 140px 60px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 220px 180px, #a855f7, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 310px 120px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 390px 240px, #00c8ff, rgba(0,0,0,0)),
+    radial-gradient(2.5px 2.5px at 460px 80px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 510px 320px, #a855f7, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 400px 400px;
+  animation: cosmicStarFloat 24s linear infinite;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes cosmicStarFloat {
+  from {
+    transform: translateY(0) translateX(0);
+  }
+  to {
+    transform: translateY(-400px) translateX(-50px);
   }
 }
 
@@ -1948,30 +1983,18 @@ body {
     height: 100%;
     position: static;
   }
-}
-
-.constellation-svg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90%;
-  height: 90%;
-  pointer-events: none;
-  animation: rotateConstellation 80s linear infinite;
-}
-
-@keyframes rotateConstellation {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+  .galaxy-particles-overlay {
+    animation: none;
+  }
 }
 
 .signal-annotation {
-  top: 15%;
-  right: -8%;
+  top: 12%;
+  right: -5%;
   transform: rotate(10deg);
   color: #a855f7;
   text-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+  z-index: 4;
 }
 
 /* ==========================================================================
@@ -2529,7 +2552,9 @@ body {
     gap: 0.5rem;
   }
   
-  .lab-headline {
+  .lab-headline,
+  .signal-line-1,
+  .signal-line-2 {
     white-space: normal;
   }
   

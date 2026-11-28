@@ -129,12 +129,12 @@
   const btnCopyEmail = document.getElementById('btn-copy-email');
   if (btnCopyEmail) {
     btnCopyEmail.addEventListener('click', async () => {
-      const email = 'himaniprabhu@gmail.com';
+      const email = 'prabhuhimani35@gmail.com';
       try {
         await navigator.clipboard.writeText(email);
         window.showToast('Copied email to clipboard!');
       } catch (err) {
-        window.showToast('Email: himaniprabhu@gmail.com');
+        window.showToast('Email: prabhuhimani35@gmail.com');
       }
     });
   }

@@ -183,46 +183,46 @@
         <circle cx="250" cy="207" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
         <circle cx="198" cy="155" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
 
-        <!-- 6 Multi-Sensor Radial Nodes (Symmetric, Cyan Theme) -->
-        <!-- Sensor 1: TEMP (250, 47) -->
+        <!-- 6 Radial Ambient Nodes (Symmetric, Cyan Theme) -->
+        <!-- Node 1: (250, 47) -->
         <circle cx="250" cy="47" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
         <circle cx="250" cy="47" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="250" y="30" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="middle" letter-spacing="1">TEMP</text>
+        <text x="250" y="30" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="middle" letter-spacing="1">NODE-01</text>
 
-        <!-- Sensor 2: HUM (330, 85) -->
+        <!-- Node 2: (330, 85) -->
         <circle cx="330" cy="85" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
         <circle cx="330" cy="85" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="348" y="88" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" letter-spacing="1">HUM</text>
+        <text x="348" y="88" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" letter-spacing="1">NODE-02</text>
 
-        <!-- Sensor 3: AIR (330, 225) -->
+        <!-- Node 3: (330, 225) -->
         <circle cx="330" cy="225" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
         <circle cx="330" cy="225" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="348" y="228" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" letter-spacing="1">AIR</text>
+        <text x="348" y="228" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" letter-spacing="1">NODE-03</text>
 
-        <!-- Sensor 4: MOT (250, 263) -->
+        <!-- Node 4: (250, 263) -->
         <circle cx="250" cy="263" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
         <circle cx="250" cy="263" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="250" y="284" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="middle" letter-spacing="1">MOTION</text>
+        <text x="250" y="284" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="middle" letter-spacing="1">NODE-04</text>
 
-        <!-- Sensor 5: MIC (170, 225) -->
+        <!-- Node 5: (170, 225) -->
         <circle cx="170" cy="225" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
         <circle cx="170" cy="225" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="152" y="228" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="end" letter-spacing="1">SOUND</text>
+        <text x="152" y="228" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="end" letter-spacing="1">NODE-05</text>
 
-        <!-- Sensor 6: LUX (170, 85) -->
+        <!-- Node 6: (170, 85) -->
         <circle cx="170" cy="85" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
         <circle cx="170" cy="85" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="152" y="88" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="end" letter-spacing="1">LUX</text>
+        <text x="152" y="88" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="end" letter-spacing="1">NODE-06</text>
 
         <!-- Central Ambient Intelligence Core (250, 155) -->
         <circle cx="250" cy="155" r="16" fill="#00c8ff" filter="url(#glow-blur-aria)" opacity="0.45" />
         <circle cx="250" cy="155" r="8" fill="#ffffff" />
         <circle cx="250" cy="155" r="4.5" fill="#00c8ff" />
-        <text x="250" y="178" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#ffffff" font-weight="600" text-anchor="middle" letter-spacing="1">TINYML INFERENCE</text>
+        <text x="250" y="178" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#ffffff" font-weight="600" text-anchor="middle" letter-spacing="1">CORE FABRIC</text>
 
         <!-- Technical Label Below -->
-        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">MULTI-SENSOR FUSION · EDGE INFERENCE · TINYML</text>
-        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">ON-DEVICE HARMONICS</text>
+        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">AMBIENT INTELLIGENCE · EDGE INFERENCE · PROTOTYPE</text>
+        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">CAPSTONE RESEARCH</text>
       </svg>
     `,
     'ai-chatbot': `
@@ -352,16 +352,16 @@
     'aria': {
       id: 'aria',
       number: '03',
-      title: 'ARIA: Ambient Room Intelligence Assistant',
-      category: 'TinyML · IoT · In progress - capstone',
+      title: 'ARIA',
+      category: 'Edge AI · TinyML · Ongoing Capstone',
       theme: 'cosmic',
       statusClass: 'badge-progress',
-      desc: '"A general-purpose ambient intelligence device that learns what \'normal\' looks like in any environment — and flags it when something changes."',
-      problem: 'Most smart sensors read one variable in isolation and rely on high-latency, privacy-invasive cloud processing.',
-      solution: 'Multi-sensor fusion (temperature, humidity, air quality, sound, motion, light) with on-device TinyML inference.',
-      impact: 'Learns environmental baselines with inference running entirely on-device with zero cloud dependency. In progress - capstone.',
-      hardwareSpecs: 'Status: In progress - capstone · [TODO: hardware used, model type, accuracy/latency]',
-      tech: ['TinyML', 'Edge AI', 'Multi-Sensor Fusion', 'Google Colab', 'On-Device Inference']
+      desc: '"An ambient intelligence system prototype designed to learn baseline conditions and detect state changes locally on-device."',
+      problem: 'Conventional smart sensors read variables in isolation and rely on centralized cloud processing, raising latency, cost, and privacy vulnerabilities.',
+      solution: '[Architecture and hardware details withheld — ongoing capstone project under literature review and prospective patent evaluation]',
+      impact: 'Ongoing capstone project. Following comprehensive research paper analysis and prospective patent evaluation, full implementation details are intentionally withheld.',
+      hardwareSpecs: 'Status: Ongoing capstone project · Prospective patent evaluation active following extensive literature review. Architecture & hardware details withheld.',
+      tech: ['Edge AI', 'Ambient Intelligence', 'TinyML', 'System Prototype', 'Capstone Research']
     },
     'pictournic': {
       id: 'pictournic',

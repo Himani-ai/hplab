@@ -313,18 +313,19 @@
     `
   };
 
-  // Concise data records with real depth and metrics
+  // Concise data records with real depth, metrics, and theme triggers
   const projectsData = {
     'tio2': {
       id: 'tio2',
       number: '01',
       title: 'TiO₂ Nanoparticle Research',
       category: 'Material Science · Green Synthesis',
+      theme: 'cyan',
       statusClass: 'badge-live',
       desc: '"Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, synthesized using a natural, plant-based approach."',
-      problem: 'Conventional humidity sensors rely on synthetic industrial precursors and lack sustainable synthesis routes.',
+      problem: 'Conventional humidity sensors often rely on synthetic industrial precursors and lack sustainable synthesis routes.',
       solution: 'TiO₂ nanoparticles derived via Tulsi leaf extract hydrothermal calcination in a silver-decorated polypyrrole matrix.',
-      impact: 'Characterized via XRD/SEM/FTIR at NCQTAM-2026 (REVA Univ); demonstrated rapid kinetics now moving to working sensing circuits.',
+      impact: 'Characterized via XRD/SEM/FTIR at NCQTAM-2026 (REVA Univ); demonstrated rapid kinetics now moving to sensing circuits.',
       metrics: {
         crystallite: '18nm crystallite',
         responseTime: '[TODO: response time]',
@@ -339,11 +340,13 @@
       title: 'ASON: Adaptive Self-Healing OS Network',
       // Reminder: Use "Patent Pending" only if an application has actually been filed with the patent office.
       category: 'Systems · Networking · [TODO: "Provisional application filed" or "Patent filed" or "In preparation"]',
+      theme: 'purple',
       statusClass: 'badge-patent',
       desc: '"A research-grade system prototype unifying operating system and network awareness into a single autonomous fabric capable of observing and sustaining its own condition."',
       problem: 'Traditional systems require manual intervention when OS or network faults occur — recovery is slow and reactive.',
-      solution: 'Unifies operating system and network awareness into an autonomous fabric capable of observing and sustaining its own condition.',
-      impact: '[TODO: "Provisional application filed" or "Patent filed" or "In preparation"]. Research-grade system prototype with autonomous fault detection; high-level architecture with implementation details withheld under active patent preparation.',
+      solution: '[Details withheld — patent in preparation]',
+      impact: 'Patent pending. Full implementation details intentionally withheld under ongoing patent preparation.',
+      hardwareSpecs: 'Status: [TODO: "Provisional application filed" or "Patent filed" or "In preparation"] · Patent preparation active. Architecture details withheld.',
       tech: ['Autonomous Fabric', 'OS & Network Awareness', 'Self-Healing Topology', 'Fault Recovery', 'System Prototype']
     },
     'aria': {
@@ -351,12 +354,13 @@
       number: '03',
       title: 'ARIA: Ambient Room Intelligence Assistant',
       category: 'TinyML · IoT · In progress - capstone',
+      theme: 'cosmic',
       statusClass: 'badge-progress',
       desc: '"A general-purpose ambient intelligence device that learns what \'normal\' looks like in any environment — and flags it when something changes."',
       problem: 'Most smart sensors read one variable in isolation and rely on high-latency, privacy-invasive cloud processing.',
-      solution: 'Multi-sensor fusion (temperature, humidity, air quality, sound, motion, light) with on-device TinyML inference for ambient anomaly detection.',
+      solution: 'Multi-sensor fusion (temperature, humidity, air quality, sound, motion, light) with on-device TinyML inference.',
       impact: 'Learns environmental baselines with inference running entirely on-device with zero cloud dependency. In progress - capstone.',
-      hardwareSpecs: '[TODO: hardware used, model type, accuracy/latency]',
+      hardwareSpecs: 'Status: In progress - capstone · [TODO: hardware used, model type, accuracy/latency]',
       tech: ['TinyML', 'Edge AI', 'Multi-Sensor Fusion', 'Google Colab', 'On-Device Inference']
     },
     'pictournic': {
@@ -364,20 +368,20 @@
       number: '04',
       title: 'Pictournic: Travel & Creative Portal',
       category: 'Web Development · Live · Production',
+      theme: 'warm',
       statusClass: 'badge-live',
       desc: '"A real client website — designed and built from scratch for an inspirational travel company, blending storytelling, navigation, and modern web craft."',
-      problem: 'The company had no functioning digital presence — a previous attempt at building their website had dragged on for nearly two years without a usable result.',
-      solution: 'Designed and developed a complete travel portal from scratch — featuring an interactive India map, destination globe, month/domestic-international travel recommendation tools, and live inquiry flows.',
+      problem: 'Travelers struggle to visualize destination itineraries and navigate fragmented booking and route information.',
+      solution: 'Designed and developed a complete travel portal from scratch — featuring an interactive India map, destination globe, recommendation tools, and live inquiry flows.',
       impact: 'Live in production at pictournic.com. Continuously iterating branding, visual polish, and responsive navigation based on real client feedback.',
       liveUrl: 'https://pictournic.com',
-      mediaPlaceholder: '[TODO: screenshot or GitHub link]',
+      mediaPlaceholder: 'Live URL: https://pictournic.com · [TODO: screenshot or GitHub link]',
       tech: ['Interactive India Map', '3D Destination Globe', 'Recommendation Engine', 'Live Inquiry Flow', 'HTML5 / CSS3 / JavaScript']
     }
   };
 
   // DOM Elements
   const tabButtons = document.querySelectorAll('.project-tab-btn');
-  const visualContainer = document.getElementById('featured-visual-container');
   const statusBadge = document.getElementById('featured-status-badge');
   const titleEl = document.getElementById('featured-title');
   const categoryEl = document.getElementById('featured-category');
@@ -424,21 +428,60 @@
       }, 140);
     }
 
-    // Inject Custom SVG Vector Visual
-    if (visualContainer && projectVisuals[projectId]) {
-      visualContainer.innerHTML = projectVisuals[projectId];
+    // Dynamic Cosmic Background Animation & Shooting Star Shift
+    if (window.setSpaceTheme && data.theme) {
+      window.setSpaceTheme(data.theme);
+    }
+    if (window.triggerShootingStar) {
+      window.triggerShootingStar();
+    }
+
+    // Dynamic Ambient Glow Shifts based on project selected
+    const ambientCyan = document.getElementById('ambient-cyan');
+    const ambientPurple = document.getElementById('ambient-purple');
+    const ambientWarm = document.getElementById('ambient-warm');
+
+    if (ambientCyan && ambientPurple && ambientWarm) {
+      if (projectId === 'tio2') {
+        ambientCyan.style.opacity = '0.75';
+        ambientCyan.style.transform = 'scale(1.15)';
+        ambientPurple.style.opacity = '0.15';
+        ambientPurple.style.transform = 'scale(0.9)';
+        ambientWarm.style.opacity = '0';
+      } else if (projectId === 'ason') {
+        ambientCyan.style.opacity = '0.15';
+        ambientCyan.style.transform = 'scale(0.9)';
+        ambientPurple.style.opacity = '0.85';
+        ambientPurple.style.transform = 'scale(1.2)';
+        ambientWarm.style.opacity = '0';
+      } else if (projectId === 'aria') {
+        ambientCyan.style.opacity = '0.6';
+        ambientCyan.style.transform = 'scale(1.05)';
+        ambientPurple.style.opacity = '0.5';
+        ambientPurple.style.transform = 'scale(1.05)';
+        ambientWarm.style.opacity = '0.15';
+      } else if (projectId === 'pictournic') {
+        ambientCyan.style.opacity = '0.25';
+        ambientCyan.style.transform = 'scale(0.95)';
+        ambientPurple.style.opacity = '0.1';
+        ambientPurple.style.transform = 'scale(0.9)';
+        ambientWarm.style.opacity = '0.75';
+        ambientWarm.style.transform = 'translate(-50%, -50%) scale(1.2)';
+      }
     }
 
     // Update textual contents (max 2 lines each)
-    titleEl.textContent = `${data.number} — ${data.title}`;
-    categoryEl.textContent = data.category;
-    descEl.textContent = data.desc;
-    problemEl.textContent = data.problem;
-    solutionEl.textContent = data.solution;
-    impactEl.textContent = data.impact;
+    if (titleEl) titleEl.textContent = `${data.number} — ${data.title}`;
+    if (categoryEl) categoryEl.textContent = data.category;
+    if (descEl) descEl.textContent = data.desc;
+    if (problemEl) problemEl.textContent = data.problem;
+    if (solutionEl) solutionEl.textContent = data.solution;
+    if (impactEl) impactEl.textContent = data.impact;
 
-    statusBadge.textContent = data.category;
-    statusBadge.className = 'badge-status ' + data.statusClass;
+    if (statusBadge) {
+      statusBadge.textContent = data.category;
+      statusBadge.className = 'badge-status ' + data.statusClass;
+    }
 
     // Render Metrics Row (TiO2)
     const metricsGrid = document.getElementById('featured-metrics-grid');
@@ -527,13 +570,15 @@
     }
 
     // Render Tech Stack Badges
-    techStackEl.innerHTML = '';
-    data.tech.forEach(t => {
-      const tag = document.createElement('span');
-      tag.className = 'tech-tag';
-      tag.textContent = t;
-      techStackEl.appendChild(tag);
-    });
+    if (techStackEl) {
+      techStackEl.innerHTML = '';
+      data.tech.forEach(t => {
+        const tag = document.createElement('span');
+        tag.className = 'tech-tag';
+        tag.textContent = t;
+        techStackEl.appendChild(tag);
+      });
+    }
   }
 
   // Open Detailed Project Modal

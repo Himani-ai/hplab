@@ -28,7 +28,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2.2">
 </head>
 <body class="theme-space">
   <!-- Fixed Interactive Cosmic Canvas Background -->
@@ -397,124 +397,68 @@
                 </div>
               </div>
 
-              <!-- Main Card Body Grid -->
+              <!-- Main Card Body -->
               <div class="featured-card-body">
-                <!-- Left: Custom Interactive Vector Visualization -->
-                <div class="featured-media-col">
-                  <div class="visual-canvas-frame" id="featured-visual-container">
-                    <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <radialGradient id="tio2-glow-init" cx="50%" cy="50%" r="50%">
-                          <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.3"/>
-                          <stop offset="100%" stop-color="#00c8ff" stop-opacity="0"/>
-                        </radialGradient>
-                        <filter id="glow-blur-init" x="-20%" y="-20%" width="140%" height="140%">
-                          <feGaussianBlur stdDeviation="3.5" result="blur" />
-                          <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                        </filter>
-                      </defs>
-                      <circle cx="250" cy="170" r="135" fill="url(#tio2-glow-init)" />
-                      <!-- Hexagonal Lattice Honeycomb -->
-                      <g stroke="rgba(0, 200, 255, 0.22)" stroke-width="1.2">
-                        <polygon points="250,110 295,135 295,185 250,210 205,185 205,135" fill="rgba(0, 200, 255, 0.05)" />
-                        <polygon points="250,50 295,75 295,125 250,150 205,125 205,75" stroke-dasharray="4 3" opacity="0.6" />
-                        <polygon points="340,110 385,135 385,185 340,210 295,185 295,135" fill="rgba(0, 200, 255, 0.03)" />
-                        <polygon points="160,110 205,135 205,185 160,210 115,185 115,135" fill="rgba(0, 200, 255, 0.03)" />
-                        <polygon points="250,170 295,195 295,245 250,270 205,245 205,195" stroke-dasharray="4 3" opacity="0.6" />
-                        <polygon points="340,170 385,195 385,245 340,270 295,245 295,195" opacity="0.5" />
-                        <polygon points="160,170 205,195 205,245 160,270 115,245 115,195" opacity="0.5" />
-                      </g>
-                      <!-- Tulsi Organic Chelation Rings -->
-                      <circle cx="250" cy="170" r="85" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1" stroke-dasharray="6 5" fill="none" class="pulse-ring" />
-                      <circle cx="250" cy="170" r="115" stroke="rgba(0, 200, 255, 0.25)" stroke-width="1" stroke-dasharray="4 4" fill="none" />
-                      <!-- Bond Lines -->
-                      <g stroke="#38bdf8" stroke-width="1.8">
-                        <line x1="250" y1="110" x2="250" y2="170" />
-                        <line x1="250" y1="170" x2="295" y2="185" />
-                        <line x1="250" y1="170" x2="205" y2="185" />
-                        <line x1="295" y1="135" x2="250" y2="170" />
-                        <line x1="205" y1="135" x2="250" y2="170" />
-                      </g>
-                      <!-- Lattice Atoms -->
-                      <circle cx="250" cy="170" r="9" fill="#ffffff" filter="url(#glow-blur-init)" />
-                      <circle cx="250" cy="170" r="5" fill="#00c8ff" />
-                      <circle cx="250" cy="110" r="6" fill="#ffffff" />
-                      <circle cx="295" cy="135" r="5" fill="#38bdf8" />
-                      <circle cx="295" cy="185" r="5" fill="#38bdf8" />
-                      <circle cx="250" cy="210" r="6" fill="#ffffff" />
-                      <circle cx="205" cy="185" r="5" fill="#38bdf8" />
-                      <circle cx="205" cy="135" r="5" fill="#38bdf8" />
-                      <!-- Silver Surface Decoration Dots -->
-                      <circle cx="230" cy="130" r="3.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-init)" />
-                      <circle cx="275" cy="145" r="3" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-init)" />
-                      <circle cx="240" cy="195" r="3.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-init)" />
-                      <circle cx="280" cy="205" r="3" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-init)" />
-                      <circle cx="215" cy="165" r="3.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-init)" />
-                      <!-- Watermark -->
-                      <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">ANATASE TiO₂ LATTICE · [101] PLANE · Ag/PPy MATRIX</text>
-                      <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">18nm CRYSTALLITE</text>
-                    </svg>
-                  </div>
-                </div>
-
-                <!-- Right: Content & Problem-Solution Breakdown -->
-                <div class="featured-details-col">
+                <!-- Top Header: Title & Quote -->
+                <div class="featured-card-header-info">
                   <div class="project-heading-group">
                     <h3 class="featured-title" id="featured-title">01 — TiO₂ Nanoparticle Research</h3>
                     <p class="featured-category" id="featured-category">Material Science · Green Synthesis</p>
                   </div>
-
                   <p class="featured-desc" id="featured-desc">
                     "Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, synthesized using a natural, plant-based approach."
                   </p>
+                </div>
 
-                  <div class="breakdown-grid">
-                    <div class="breakdown-item item-problem">
-                      <span class="breakdown-label">The Problem</span>
-                      <p class="breakdown-text" id="featured-problem">
-                        Conventional humidity sensors often rely on synthetic industrial precursors and lack sustainable synthesis routes.
-                      </p>
-                    </div>
-
-                    <div class="breakdown-item item-solution">
-                      <span class="breakdown-label">Solution</span>
-                      <p class="breakdown-text" id="featured-solution">
-                        TiO₂ nanoparticles derived via Tulsi leaf extract hydrothermal calcination in a silver-decorated polypyrrole matrix.
-                      </p>
-                    </div>
-
-                    <div class="breakdown-item item-impact">
-                      <span class="breakdown-label">Impact</span>
-                      <p class="breakdown-text" id="featured-impact">
-                        Characterized via XRD/SEM/FTIR at NCQTAM-2026 (REVA Univ); demonstrated rapid kinetics now moving to sensing circuits.
-                      </p>
-
-                      <!-- Metrics Row with Placeholders -->
-                      <div class="metrics-grid" id="featured-metrics-grid">
-                        <div class="metric-item">
-                          <span class="metric-label">Crystallite Size</span>
-                          <span class="metric-value">18nm</span>
-                        </div>
-                        <div class="metric-item">
-                          <span class="metric-label">Response Time</span>
-                          <span class="metric-value">[TODO: response time]</span>
-                        </div>
-                        <div class="metric-item">
-                          <span class="metric-label">Humidity Range</span>
-                          <span class="metric-value">[TODO: humidity range tested]</span>
-                        </div>
-                        <div class="metric-item">
-                          <span class="metric-label">Sensitivity</span>
-                          <span class="metric-value">[TODO: sensitivity]</span>
-                        </div>
-                      </div>
-                    </div>
+                <!-- 3-Column Problem / Solution / Impact Grid -->
+                <div class="breakdown-grid" id="featured-breakdown-grid">
+                  <div class="breakdown-item item-problem">
+                    <span class="breakdown-label">THE PROBLEM</span>
+                    <p class="breakdown-text" id="featured-problem">
+                      Conventional humidity sensors often rely on synthetic industrial precursors and lack sustainable synthesis routes.
+                    </p>
                   </div>
 
-                  <!-- Dynamic Project Specific Content (Placeholders, Live Site Links) -->
-                  <div id="featured-extra-content"></div>
+                  <div class="breakdown-item item-solution">
+                    <span class="breakdown-label">SOLUTION</span>
+                    <p class="breakdown-text" id="featured-solution">
+                      TiO₂ nanoparticles derived via Tulsi leaf extract hydrothermal calcination in a silver-decorated polypyrrole matrix.
+                    </p>
+                  </div>
 
-                  <!-- Tech Tags -->
+                  <div class="breakdown-item item-impact">
+                    <span class="breakdown-label">IMPACT</span>
+                    <p class="breakdown-text" id="featured-impact">
+                      Characterized via XRD/SEM/FTIR at NCQTAM-2026 (REVA Univ); demonstrated rapid kinetics now moving to sensing circuits.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Full-Width Metrics Row (TiO2) -->
+                <div class="metrics-grid" id="featured-metrics-grid">
+                  <div class="metric-item">
+                    <span class="metric-label">Crystallite Size</span>
+                    <span class="metric-value">18nm</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-label">Response Time</span>
+                    <span class="metric-value">[TODO: response time]</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-label">Humidity Range</span>
+                    <span class="metric-value">[TODO: humidity range tested]</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-label">Sensitivity</span>
+                    <span class="metric-value">[TODO: sensitivity]</span>
+                  </div>
+                </div>
+
+                <!-- Dynamic Project Specific Content (Placeholders, Live Site Links) -->
+                <div class="featured-extra-content" id="featured-extra-content"></div>
+
+                <!-- Bottom Row: Tech Tags & Action Buttons -->
+                <div class="featured-footer-row">
                   <div class="featured-tech-stack" id="featured-tech-stack">
                     <span class="tech-tag">Green Synthesis</span>
                     <span class="tech-tag">Tulsi Leaf Extract</span>
@@ -524,7 +468,6 @@
                     <span class="tech-tag">Resistive Humidity Sensing</span>
                   </div>
 
-                  <!-- Action Buttons -->
                   <div class="featured-actions" id="featured-actions-container">
                     <button class="btn-featured-primary" id="btn-open-project-details">
                       <span>DEEP DIVE SPEC</span>
@@ -1142,10 +1085,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/space-canvas.js"></script>
-  <script src="js/audio.js"></script>
-  <script src="js/projects.js"></script>
-  <script src="js/collage.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/space-canvas.js?v=2.2"></script>
+  <script src="js/audio.js?v=2.2"></script>
+  <script src="js/projects.js?v=2.2"></script>
+  <script src="js/collage.js?v=2.2"></script>
+  <script src="js/main.js?v=2.2"></script>
 </body>
 </html>

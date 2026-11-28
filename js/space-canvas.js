@@ -212,8 +212,18 @@
   resize();
   animationId = requestAnimationFrame(animate);
 
-  // Expose theme switcher for Act transitions
+  // Expose theme switcher and shooting star trigger for Act and project transitions
   window.setSpaceTheme = function (theme) {
     currentTheme = theme;
+  };
+
+  window.triggerShootingStar = function () {
+    if (prefersReducedMotion && prefersReducedMotion.matches) return;
+    const inactive = shootingStars.find(s => !s.active);
+    if (inactive) {
+      inactive.trigger();
+    } else if (shootingStars.length > 0) {
+      shootingStars[0].trigger();
+    }
   };
 })();

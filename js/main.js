@@ -35,6 +35,7 @@
     mobileDrawer.classList.remove('open');
     mobileMenuBtn.setAttribute('aria-expanded', 'false');
   }
+  window.closeDrawer = closeDrawer;
 
   if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openDrawer);
   if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
@@ -395,7 +396,7 @@
       icon: '♾️',
       content: `
         <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem;">
-          Engineering to me is the disciplined translation of curiosity into high-leverage reality. Whether developing my ongoing capstone system prototype (<strong>ARIA</strong>), creating responsive client web platforms, or synthesizing plant-based nanomaterials for resistive sensing, I focus on building systems that solve tangible problems cleanly and reliably.
+          Engineering to me is the disciplined translation of curiosity into high-leverage reality. Whether building practical engineering systems, creating responsive client web platforms, or synthesizing plant-based nanomaterials for resistive sensing, I focus on building systems that solve tangible problems cleanly and reliably.
         </p>
         <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); padding: 1rem; border-radius: 8px;">
           <h5 style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan); text-transform: uppercase; margin-bottom: 0.5rem;">Core Tenet</h5>
@@ -519,17 +520,6 @@
       }
     });
   }
-
-  // Keyboard navigation & global Escape handling
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      document.querySelectorAll('.modal-backdrop.open').forEach(modal => {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-      });
-      closeDrawer();
-    }
-  });
 
   // Initial trigger
   updateActiveAct(1);

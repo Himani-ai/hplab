@@ -217,8 +217,33 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Animation Loop
-  let animationId;
+  let animationId = null;
+  let reducedMotionTimer = null;
+  let isRunning = false;
+
+  function stopLoop() {
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+    if (reducedMotionTimer) {
+      clearTimeout(reducedMotionTimer);
+      reducedMotionTimer = null;
+    }
+    isRunning = false;
+  }
+
+  function startLoop() {
+    if (isRunning || document.hidden) return;
+    isRunning = true;
+    animationId = requestAnimationFrame(animate);
+  }
+
   function animate(time) {
+    if (document.hidden) {
+      isRunning = false;
+      return;
+    }
     ctx.clearRect(0, 0, width, height);
 
     // Smooth RGB color transition toward current Act theme
@@ -234,8 +259,10 @@
       for (const star of stars) {
         star.draw(ctx, 0, 0, r, g, b);
       }
-      setTimeout(() => {
-        animationId = requestAnimationFrame(animate);
+      reducedMotionTimer = setTimeout(() => {
+        if (!document.hidden && isRunning) {
+          animationId = requestAnimationFrame(animate);
+        }
       }, 500);
       return;
     }
@@ -276,9 +303,17 @@
     mouse.targetY = e.clientY;
   }, { passive: true });
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopLoop();
+    } else {
+      startLoop();
+    }
+  });
+
   window.addEventListener('resize', resize);
   resize();
-  animationId = requestAnimationFrame(animate);
+  startLoop();
 
   // Expose theme switcher, shooting star, and Act warp helpers
   window.setSpaceTheme = function (theme) {

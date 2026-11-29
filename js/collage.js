@@ -47,6 +47,17 @@
     });
   }
 
+  function bindActivate(el, handler) {
+    if (!el) return;
+    el.addEventListener('click', handler);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handler();
+      }
+    });
+  }
+
   // Act 04: Human Category Filter Pills
   const categoryPills = document.querySelectorAll('.category-pill');
   const mosaicItems = document.querySelectorAll('.mosaic-item');
@@ -55,9 +66,13 @@
     pill.addEventListener('click', () => {
       const filter = pill.dataset.filter;
 
-      // Update active pill
-      categoryPills.forEach(p => p.classList.remove('active'));
+      // Update active pill & aria-pressed state
+      categoryPills.forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('aria-pressed', 'false');
+      });
       pill.classList.add('active');
+      pill.setAttribute('aria-pressed', 'true');
 
       // Filter mosaic items
       mosaicItems.forEach(item => {
@@ -79,7 +94,7 @@
 
   // Attach Lightbox triggers to Act 04 Mosaic Items
   document.querySelectorAll('.polaroid-frame').forEach(frame => {
-    frame.addEventListener('click', () => {
+    bindActivate(frame, () => {
       const img = frame.querySelector('.mosaic-img');
       const title = frame.dataset.imgTitle || 'Memory Snapshot';
       const caption = frame.dataset.caption || '';
@@ -94,7 +109,7 @@
     const img = card.querySelector('.polaroid-img');
     const caption = card.querySelector('.polaroid-caption');
     if (img) {
-      card.addEventListener('click', () => {
+      bindActivate(card, () => {
         openLightbox(
           img.src,
           caption ? caption.textContent.toUpperCase() : 'Origin Memory',
@@ -115,19 +130,12 @@
   };
 
   bookSpines.forEach(book => {
-    book.addEventListener('click', () => {
+    bindActivate(book, () => {
       const key = book.dataset.book;
       const text = bookInsights[key] || 'Endless curiosity.';
       if (window.showToast) {
         window.showToast(text, 4500);
       }
     });
-  });
-
-  // Keyboard escape key to close lightbox
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeLightbox();
-    }
   });
 })();

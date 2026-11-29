@@ -14,9 +14,10 @@
   let lfo = null;
 
   function initAudio() {
-    if (audioCtx) return;
+    if (audioCtx) return true;
 
     const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return false;
     audioCtx = new AudioContext();
 
     // Master Gain
@@ -64,10 +65,16 @@
 
     filter.connect(masterGain);
     masterGain.connect(audioCtx.destination);
+    return true;
   }
 
   function startSoundscape() {
-    initAudio();
+    if (!initAudio() && !audioCtx) {
+      if (window.showToast) {
+        window.showToast('Ambient audio is not supported in this browser.');
+      }
+      return;
+    }
     if (audioCtx.state === 'suspended') {
       audioCtx.resume();
     }
@@ -79,6 +86,8 @@
 
     isPlaying = true;
     audioBtn.classList.add('playing');
+    audioBtn.setAttribute('aria-pressed', 'true');
+    audioBtn.setAttribute('aria-label', 'Mute Cosmic Ambient Audio');
     audioBtn.setAttribute('title', 'Mute Cosmic Ambient Audio');
   }
 
@@ -92,6 +101,8 @@
 
     isPlaying = false;
     audioBtn.classList.remove('playing');
+    audioBtn.setAttribute('aria-pressed', 'false');
+    audioBtn.setAttribute('aria-label', 'Play Cosmic Ambient Audio');
     audioBtn.setAttribute('title', 'Play Cosmic Ambient Audio');
   }
 

@@ -72,9 +72,6 @@
     return { open, close, closeAll };
   })();
 
-  // ASON Status Constant: single source of truth for ASON status across the site
-  const STATUS_ASON = "[TODO: Provisional application filed | Patent filed | In preparation]";
-  const isAsonPatentFiled = STATUS_ASON.toLowerCase().includes("patent filed") || STATUS_ASON.toLowerCase().includes("provisional");
   const GITHUB_PROFILE_URL = "https://github.com/Himani-ai";
 
   // Custom SVG Visualizations for each project
@@ -131,215 +128,6 @@
         <!-- Watermark -->
         <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">ANATASE TiO₂ LATTICE · [101] PLANE · Ag/PPy MATRIX</text>
         <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">18nm CRYSTALLITE</text>
-      </svg>
-    `,
-    'ason': `
-      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="ason-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.35"/>
-            <stop offset="70%" stop-color="#00c8ff" stop-opacity="0.08"/>
-            <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="glow-blur-ason" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-        <!-- Background Ambient Glow -->
-        <circle cx="250" cy="155" r="130" fill="url(#ason-glow)" />
-
-        <!-- Outer Radar & Topology Range Rings (Vertically Centered at 155) -->
-        <circle cx="250" cy="155" r="115" stroke="rgba(0, 200, 255, 0.12)" stroke-width="1" stroke-dasharray="3 3" />
-        <circle cx="250" cy="155" r="95" stroke="rgba(0, 200, 255, 0.2)" stroke-width="0.8" />
-        <circle cx="250" cy="155" r="48" stroke="rgba(0, 200, 255, 0.3)" stroke-width="1" stroke-dasharray="4 4" class="pulse-ring" />
-
-        <!-- Outer Mesh Perimeter Connections (5 Satellites) -->
-        <g stroke="rgba(0, 200, 255, 0.3)" stroke-width="1.2">
-          <line x1="250" y1="60" x2="340" y2="126" />
-          <line x1="340" y1="126" x2="306" y2="232" />
-          <line x1="306" y1="232" x2="194" y2="232" />
-          <line x1="194" y1="232" x2="160" y2="126" />
-          <line x1="160" y1="126" x2="250" y2="60" />
-        </g>
-
-        <!-- Redundant Self-Healing Cross Links -->
-        <line x1="160" y1="126" x2="340" y2="126" stroke="#00c8ff" stroke-width="1.6" stroke-dasharray="6 4" class="traveling-beam" />
-        <line x1="194" y1="232" x2="340" y2="126" stroke="rgba(0, 200, 255, 0.2)" stroke-dasharray="4 4" />
-        <line x1="306" y1="232" x2="160" y2="126" stroke="rgba(0, 200, 255, 0.2)" stroke-dasharray="4 4" />
-
-        <!-- Primary Spokes from Core Controller (250, 155) -->
-        <g stroke="#38bdf8" stroke-width="1.8">
-          <line x1="250" y1="155" x2="250" y2="60" />
-          <line x1="250" y1="155" x2="340" y2="126" />
-          <line x1="250" y1="155" x2="306" y2="232" />
-          <line x1="250" y1="155" x2="194" y2="232" />
-          <line x1="250" y1="155" x2="160" y2="126" />
-        </g>
-
-        <!-- Dynamic Shimmering Packet Indicators -->
-        <circle cx="250" cy="108" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
-        <circle cx="295" cy="140" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
-        <circle cx="278" cy="193" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
-        <circle cx="222" cy="193" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
-        <circle cx="205" cy="140" r="2.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-ason)" />
-
-        <!-- 5 Satellite Nodes (Balanced Cyan Geometry) -->
-        <!-- Node 1: Top (250, 60) -->
-        <circle cx="250" cy="60" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
-        <circle cx="250" cy="60" r="4.5" fill="#ffffff" />
-        <text x="250" y="44" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" text-anchor="middle" letter-spacing="1">NODE-01</text>
-
-        <!-- Node 2: Top-Right (340, 126) -->
-        <circle cx="340" cy="126" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
-        <circle cx="340" cy="126" r="4.5" fill="#ffffff" />
-        <text x="355" y="130" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" letter-spacing="1">NODE-02</text>
-
-        <!-- Node 3: Bottom-Right (306, 232) -->
-        <circle cx="306" cy="232" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
-        <circle cx="306" cy="232" r="4.5" fill="#ffffff" />
-        <text x="320" y="244" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" letter-spacing="1">NODE-03</text>
-
-        <!-- Node 4: Bottom-Left (194, 232) -->
-        <circle cx="194" cy="232" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
-        <circle cx="194" cy="232" r="4.5" fill="#ffffff" />
-        <text x="180" y="244" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" text-anchor="end" letter-spacing="1">NODE-04</text>
-
-        <!-- Node 5: Top-Left (160, 126) -->
-        <circle cx="160" cy="126" r="8" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.6" />
-        <circle cx="160" cy="126" r="4.5" fill="#ffffff" />
-        <text x="145" y="130" font-family="'JetBrains Mono', monospace" font-size="8" fill="#38bdf8" text-anchor="end" letter-spacing="1">NODE-05</text>
-
-        <!-- Central Controller Core (250, 155) -->
-        <circle cx="250" cy="155" r="16" fill="#00c8ff" filter="url(#glow-blur-ason)" opacity="0.5" />
-        <circle cx="250" cy="155" r="9" fill="#ffffff" />
-        <circle cx="250" cy="155" r="5" fill="#00c8ff" />
-        <text x="250" y="180" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#ffffff" font-weight="600" text-anchor="middle" letter-spacing="1">CORE CONTROLLER</text>
-
-        <!-- Technical Label Below -->
-        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">FAULT DETECTION · SELF-DIAGNOSIS · AUTONOMOUS RECOVERY</text>
-        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">DISTRIBUTED MESH</text>
-      </svg>
-    `,
-    'aria': `
-      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="aria-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.32"/>
-            <stop offset="70%" stop-color="#00c8ff" stop-opacity="0.06"/>
-            <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="glow-blur-aria" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-        <!-- Background Ambient Glow -->
-        <circle cx="250" cy="155" r="135" fill="url(#aria-glow)"/>
-
-        <!-- Concentric Radiating Sensor Waves (Centered at 250, 155) -->
-        <circle cx="250" cy="155" r="26" stroke="#00c8ff" stroke-width="1.8" opacity="0.9" class="pulse-ring" />
-        <circle cx="250" cy="155" r="52" stroke="#38bdf8" stroke-width="1.5" opacity="0.75" />
-        <circle cx="250" cy="155" r="80" stroke="rgba(0, 200, 255, 0.5)" stroke-width="1.2" stroke-dasharray="5 4" />
-        <circle cx="250" cy="155" r="108" stroke="rgba(0, 200, 255, 0.35)" stroke-width="1.1" stroke-dasharray="6 5" />
-        <circle cx="250" cy="155" r="132" stroke="rgba(0, 200, 255, 0.18)" stroke-width="0.9" stroke-dasharray="3 4" />
-
-        <!-- Sensor Grid Crosshairs & Radar Rays -->
-        <line x1="100" y1="155" x2="400" y2="155" stroke="rgba(0, 200, 255, 0.2)" stroke-width="1" stroke-dasharray="3 3"/>
-        <line x1="250" y1="25" x2="250" y2="285" stroke="rgba(0, 200, 255, 0.2)" stroke-width="1" stroke-dasharray="3 3"/>
-        <line x1="165" y1="70" x2="335" y2="240" stroke="rgba(0, 200, 255, 0.12)" stroke-width="0.8" stroke-dasharray="4 4"/>
-        <line x1="165" y1="240" x2="335" y2="70" stroke="rgba(0, 200, 255, 0.12)" stroke-width="0.8" stroke-dasharray="4 4"/>
-
-        <!-- Shimmering Wave Resonance Dots -->
-        <circle cx="250" cy="103" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
-        <circle cx="302" cy="155" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
-        <circle cx="250" cy="207" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
-        <circle cx="198" cy="155" r="2.5" fill="#ffffff" class="shimmer-dot" filter="url(#glow-blur-aria)"/>
-
-        <!-- 6 Radial Ambient Nodes (Symmetric, Cyan Theme) -->
-        <!-- Node 1: (250, 47) -->
-        <circle cx="250" cy="47" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
-        <circle cx="250" cy="47" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="250" y="30" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="middle" letter-spacing="1">NODE-01</text>
-
-        <!-- Node 2: (330, 85) -->
-        <circle cx="330" cy="85" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
-        <circle cx="330" cy="85" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="348" y="88" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" letter-spacing="1">NODE-02</text>
-
-        <!-- Node 3: (330, 225) -->
-        <circle cx="330" cy="225" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
-        <circle cx="330" cy="225" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="348" y="228" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" letter-spacing="1">NODE-03</text>
-
-        <!-- Node 4: (250, 263) -->
-        <circle cx="250" cy="263" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
-        <circle cx="250" cy="263" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="250" y="284" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="middle" letter-spacing="1">NODE-04</text>
-
-        <!-- Node 5: (170, 225) -->
-        <circle cx="170" cy="225" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
-        <circle cx="170" cy="225" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="152" y="228" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="end" letter-spacing="1">NODE-05</text>
-
-        <!-- Node 6: (170, 85) -->
-        <circle cx="170" cy="85" r="12" fill="#071322" stroke="#00c8ff" stroke-width="1.2"/>
-        <circle cx="170" cy="85" r="3" fill="#ffffff" filter="url(#glow-blur-aria)"/>
-        <text x="152" y="88" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#38bdf8" text-anchor="end" letter-spacing="1">NODE-06</text>
-
-        <!-- Central System Core (250, 155) -->
-        <circle cx="250" cy="155" r="16" fill="#00c8ff" filter="url(#glow-blur-aria)" opacity="0.45" />
-        <circle cx="250" cy="155" r="8" fill="#ffffff" />
-        <circle cx="250" cy="155" r="4.5" fill="#00c8ff" />
-        <text x="250" y="178" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#ffffff" font-weight="600" text-anchor="middle" letter-spacing="1">CORE FABRIC</text>
-
-        <!-- Technical Label Below -->
-        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">ONGOING CAPSTONE · PROTOTYPE · RESEARCH</text>
-        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">CAPSTONE RESEARCH</text>
-      </svg>
-    `,
-    'ai-chatbot': `
-      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="chat-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.25"/>
-            <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="chat-blur">
-            <feGaussianBlur stdDeviation="3" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        <circle cx="250" cy="170" r="130" fill="url(#chat-glow)"/>
-        <!-- Directed Flow Lines -->
-        <path d="M120 120 L200 120 L250 170" stroke="rgba(0, 200, 255, 0.45)" stroke-width="1.5" stroke-dasharray="5 3"/>
-        <path d="M250 170 L300 120 L380 120" stroke="rgba(168, 85, 247, 0.45)" stroke-width="1.5"/>
-        <path d="M250 170 L250 240" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3"/>
-        <!-- Left: Lesson Prompt Bubble -->
-        <rect x="50" y="95" width="130" height="50" rx="10" fill="rgba(15, 23, 42, 0.85)" stroke="rgba(0, 200, 255, 0.4)" stroke-width="1.2"/>
-        <circle cx="70" cy="120" r="10" fill="rgba(0, 200, 255, 0.15)"/>
-        <text x="70" y="124" font-family="'Inter', sans-serif" font-size="11" fill="#00c8ff" text-anchor="middle">💬</text>
-        <text x="90" y="116" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#f8fafc" font-weight="600">CLASS SESSION</text>
-        <text x="90" y="130" font-family="'Inter', sans-serif" font-size="7.5" fill="#94a3b8">Lesson Complete</text>
-        <!-- Center: AI Assessment / Parser Node -->
-        <rect x="195" y="145" width="110" height="52" rx="12" fill="rgba(20, 26, 45, 0.95)" stroke="#00c8ff" stroke-width="1.5" filter="url(#chat-blur)"/>
-        <text x="250" y="168" font-family="'JetBrains Mono', monospace" font-size="9" fill="#00c8ff" font-weight="bold" text-anchor="middle">AI EVALUATOR</text>
-        <text x="250" y="184" font-family="'Inter', sans-serif" font-size="8" fill="#e2e8f0" text-anchor="middle">Adaptive Quiz Logic</text>
-        <!-- Right: Student Socratic Quiz Bubble -->
-        <rect x="320" y="95" width="135" height="50" rx="10" fill="rgba(25, 18, 40, 0.85)" stroke="rgba(168, 85, 247, 0.5)" stroke-width="1.2"/>
-        <circle cx="340" cy="120" r="10" fill="rgba(168, 85, 247, 0.2)"/>
-        <text x="340" y="124" font-family="'Inter', sans-serif" font-size="11" fill="#c084fc" text-anchor="middle">⚡</text>
-        <text x="360" y="116" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#f8fafc" font-weight="600">STUDENT QUIZ</text>
-        <text x="360" y="130" font-family="'Inter', sans-serif" font-size="7.5" fill="#cbd5e1">Immediate Probe</text>
-        <!-- Bottom: Teacher Insights Node -->
-        <rect x="180" y="240" width="140" height="46" rx="10" fill="rgba(10, 26, 20, 0.85)" stroke="rgba(16, 185, 129, 0.5)" stroke-width="1.2"/>
-        <circle cx="202" cy="263" r="10" fill="rgba(16, 185, 129, 0.2)"/>
-        <text x="202" y="267" font-family="'Inter', sans-serif" font-size="10" fill="#34d399" text-anchor="middle">✓</text>
-        <text x="222" y="259" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#f8fafc" font-weight="600">TEACHER INSIGHTS</text>
-        <text x="222" y="273" font-family="'Inter', sans-serif" font-size="7.5" fill="#a7f3d0">Concept Clarity Metrics</text>
-        <!-- Watermark -->
-        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.7)" letter-spacing="1.5">CONVERSATION FLOW · IMMEDIATE ASSESSMENT</text>
-        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(16, 185, 129, 0.8)" text-anchor="end" letter-spacing="1">CBSE CAPSTONE</text>
       </svg>
     `,
     'pictournic': `
@@ -408,39 +196,9 @@
       },
       tech: ['Combustion Synthesis', 'Tulsi Leaf Extract', 'Ag/PPy–TiO₂', 'XRD & SEM/EDS', 'FTIR Analysis', 'Resistive Humidity Sensing', 'EMI Shielding']
     },
-    'ason': {
-      id: 'ason',
-      number: '02',
-      title: 'ASON',
-      category: 'Systems · Networking',
-      theme: 'purple',
-      statusClass: 'badge-patent',
-      desc: '"A research-grade system prototype unifying operating system and network awareness into a single autonomous fabric capable of observing and sustaining its own condition."',
-      problem: 'Traditional systems require manual intervention when OS or network faults occur — recovery is slow and reactive.',
-      solution: '[Details withheld — patent in preparation]',
-      impact: (isAsonPatentFiled 
-        ? 'Patent filed. Full implementation details intentionally withheld under ongoing patent preparation.' 
-        : 'Full implementation details intentionally withheld under ongoing patent preparation [Status: ' + STATUS_ASON + '].'),
-      hardwareSpecs: 'Status: ' + STATUS_ASON + ' · Architecture details withheld under patent preparation.',
-      tech: ['Autonomous Fabric', 'OS & Network Awareness', 'Self-Healing Topology', 'Fault Recovery', 'System Prototype']
-    },
-    'aria': {
-      id: 'aria',
-      number: '03',
-      title: 'ARIA',
-      category: 'Ongoing Capstone · Research',
-      theme: 'cosmic',
-      statusClass: 'badge-progress',
-      desc: '"An ongoing capstone research prototype currently under literature review and prospective patent evaluation."',
-      problem: 'Conventional smart sensors read variables in isolation and rely on centralized cloud processing, raising latency, cost, and privacy vulnerabilities.',
-      solution: '[Architecture and hardware details withheld — ongoing capstone project under literature review and prospective patent evaluation]',
-      impact: 'Ongoing capstone project. Following comprehensive research paper analysis and prospective patent evaluation, full implementation details are intentionally withheld.',
-      hardwareSpecs: 'Status: Ongoing capstone project · Prospective patent evaluation active following extensive literature review. Architecture & hardware details withheld.',
-      tech: ['System Prototype', 'Capstone Research', 'Patent Evaluation']
-    },
     'pictournic': {
       id: 'pictournic',
-      number: '04',
+      number: '02',
       title: 'Pictournic: Travel & Creative Portal',
       category: 'Web Development · Live · Production',
       theme: 'warm',
@@ -488,10 +246,17 @@
 
     currentActiveId = projectId;
 
-    // Update active tab styling
+    // Update active tab styling & aria-selected state
     tabButtons.forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.projectId === projectId);
+      const isActive = btn.dataset.projectId === projectId;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
+
+    const featuredCard = document.getElementById('featured-project-card');
+    if (featuredCard) {
+      featuredCard.setAttribute('aria-labelledby', `tab-${projectId}`);
+    }
 
     // Content fade animation
     const container = document.getElementById('featured-project-container');
@@ -524,18 +289,6 @@
         ambientPurple.style.opacity = '0.15';
         ambientPurple.style.transform = 'scale(0.9)';
         ambientWarm.style.opacity = '0';
-      } else if (projectId === 'ason') {
-        ambientCyan.style.opacity = '0.15';
-        ambientCyan.style.transform = 'scale(0.9)';
-        ambientPurple.style.opacity = '0.85';
-        ambientPurple.style.transform = 'scale(1.2)';
-        ambientWarm.style.opacity = '0';
-      } else if (projectId === 'aria') {
-        ambientCyan.style.opacity = '0.6';
-        ambientCyan.style.transform = 'scale(1.05)';
-        ambientPurple.style.opacity = '0.5';
-        ambientPurple.style.transform = 'scale(1.05)';
-        ambientWarm.style.opacity = '0.15';
       } else if (projectId === 'pictournic') {
         ambientCyan.style.opacity = '0.25';
         ambientCyan.style.transform = 'scale(0.95)';
@@ -655,7 +408,7 @@
       }
       const newBtn = document.getElementById('btn-open-project-details');
       if (newBtn) {
-        newBtn.addEventListener('click', () => openProjectModal(currentActiveId));
+        newBtn.addEventListener('click', () => openProjectModal(currentActiveId, newBtn));
       }
     }
 
@@ -766,7 +519,7 @@
     `;
 
     if (window.ModalManager) {
-      window.ModalManager.open(projectModal, triggerEl || btnOpenDetails);
+      window.ModalManager.open(projectModal, triggerEl || document.getElementById('btn-open-project-details'));
     } else {
       projectModal.classList.add('open');
       projectModal.setAttribute('aria-hidden', 'false');
@@ -798,7 +551,7 @@
         </div>
 
         ${Object.values(projectsData).map(p => `
-          <div class="contact-card" style="flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; cursor: pointer; background: rgba(14, 18, 30, 0.85);" data-open-project="${p.id}">
+          <div class="contact-card" style="flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; cursor: pointer; background: rgba(14, 18, 30, 0.85);" data-open-project="${p.id}" tabindex="0" role="button" aria-label="Open details for ${p.title}">
             <div style="display: flex; justify-content: space-between; align-items: baseline; width: 100%; flex-wrap: wrap; gap: 0.5rem;">
               <h4 style="font-family: var(--font-editorial); font-size: 1.5rem; color: #fff;">${p.number} — ${p.title}</h4>
               <span class="badge-status ${p.statusClass}" style="font-size: 0.72rem;">${p.category}</span>
@@ -844,15 +597,24 @@
       </div>
     `;
 
-    // Click handler for modal items
+    // Click & keyboard handler for modal items
     modalAllProjectsBody.querySelectorAll('[data-open-project]').forEach(card => {
-      card.addEventListener('click', () => {
+      const openFromAllProjects = () => {
         if (window.ModalManager) {
           window.ModalManager.close(allProjectsModal);
         } else {
           allProjectsModal.classList.remove('open');
         }
-        openProjectModal(card.dataset.openProject, card);
+        openProjectModal(card.dataset.openProject, btnViewAll || card);
+      };
+
+      card.addEventListener('click', openFromAllProjects);
+      card.addEventListener('keydown', (e) => {
+        if (e.target.closest('a')) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openFromAllProjects();
+        }
       });
     });
 
@@ -865,10 +627,28 @@
   }
 
   // Event Listeners
-  tabButtons.forEach(btn => {
+  tabButtons.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.projectId;
       updateFeaturedCard(id);
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      let nextIdx = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        nextIdx = (idx + 1) % tabButtons.length;
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+      } else if (e.key === 'Home') {
+        nextIdx = 0;
+      } else if (e.key === 'End') {
+        nextIdx = tabButtons.length - 1;
+      }
+      if (nextIdx !== null && tabButtons[nextIdx]) {
+        e.preventDefault();
+        tabButtons[nextIdx].focus();
+        updateFeaturedCard(tabButtons[nextIdx].dataset.projectId);
+      }
     });
   });
 
@@ -919,20 +699,6 @@
           }
         }
       });
-    }
-  });
-
-  // Keyboard accessibility: Escape key closes modals
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (projectModal && projectModal.classList.contains('open')) {
-        projectModal.classList.remove('open');
-        projectModal.setAttribute('aria-hidden', 'true');
-      }
-      if (allProjectsModal && allProjectsModal.classList.contains('open')) {
-        allProjectsModal.classList.remove('open');
-        allProjectsModal.setAttribute('aria-hidden', 'true');
-      }
     }
   });
 

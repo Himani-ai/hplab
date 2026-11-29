@@ -22,6 +22,7 @@
   <!-- Google Fonts: Cormorant Garamond (Headlines), Inter (Body), Caveat (Handwritten annotations), JetBrains Mono (Code/Metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <!-- Favicon -->
@@ -31,9 +32,10 @@
   <link rel="apple-touch-icon" href="favicon.png?v=2">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=3.0">
+  <link rel="stylesheet" href="css/style.css?v=3.4">
 </head>
 <body class="theme-space">
+  <a href="#scroll-container" class="skip-link">Skip to main content</a>
   <!-- Fixed Interactive Cosmic Canvas Background -->
   <canvas id="space-canvas" aria-hidden="true"></canvas>
 
@@ -79,7 +81,7 @@
 
         <button type="button" id="nav-resume-btn" class="nav-resume-btn" aria-label="View Resume">RESUME</button>
 
-        <button id="audio-toggle" class="audio-btn" aria-label="Toggle Cosmic Ambient Audio" title="Toggle Cosmic Ambient Audio">
+        <button id="audio-toggle" class="audio-btn" aria-pressed="false" aria-label="Toggle Cosmic Ambient Audio" title="Toggle Cosmic Ambient Audio">
           <span class="soundwave-bars">
             <span class="bar bar-1"></span>
             <span class="bar bar-2"></span>
@@ -162,7 +164,6 @@
               <div class="hero-chips-row">
                 <a href="#act-03" class="hero-chip hero-chip-link" data-jump-project="tio2"><span class="chip-dot"></span>Presented at NCQTAM-2026</a>
                 <a href="https://pictournic.com" target="_blank" rel="noopener noreferrer" class="hero-chip hero-chip-link"><span class="chip-dot dot-cyan"></span>Live client site: pictournic.com ↗</a>
-                <a href="#act-03" class="hero-chip hero-chip-link" data-jump-project="aria"><span class="chip-dot dot-purple"></span>Ongoing Capstone: ARIA</a>
               </div>
             </div>
 
@@ -196,6 +197,7 @@
                      alt="Silhouette looking into starry cosmic galaxy" 
                      class="cosmic-hero-img" 
                      loading="eager"
+                     fetchpriority="high"
                      decoding="async"
                      width="1200"
                      height="800"
@@ -212,13 +214,13 @@
             </div>
           </div>
         </div>
-
-        <!-- Scroll Indicator Hint -->
-        <a href="#act-02" class="scroll-hint-btn" aria-label="Scroll to begin">
-          <span class="scroll-arrow">↓</span>
-          <span class="scroll-text">SCROLL TO BEGIN</span>
-        </a>
       </div>
+
+      <!-- Scroll Indicator Hint -->
+      <a href="#act-02" class="scroll-hint-btn" aria-label="Scroll to begin">
+        <span class="scroll-arrow">↓</span>
+        <span class="scroll-text">SCROLL TO BEGIN</span>
+      </a>
     </section>
 
 
@@ -267,7 +269,7 @@
               </div>
 
               <!-- Polaroid: Retro Computer Workstation -->
-              <div class="polaroid-card polaroid-retro" style="--rotation: 3deg; --top: 6%; --left: 32%;">
+              <div class="polaroid-card polaroid-retro" style="--rotation: 3deg; --top: 6%; --left: 32%;" tabindex="0" role="button" aria-label="Inspect photo: first terminal 2008">
                 <div class="pushpin pin-red"></div>
                 <div class="polaroid-inner">
                   <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=700&auto=format&fit=crop" 
@@ -283,7 +285,7 @@
               </div>
 
               <!-- Polaroid: Starry Night / Wonder -->
-              <div class="polaroid-card polaroid-stars" style="--rotation: -4deg; --top: 2%; --left: 68%;">
+              <div class="polaroid-card polaroid-stars" style="--rotation: -4deg; --top: 2%; --left: 68%;" tabindex="0" role="button" aria-label="Inspect photo: night sky questions">
                 <div class="washi-tape tape-bronze"></div>
                 <div class="polaroid-inner">
                   <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=700&auto=format&fit=crop" 
@@ -298,7 +300,7 @@
               </div>
 
               <!-- Vintage Compass & Blueprints Diagram -->
-              <div class="polaroid-card polaroid-diagram" style="--rotation: 2deg; --top: 48%; --left: 28%;">
+              <div class="polaroid-card polaroid-diagram" style="--rotation: 2deg; --top: 48%; --left: 28%;" tabindex="0" role="button" aria-label="Inspect photo: blueprints and compass">
                 <div class="washi-tape tape-dark"></div>
                 <div class="polaroid-inner">
                   <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=700&auto=format&fit=crop" 
@@ -313,7 +315,7 @@
               </div>
 
               <!-- Mini Polaroid: Micro Flora / Exploration -->
-              <div class="polaroid-card polaroid-plant" style="--rotation: -6deg; --top: 50%; --left: 6%;">
+              <div class="polaroid-card polaroid-plant" style="--rotation: -6deg; --top: 50%; --left: 6%;" tabindex="0" role="button" aria-label="Inspect photo: roots">
                 <div class="pushpin pin-brass"></div>
                 <div class="polaroid-inner">
                   <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=600&auto=format&fit=crop" 
@@ -329,19 +331,19 @@
 
               <!-- Interactive Vintage Book Stack -->
               <div class="vintage-book-stack" style="--top: 40%; --left: 70%;">
-                <div class="book-spine book-tech" data-book="technology">
+                <div class="book-spine book-tech" data-book="technology" tabindex="0" role="button" aria-label="Read note on Technology">
                   <span class="book-label">TECHNOLOGY</span>
                   <span class="book-tooltip">Early fascination with silicon, circuits, and algorithms.</span>
                 </div>
-                <div class="book-spine book-art" data-book="art">
+                <div class="book-spine book-art" data-book="art" tabindex="0" role="button" aria-label="Read note on Art">
                   <span class="book-label">ART</span>
                   <span class="book-tooltip">Sketching, oils, watercolor, and visual expression.</span>
                 </div>
-                <div class="book-spine book-music" data-book="music">
+                <div class="book-spine book-music" data-book="music" tabindex="0" role="button" aria-label="Read note on Music">
                   <span class="book-label">MUSIC</span>
                   <span class="book-tooltip">Harmonics, acoustic guitar, and emotive frequencies.</span>
                 </div>
-                <div class="book-spine book-travel" data-book="travel">
+                <div class="book-spine book-travel" data-book="travel" tabindex="0" role="button" aria-label="Read note on Travel">
                   <span class="book-label">TRAVEL</span>
                   <span class="book-tooltip">Traversing mountain ridges and historic horizons.</span>
                 </div>
@@ -377,8 +379,8 @@
         <!-- Lab Interactive Showcase: Left List & Right Featured Card -->
         <div class="lab-layout">
           <!-- Left Projects Navigation List -->
-          <div class="lab-projects-list reveal-item" id="lab-projects-list">
-            <button class="project-tab-btn active" data-project-id="tio2">
+          <div class="lab-projects-list reveal-item" id="lab-projects-list" role="tablist" aria-label="Featured Projects">
+            <button type="button" class="project-tab-btn active" id="tab-tio2" data-project-id="tio2" role="tab" aria-selected="true" aria-controls="featured-project-card">
               <span class="tab-index">01</span>
               <span class="tab-info">
                 <span class="tab-name">TiO₂ Nanoparticle Research</span>
@@ -387,26 +389,8 @@
               <span class="tab-arrow">→</span>
             </button>
 
-            <button class="project-tab-btn" data-project-id="ason">
+            <button type="button" class="project-tab-btn" id="tab-pictournic" data-project-id="pictournic" role="tab" aria-selected="false" aria-controls="featured-project-card">
               <span class="tab-index">02</span>
-              <span class="tab-info">
-                <span class="tab-name">ASON</span>
-                <span class="tab-badge">Systems · Networking</span>
-              </span>
-              <span class="tab-arrow">→</span>
-            </button>
-
-            <button class="project-tab-btn" data-project-id="aria">
-              <span class="tab-index">03</span>
-              <span class="tab-info">
-                <span class="tab-name">ARIA</span>
-                <span class="tab-badge">Ongoing Capstone · Research</span>
-              </span>
-              <span class="tab-arrow">→</span>
-            </button>
-
-            <button class="project-tab-btn" data-project-id="pictournic">
-              <span class="tab-index">04</span>
               <span class="tab-info">
                 <span class="tab-name">Pictournic: Travel & Creative Portal</span>
                 <span class="tab-badge">Web Development · Live · Production</span>
@@ -415,7 +399,7 @@
             </button>
 
             <div class="view-all-wrapper">
-              <button class="btn-text-glow" id="btn-view-all-projects">
+              <button type="button" class="btn-text-glow" id="btn-view-all-projects">
                 <span>VIEW ALL PROJECTS</span>
                 <span class="btn-arrow">→</span>
               </button>
@@ -424,7 +408,7 @@
 
           <!-- Right Featured Project Display Card -->
           <div class="lab-featured-wrapper reveal-item" id="featured-project-container">
-            <article class="featured-card">
+            <article class="featured-card" id="featured-project-card" role="tabpanel" aria-labelledby="tab-tio2">
               <!-- Card Top Bar -->
               <div class="featured-card-header">
                 <div class="featured-badges">
@@ -552,32 +536,32 @@
 
             <!-- Interactive Category Filter Pills -->
             <nav class="human-categories" aria-label="Passions and Hobbies">
-              <button class="category-pill active" data-filter="all">
+              <button type="button" class="category-pill active" data-filter="all" aria-pressed="true">
                 <span class="cat-icon">✦</span>
                 <span class="cat-name">ALL FACETS</span>
               </button>
 
-              <button class="category-pill" data-filter="artist">
+              <button type="button" class="category-pill" data-filter="artist" aria-pressed="false">
                 <span class="cat-icon">⭐</span>
                 <span class="cat-name">ARTIST</span>
               </button>
 
-              <button class="category-pill" data-filter="musician">
+              <button type="button" class="category-pill" data-filter="musician" aria-pressed="false">
                 <span class="cat-icon">🎵</span>
                 <span class="cat-name">MUSICIAN</span>
               </button>
 
-              <button class="category-pill" data-filter="traveler">
+              <button type="button" class="category-pill" data-filter="traveler" aria-pressed="false">
                 <span class="cat-icon">🧭</span>
                 <span class="cat-name">TRAVELER</span>
               </button>
 
-              <button class="category-pill" data-filter="plants">
+              <button type="button" class="category-pill" data-filter="plants" aria-pressed="false">
                 <span class="cat-icon">🌿</span>
                 <span class="cat-name">PLANTS</span>
               </button>
 
-              <button class="category-pill" data-filter="fish">
+              <button type="button" class="category-pill" data-filter="fish" aria-pressed="false">
                 <span class="cat-icon">🐟</span>
                 <span class="cat-name">FISH KEEPER</span>
               </button>
@@ -590,7 +574,7 @@
               
               <!-- 1. ARTIST: Dot-Mandala Artwork -->
               <div class="mosaic-item item-artist" data-category="artist" style="--tilt: -3deg;">
-                <div class="polaroid-frame" data-img-title="Mandala Art &amp; Painting" data-caption="Intricate dot-mandala work, color harmony, and mindful brushstrokes.">
+                <div class="polaroid-frame" data-img-title="Mandala Art &amp; Painting" data-caption="Intricate dot-mandala work, color harmony, and mindful brushstrokes." tabindex="0" role="button" aria-label="Enlarge photo: Mandala Art and Painting">
                   <img src="assets/human-artist.jpg" 
                        alt="Colorful hand-painted dot-mandala artwork on dark canvas" 
                        class="mosaic-img"
@@ -607,7 +591,7 @@
 
               <!-- 2. MUSICIAN: Acoustic Guitar -->
               <div class="mosaic-item item-musician" data-category="musician" style="--tilt: 2deg;">
-                <div class="polaroid-frame" data-img-title="Acoustic Harmony" data-caption="Acoustic guitar sessions and melodies between builds.">
+                <div class="polaroid-frame" data-img-title="Acoustic Harmony" data-caption="Acoustic guitar sessions and melodies between builds." tabindex="0" role="button" aria-label="Enlarge photo: Acoustic Harmony">
                   <img src="assets/human-musician.jpg" 
                        alt="Playing acoustic guitar with a violin nearby" 
                        class="mosaic-img"
@@ -624,7 +608,7 @@
 
               <!-- 3. TRAVELER: Coastal Cliffs & Ocean Spray -->
               <div class="mosaic-item item-traveler" data-category="traveler" style="--tilt: -2deg;">
-                <div class="polaroid-frame" data-img-title="Coastal Horizons" data-caption="Ocean spray, rocky coastlines, and endless blue horizons.">
+                <div class="polaroid-frame" data-img-title="Coastal Horizons" data-caption="Ocean spray, rocky coastlines, and endless blue horizons." tabindex="0" role="button" aria-label="Enlarge photo: Coastal Horizons">
                   <img src="assets/human-travel-coast.jpg" 
                        alt="Ocean waves crashing against rocky coastal cliffs" 
                        class="mosaic-img"
@@ -641,7 +625,7 @@
 
               <!-- 4. TRAVELER: Tropical Beach -->
               <div class="mosaic-item item-traveler" data-category="traveler" style="--tilt: 4deg;">
-                <div class="polaroid-frame" data-img-title="Tropical Shorelines" data-caption="Warm sand, swaying palms, and quiet seaside afternoons.">
+                <div class="polaroid-frame" data-img-title="Tropical Shorelines" data-caption="Warm sand, swaying palms, and quiet seaside afternoons." tabindex="0" role="button" aria-label="Enlarge photo: Tropical Shorelines">
                   <img src="assets/human-travel-beach.jpg" 
                        alt="Palm-lined tropical sandy beach with thatched umbrellas and blue sky" 
                        class="mosaic-img"
@@ -658,7 +642,7 @@
 
               <!-- 5. PLANTS: Hibiscus Flower -->
               <div class="mosaic-item item-plants" data-category="plants" style="--tilt: -3.5deg;">
-                <div class="polaroid-frame" data-img-title="Garden Blooms" data-caption="Vibrant home garden blooms and leafy green companions.">
+                <div class="polaroid-frame" data-img-title="Garden Blooms" data-caption="Vibrant home garden blooms and leafy green companions." tabindex="0" role="button" aria-label="Enlarge photo: Garden Blooms">
                   <img src="assets/human-plants.jpg" 
                        alt="Vibrant orange and red hibiscus flower in a lush green garden" 
                        class="mosaic-img"
@@ -675,7 +659,7 @@
 
               <!-- 6. FISH KEEPER: Freshwater Aquarium -->
               <div class="mosaic-item item-fish" data-category="fish" style="--tilt: 2.5deg;">
-                <div class="polaroid-frame" data-img-title="Aquarium Corner" data-caption="Goldfish, angelfish, and peaceful moments watching the tank.">
+                <div class="polaroid-frame" data-img-title="Aquarium Corner" data-caption="Goldfish, angelfish, and peaceful moments watching the tank." tabindex="0" role="button" aria-label="Enlarge photo: Aquarium Corner">
                   <img src="assets/human-fish.jpg" 
                        alt="Freshwater aquarium with goldfish, angelfish, and greenery" 
                        class="mosaic-img"
@@ -1042,20 +1026,13 @@
           </div>
           
           <div class="resume-section">
-            <h5 class="resume-section-title">PATENTS & RESEARCH</h5>
+            <h5 class="resume-section-title">RESEARCH</h5>
             <div class="resume-entry">
               <div class="resume-entry-header">
                 <strong>TiO₂ Nanoparticle Research (Ag/PPy–TiO₂ Nanocomposite)</strong>
                 <span class="resume-entry-date">Presented · NCQTAM-2026</span>
               </div>
               <p>TiO₂ nanoparticles made by a green combustion route using Tulsi leaf extract reducing agent, loaded at 2–10 wt% into a silver-decorated polypyrrole matrix. Reversible 13–97% RH sensing and S-band (2–3 GHz) EMI shielding. Presented at NCQTAM-2026, REVA University.</p>
-            </div>
-            <div class="resume-entry">
-              <div class="resume-entry-header">
-                <strong>ASON</strong>
-                <span class="resume-entry-date">[TODO: Provisional application filed | Patent filed | In preparation] · 2026</span>
-              </div>
-              <p>Research-grade system prototype unifying operating system and network awareness into a single autonomous fabric capable of observing and sustaining its own condition. Architecture details withheld under patent preparation.</p>
             </div>
           </div>
 
@@ -1067,13 +1044,6 @@
                 <span class="resume-entry-date">Live at pictournic.com</span>
               </div>
               <p>Complete custom travel portal featuring interactive India mapping, a destination globe, travel recommendation tools, and live inquiry flows.</p>
-            </div>
-            <div class="resume-entry">
-              <div class="resume-entry-header">
-                <strong>ARIA</strong>
-                <span class="resume-entry-date">Ongoing Capstone · Patent Evaluation</span>
-              </div>
-              <p>Ongoing capstone research prototype. Implementation and architecture details withheld under ongoing research and prospective patent evaluation.</p>
             </div>
             <!-- Earlier Work: Single-sentence line -->
             <div class="resume-entry earlier-work-entry">
@@ -1103,7 +1073,7 @@
               </div>
               <div class="resume-skill-group">
                 <strong class="skill-group-title">Research:</strong>
-                <span class="skill-group-items">XRD/SEM/FTIR characterization, green combustion synthesis <span class="skill-project-tag">(TiO₂)</span>, multidisciplinary research across capstone & system projects</span>
+                <span class="skill-group-items">XRD/SEM/FTIR characterization, green combustion synthesis <span class="skill-project-tag">(TiO₂)</span>, experimental materials research</span>
               </div>
             </div>
           </div>
@@ -1128,7 +1098,7 @@
     <div class="modal-dialog modal-large" role="dialog" aria-modal="true" aria-labelledby="modal-all-projects-title">
       <div class="modal-header">
         <div class="modal-title-meta">
-          <span class="modal-badge badge-patent">PORTFOLIO REPOSITORY</span>
+          <span class="modal-badge badge-repo">PORTFOLIO REPOSITORY</span>
           <h3 class="modal-title" id="modal-all-projects-title">All Research & Engineering Projects</h3>
         </div>
         <button class="modal-close-btn" id="modal-all-projects-close" aria-label="Close dialog">&times;</button>
@@ -1149,10 +1119,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/space-canvas.js?v=3.0"></script>
-  <script src="js/audio.js?v=2.7"></script>
-  <script src="js/projects.js?v=3.2"></script>
-  <script src="js/collage.js?v=2.7"></script>
-  <script src="js/main.js?v=3.1"></script>
+  <script src="js/space-canvas.js?v=3.3"></script>
+  <script src="js/audio.js?v=3.3"></script>
+  <script src="js/projects.js?v=3.3"></script>
+  <script src="js/collage.js?v=3.3"></script>
+  <script src="js/main.js?v=3.3"></script>
 </body>
 </html>

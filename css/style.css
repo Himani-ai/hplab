@@ -1516,6 +1516,20 @@ body {
   display: block;
 }
 
+.visual-canvas-frame.has-screenshot {
+  aspect-ratio: 1024 / 539;
+  max-height: 420px;
+  width: 100%;
+  background: #060912;
+}
+
+.project-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* Animated SVG Elements */
 @keyframes pulseRing {
   0% { transform: scale(0.97); opacity: 0.45; }

@@ -449,7 +449,8 @@
       solution: 'Designed and developed a complete travel portal from scratch — featuring an interactive India map, destination globe, recommendation tools, and live inquiry flows.',
       impact: 'Live in production at pictournic.com. Continuously iterating branding, visual polish, and responsive navigation based on real client feedback.',
       liveUrl: 'https://pictournic.com',
-      mediaPlaceholder: 'Live URL: https://pictournic.com · [TODO: screenshot or GitHub link]',
+      screenshot: 'assets/pictournic-preview.jpg',
+      screenshotAlt: 'Pictournic interactive 3D destination globe and travel explorer',
       tech: ['Interactive India Map', '3D Destination Globe', 'Recommendation Engine', 'Live Inquiry Flow', 'HTML5 / CSS3 / JavaScript']
     }
   };
@@ -680,9 +681,15 @@
 
     modalProjectBody.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-        <div class="visual-canvas-frame" style="max-height: 280px; width: 100%;">
-          ${projectVisuals[projectId] || ''}
-        </div>
+        ${data.screenshot ? `
+          <div class="visual-canvas-frame has-screenshot">
+            <img src="${data.screenshot}" alt="${data.screenshotAlt || data.title}" class="project-visual-img" width="1024" height="539" loading="lazy" decoding="async">
+          </div>
+        ` : `
+          <div class="visual-canvas-frame" style="max-height: 280px; width: 100%;">
+            ${projectVisuals[projectId] || ''}
+          </div>
+        `}
 
         <div style="padding-left: 0.25rem;">
           <p style="font-size: 0.95rem; font-style: italic; color: #94a3b8; line-height: 1.5; margin-bottom: 0.35rem;">${data.desc}</p>

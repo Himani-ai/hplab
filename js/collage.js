@@ -11,20 +11,28 @@
   const lightboxDesc = document.getElementById('lightbox-desc');
 
   // Open Lightbox
-  function openLightbox(src, title, desc) {
+  function openLightbox(src, title, desc, triggerEl) {
     if (!lightboxModal || !lightboxImg) return;
     lightboxImg.src = src;
     lightboxTitle.textContent = title || '';
     lightboxDesc.textContent = desc || '';
-    lightboxModal.classList.add('open');
-    lightboxModal.setAttribute('aria-hidden', 'false');
+    if (window.ModalManager) {
+      window.ModalManager.open(lightboxModal, triggerEl);
+    } else {
+      lightboxModal.classList.add('open');
+      lightboxModal.setAttribute('aria-hidden', 'false');
+    }
   }
 
   // Close Lightbox
   function closeLightbox() {
     if (!lightboxModal) return;
-    lightboxModal.classList.remove('open');
-    lightboxModal.setAttribute('aria-hidden', 'true');
+    if (window.ModalManager) {
+      window.ModalManager.close(lightboxModal);
+    } else {
+      lightboxModal.classList.remove('open');
+      lightboxModal.setAttribute('aria-hidden', 'true');
+    }
   }
 
   if (lightboxClose) {
@@ -76,7 +84,7 @@
       const title = frame.dataset.imgTitle || 'Memory Snapshot';
       const caption = frame.dataset.caption || '';
       if (img) {
-        openLightbox(img.src, title, caption);
+        openLightbox(img.src, title, caption, frame);
       }
     });
   });
@@ -90,7 +98,8 @@
         openLightbox(
           img.src,
           caption ? caption.textContent.toUpperCase() : 'Origin Memory',
-          'A glimpse into early curiosity, tinkering, and lifelong wonders.'
+          'A glimpse into early curiosity, tinkering, and lifelong wonders.',
+          card
         );
       });
     }

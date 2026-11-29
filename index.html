@@ -28,7 +28,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=2.6">
+  <link rel="stylesheet" href="css/style.css?v=2.7">
 </head>
 <body class="theme-space">
   <!-- Fixed Interactive Cosmic Canvas Background -->
@@ -131,11 +131,20 @@
               <h2 class="entry-name">HIMANI PRABHU</h2>
               <p class="entry-tagline">Engineer · Builder · Creative Technologist</p>
               <p class="entry-sub-tagline">CSE student at PES University building IoT, edge-AI and web products.</p>
+              <div class="hero-chips-row">
+                <span class="hero-chip"><span class="chip-dot"></span>Presented at NCQTAM-2026</span>
+                <a href="https://pictournic.com" target="_blank" rel="noopener noreferrer" class="hero-chip hero-chip-link"><span class="chip-dot dot-cyan"></span>Live client site: pictournic.com ↗</a>
+                <span class="hero-chip"><span class="chip-dot dot-purple"></span>Capstone: ARIA · TinyML</span>
+              </div>
             </div>
 
             <div class="entry-cta">
               <a href="#act-02" class="btn-pill btn-glow">
                 <span>EXPLORE MY WORLD</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <a href="#act-03" class="btn-pill btn-outline">
+                <span>VIEW MY WORK</span>
                 <span class="btn-arrow">→</span>
               </a>
             </div>
@@ -350,8 +359,7 @@
               <span class="tab-index">02</span>
               <span class="tab-info">
                 <span class="tab-name">ASON: Adaptive Self-Healing OS Network</span>
-                <!-- Reminder: Use "Patent Pending" only if an application has actually been filed with the patent office. -->
-                <span class="tab-badge">Systems · Networking · [TODO: "Provisional application filed" or "Patent filed" or "In preparation"]</span>
+                <span class="tab-badge">Systems · Networking</span>
               </span>
               <span class="tab-arrow">→</span>
             </button>
@@ -409,6 +417,7 @@
                   <p class="featured-desc" id="featured-desc">
                     "Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, synthesized using a natural, plant-based approach."
                   </p>
+                  <p class="featured-credit" id="featured-credit">Team project developed with 2 peers under faculty mentorship.</p>
                 </div>
 
                 <!-- 3-Column Problem / Solution / Impact Grid -->
@@ -423,14 +432,14 @@
                   <div class="breakdown-item item-solution">
                     <span class="breakdown-label">SOLUTION</span>
                     <p class="breakdown-text" id="featured-solution">
-                      TiO₂ nanoparticles derived via Tulsi leaf extract hydrothermal calcination in a silver-decorated polypyrrole matrix.
+                      TiO₂ nanoparticles made by a green combustion route using Tulsi (Ocimum tenuiflorum) leaf extract as the reducing agent, then loaded at 2–10 wt% into a silver-decorated polypyrrole matrix.
                     </p>
                   </div>
 
                   <div class="breakdown-item item-impact">
                     <span class="breakdown-label">IMPACT</span>
                     <p class="breakdown-text" id="featured-impact">
-                      Characterized via XRD/SEM/FTIR at NCQTAM-2026 (REVA Univ); demonstrated rapid kinetics now moving to sensing circuits.
+                      XRD, SEM/EDS and FTIR confirmed uniform TiO₂ dispersion in the matrix. Thin films responded across 13–97% RH with a reversible response, and the composites were also tested for AC conductivity and EMI shielding in the S-band (2–3 GHz). Presented at NCQTAM-2026, REVA University.
                     </p>
                   </div>
                 </div>
@@ -440,18 +449,19 @@
                   <div class="metric-item">
                     <span class="metric-label">Crystallite Size</span>
                     <span class="metric-value">18nm</span>
-                  </div>
-                  <div class="metric-item">
-                    <span class="metric-label">Response Time</span>
-                    <span class="metric-value">[TODO: response time]</span>
+                    <!-- [TODO: verify against XRD] -->
                   </div>
                   <div class="metric-item">
                     <span class="metric-label">Humidity Range</span>
-                    <span class="metric-value">[TODO: humidity range tested]</span>
+                    <span class="metric-value">13–97% RH</span>
                   </div>
                   <div class="metric-item">
-                    <span class="metric-label">Sensitivity</span>
-                    <span class="metric-value">[TODO: sensitivity]</span>
+                    <span class="metric-label">TiO₂ Loading</span>
+                    <span class="metric-value">2–10 wt%</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-label">Also Tested</span>
+                    <span class="metric-value">EMI shielding · S-band 2–3 GHz</span>
                   </div>
                 </div>
 
@@ -461,12 +471,13 @@
                 <!-- Bottom Row: Tech Tags & Action Buttons -->
                 <div class="featured-footer-row">
                   <div class="featured-tech-stack" id="featured-tech-stack">
-                    <span class="tech-tag">Green Synthesis</span>
+                    <span class="tech-tag">Combustion Synthesis</span>
                     <span class="tech-tag">Tulsi Leaf Extract</span>
                     <span class="tech-tag">Ag/PPy–TiO₂</span>
-                    <span class="tech-tag">XRD & SEM</span>
+                    <span class="tech-tag">XRD & SEM/EDS</span>
                     <span class="tech-tag">FTIR Analysis</span>
                     <span class="tech-tag">Resistive Humidity Sensing</span>
+                    <span class="tech-tag">EMI Shielding</span>
                   </div>
 
                   <div class="featured-actions" id="featured-actions-container">
@@ -664,7 +675,7 @@
             </h2>
 
             <p class="signal-subtext">
-              Let's build something interesting together. Whether it's an ambitious technical project, research collaboration, or just sharing a book recommendation.
+              I'm looking for <span class="text-glow-cyan">[TODO: internships / research collaborations / freelance web or IoT projects]</span>. If you're building something in embedded, edge-AI or frontend, I'd like to hear about it.
             </p>
 
             <!-- Direct Contact Channel Cards -->
@@ -738,15 +749,19 @@
             <form class="signal-form" id="signal-contact-form">
               <div class="form-inputs-row">
                 <div class="input-field">
+                  <label for="contact-name" class="input-label">YOUR NAME</label>
                   <input type="text" id="contact-name" name="name" placeholder="Your Name" required autocomplete="name">
                 </div>
                 <div class="input-field">
+                  <label for="contact-email" class="input-label">YOUR EMAIL</label>
                   <input type="email" id="contact-email" name="email" placeholder="Your Email" required autocomplete="email">
                 </div>
               </div>
               <div class="input-field">
+                <label for="contact-message" class="input-label">YOUR MESSAGE</label>
                 <textarea id="contact-message" name="message" rows="3" placeholder="What shall we build or explore together?" required></textarea>
               </div>
+              <div id="contact-form-status" class="form-live-status" role="status" aria-live="polite"></div>
               <button type="submit" class="btn-send-signal">
                 <span>SEND TRANSMISSION</span>
                 <span class="signal-ping">⚡</span>
@@ -909,10 +924,10 @@
 
   <!-- 1. Deep Dive Project Details Modal -->
   <div class="modal-backdrop" id="project-modal" aria-hidden="true">
-    <div class="modal-dialog modal-large">
+    <div class="modal-dialog modal-large" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
       <div class="modal-header">
         <div class="modal-title-meta">
-          <span class="modal-badge" id="modal-project-badge">PATENT PENDING</span>
+          <span class="modal-badge badge-live" id="modal-project-badge">PROJECT SPECIFICATION</span>
           <h3 class="modal-title" id="modal-project-title">TiO₂ Nanoparticle Research</h3>
         </div>
         <button class="modal-close-btn" id="modal-project-close" aria-label="Close dialog">&times;</button>
@@ -926,7 +941,7 @@
 
   <!-- 2. Identity Deep Dive Modal (Act 06) -->
   <div class="modal-backdrop" id="identity-modal" aria-hidden="true">
-    <div class="modal-dialog modal-medium">
+    <div class="modal-dialog modal-medium" role="dialog" aria-modal="true" aria-labelledby="modal-identity-title">
       <div class="modal-header">
         <h3 class="modal-title" id="modal-identity-title">Engineer</h3>
         <button class="modal-close-btn" id="modal-identity-close" aria-label="Close dialog">&times;</button>
@@ -939,7 +954,7 @@
 
   <!-- 3. Photo Lightbox Modal (Act 02 & 04) -->
   <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true">
-    <div class="modal-dialog modal-lightbox">
+    <div class="modal-dialog modal-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
       <button class="modal-close-btn lightbox-close" id="modal-lightbox-close" aria-label="Close dialog">&times;</button>
       <div class="lightbox-img-wrapper">
         <img src="" alt="Enlarged view" id="lightbox-img" decoding="async">
@@ -953,11 +968,11 @@
 
   <!-- 4. Resume Preview Modal -->
   <div class="modal-backdrop" id="resume-modal" aria-hidden="true">
-    <div class="modal-dialog modal-resume">
+    <div class="modal-dialog modal-resume" role="dialog" aria-modal="true" aria-labelledby="modal-resume-title">
       <div class="modal-header">
         <div class="modal-title-meta">
           <span class="modal-badge badge-live">RESUME</span>
-          <h3 class="modal-title">Himani Prabhu</h3>
+          <h3 class="modal-title" id="modal-resume-title">Himani Prabhu</h3>
         </div>
         <button class="modal-close-btn" id="modal-resume-close" aria-label="Close dialog">&times;</button>
       </div>
@@ -976,15 +991,14 @@
                 <strong>TiO₂ Nanoparticle Research (Ag/PPy–TiO₂ Nanocomposite)</strong>
                 <span class="resume-entry-date">Presented · NCQTAM-2026</span>
               </div>
-              <p>Natural, plant-based Tulsi leaf extract synthesis of TiO₂ nanoparticles in a polypyrrole matrix with silver surface decoration for resistive humidity sensing. Presented at NCQTAM-2026, REVA University (NAAC A++).</p>
+              <p>TiO₂ nanoparticles made by a green combustion route using Tulsi leaf extract reducing agent, loaded at 2–10 wt% into a silver-decorated polypyrrole matrix. Reversible 13–97% RH sensing and S-band (2–3 GHz) EMI shielding. Presented at NCQTAM-2026, REVA University.</p>
             </div>
             <div class="resume-entry">
               <div class="resume-entry-header">
                 <strong>ASON: Adaptive Self-Healing OS Network</strong>
-                <!-- Reminder: Use "Patent Pending" only if an application has actually been filed with the patent office. -->
-                <span class="resume-entry-date">[TODO: "Provisional application filed" or "Patent filed" or "In preparation"] · 2026</span>
+                <span class="resume-entry-date">[TODO: Provisional application filed | Patent filed | In preparation] · 2026</span>
               </div>
-              <p>Research-grade system prototype unifying operating system and network awareness into a single autonomous fabric capable of observing and sustaining its own condition.</p>
+              <p>Research-grade system prototype unifying operating system and network awareness into a single autonomous fabric capable of observing and sustaining its own condition. Architecture details withheld under patent preparation.</p>
             </div>
           </div>
 
@@ -1023,15 +1037,16 @@
               </div>
               <div class="resume-skill-group">
                 <strong class="skill-group-title">Frontend:</strong>
-                <span class="skill-group-items">JavaScript, TypeScript, React, HTML5, CSS3, Three.js, Web Audio API <span class="skill-project-tag">(Pictournic, this portfolio)</span></span>
+                <!-- [TODO: verify - only keep React and TypeScript if used in a real project; tag them with that project once confirmed] -->
+                <span class="skill-group-items">JavaScript, HTML5, CSS3, Three.js, Web Audio API <span class="skill-project-tag">(Pictournic, this portfolio)</span></span>
               </div>
               <div class="resume-skill-group">
                 <strong class="skill-group-title">Applied ML & Backend:</strong>
-                <span class="skill-group-items">Python, FastAPI, Node.js, MongoDB, REST APIs</span>
+                <span class="skill-group-items">Python, FastAPI, Node.js, MongoDB, REST APIs <span class="skill-project-tag">(college projects)</span></span>
               </div>
               <div class="resume-skill-group">
                 <strong class="skill-group-title">Research:</strong>
-                <span class="skill-group-items">XRD/SEM/FTIR characterization, green synthesis <span class="skill-project-tag">(TiO₂)</span>, multidisciplinary research across capstone & system projects</span>
+                <span class="skill-group-items">XRD/SEM/FTIR characterization, green combustion synthesis <span class="skill-project-tag">(TiO₂)</span>, multidisciplinary research across capstone & system projects</span>
               </div>
             </div>
           </div>
@@ -1053,11 +1068,11 @@
 
   <!-- 5. All Projects Modal -->
   <div class="modal-backdrop" id="all-projects-modal" aria-hidden="true">
-    <div class="modal-dialog modal-large">
+    <div class="modal-dialog modal-large" role="dialog" aria-modal="true" aria-labelledby="modal-all-projects-title">
       <div class="modal-header">
         <div class="modal-title-meta">
           <span class="modal-badge badge-patent">PORTFOLIO REPOSITORY</span>
-          <h3 class="modal-title">All Research & Engineering Projects</h3>
+          <h3 class="modal-title" id="modal-all-projects-title">All Research & Engineering Projects</h3>
         </div>
         <button class="modal-close-btn" id="modal-all-projects-close" aria-label="Close dialog">&times;</button>
       </div>
@@ -1074,10 +1089,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/space-canvas.js?v=2.6"></script>
-  <script src="js/audio.js?v=2.6"></script>
-  <script src="js/projects.js?v=2.6"></script>
-  <script src="js/collage.js?v=2.6"></script>
-  <script src="js/main.js?v=2.6"></script>
+  <script src="js/space-canvas.js?v=2.7"></script>
+  <script src="js/audio.js?v=2.7"></script>
+  <script src="js/projects.js?v=2.7"></script>
+  <script src="js/collage.js?v=2.7"></script>
+  <script src="js/main.js?v=2.7"></script>
 </body>
 </html>

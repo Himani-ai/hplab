@@ -139,10 +139,15 @@
     });
   }
 
+  // Formspree endpoint constant (Single source of truth for contact transmission)
+  const FORMSPREE_ENDPOINT = "[TODO: Formspree endpoint URL, e.g. https://formspree.io/f/your_form_id]";
+
   // Act 05: Contact Transmission Form
   const contactForm = document.getElementById('signal-contact-form');
+  const contactStatus = document.getElementById('contact-form-status');
+
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = contactForm.querySelector('button[type="submit"]');
       const originalText = btn.innerHTML;
@@ -150,12 +155,62 @@
       btn.innerHTML = '<span>TRANSMITTING...</span> <span class="signal-ping">⏳</span>';
       btn.disabled = true;
 
-      setTimeout(() => {
+      if (contactStatus) {
+        contactStatus.className = 'form-live-status';
+        contactStatus.style.display = 'block';
+        contactStatus.textContent = 'Transmitting message...';
+      }
+
+      // Check if endpoint is configured or still a placeholder
+      const isConfigured = FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes('[TODO');
+
+      if (!isConfigured) {
+        // Fallback simulation when endpoint is pending real Formspree configuration
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          contactForm.reset();
+          if (contactStatus) {
+            contactStatus.className = 'form-live-status success';
+            contactStatus.textContent = 'Transmission simulated (Formspree endpoint pending configuration). Message received! Himani will reply shortly. ✦';
+          }
+          window.showToast('Transmission received! Himani will reply shortly. ✦', 4500);
+        }, 1200);
+        return;
+      }
+
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          contactForm.reset();
+          if (contactStatus) {
+            contactStatus.className = 'form-live-status success';
+            contactStatus.textContent = 'Transmission received successfully! Himani will reply shortly. ✦';
+          }
+          window.showToast('Transmission received! Himani will reply shortly. ✦', 4500);
+        } else {
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error || 'Transmission failed. Please try again or email directly.');
+        }
+      } catch (err) {
         btn.innerHTML = originalText;
         btn.disabled = false;
-        contactForm.reset();
-        window.showToast('Transmission received! Himani will reply shortly. ✦', 4500);
-      }, 1200);
+        if (contactStatus) {
+          contactStatus.className = 'form-live-status error';
+          contactStatus.textContent = 'Could not send message. Please email directly at prabhuhimani35@gmail.com';
+        }
+        window.showToast('Transmission error. Direct email: prabhuhimani35@gmail.com', 5000);
+      }
     });
   }
 
@@ -167,23 +222,35 @@
 
   if (btnViewResume && resumeModal) {
     btnViewResume.addEventListener('click', () => {
-      resumeModal.classList.add('open');
-      resumeModal.setAttribute('aria-hidden', 'false');
+      if (window.ModalManager) {
+        window.ModalManager.open(resumeModal, btnViewResume);
+      } else {
+        resumeModal.classList.add('open');
+        resumeModal.setAttribute('aria-hidden', 'false');
+      }
     });
   }
 
   if (modalResumeClose && resumeModal) {
     modalResumeClose.addEventListener('click', () => {
-      resumeModal.classList.remove('open');
-      resumeModal.setAttribute('aria-hidden', 'true');
+      if (window.ModalManager) {
+        window.ModalManager.close(resumeModal);
+      } else {
+        resumeModal.classList.remove('open');
+        resumeModal.setAttribute('aria-hidden', 'true');
+      }
     });
   }
 
   if (resumeModal) {
     resumeModal.addEventListener('click', (e) => {
       if (e.target === resumeModal) {
-        resumeModal.classList.remove('open');
-        resumeModal.setAttribute('aria-hidden', 'true');
+        if (window.ModalManager) {
+          window.ModalManager.close(resumeModal);
+        } else {
+          resumeModal.classList.remove('open');
+          resumeModal.setAttribute('aria-hidden', 'true');
+        }
       }
     });
   }
@@ -304,23 +371,35 @@
         ${profile.content}
       `;
 
-      identityModal.classList.add('open');
-      identityModal.setAttribute('aria-hidden', 'false');
+      if (window.ModalManager) {
+        window.ModalManager.open(identityModal, card);
+      } else {
+        identityModal.classList.add('open');
+        identityModal.setAttribute('aria-hidden', 'false');
+      }
     });
   });
 
   if (modalIdentityClose && identityModal) {
     modalIdentityClose.addEventListener('click', () => {
-      identityModal.classList.remove('open');
-      identityModal.setAttribute('aria-hidden', 'true');
+      if (window.ModalManager) {
+        window.ModalManager.close(identityModal);
+      } else {
+        identityModal.classList.remove('open');
+        identityModal.setAttribute('aria-hidden', 'true');
+      }
     });
   }
 
   if (identityModal) {
     identityModal.addEventListener('click', (e) => {
       if (e.target === identityModal) {
-        identityModal.classList.remove('open');
-        identityModal.setAttribute('aria-hidden', 'true');
+        if (window.ModalManager) {
+          window.ModalManager.close(identityModal);
+        } else {
+          identityModal.classList.remove('open');
+          identityModal.setAttribute('aria-hidden', 'true');
+        }
       }
     });
   }

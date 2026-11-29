@@ -4,6 +4,78 @@
  * cyan/purple/green border accents, and interactive modal dialogs.
  */
 (function () {
+  // Shared Accessible Modal Manager (Focus trap, trigger restoration, and Escape handling)
+  window.ModalManager = window.ModalManager || (function () {
+    let activeTrigger = null;
+
+    function open(modalEl, triggerEl) {
+      if (!modalEl) return;
+      activeTrigger = triggerEl || document.activeElement;
+      modalEl.classList.add('open');
+      modalEl.setAttribute('aria-hidden', 'false');
+
+      const focusable = modalEl.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (focusable.length > 0) {
+        setTimeout(() => focusable[0].focus(), 50);
+      }
+    }
+
+    function close(modalEl) {
+      if (!modalEl) return;
+      modalEl.classList.remove('open');
+      modalEl.setAttribute('aria-hidden', 'true');
+      if (activeTrigger && typeof activeTrigger.focus === 'function') {
+        try {
+          activeTrigger.focus();
+        } catch (err) {}
+        activeTrigger = null;
+      }
+    }
+
+    function closeAll() {
+      document.querySelectorAll('.modal-backdrop.open').forEach(modal => close(modal));
+    }
+
+    // Trap focus on Tab key & close on Escape
+    window.addEventListener('keydown', (e) => {
+      const activeModal = document.querySelector('.modal-backdrop.open');
+      if (e.key === 'Escape') {
+        if (activeModal) {
+          close(activeModal);
+        }
+        if (typeof window.closeDrawer === 'function') {
+          window.closeDrawer();
+        }
+        return;
+      }
+
+      if (e.key === 'Tab' && activeModal) {
+        const focusable = Array.from(activeModal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+        if (focusable.length === 0) return;
+        const firstEl = focusable[0];
+        const lastEl = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstEl) {
+            e.preventDefault();
+            lastEl.focus();
+          }
+        } else {
+          if (document.activeElement === lastEl) {
+            e.preventDefault();
+            firstEl.focus();
+          }
+        }
+      }
+    });
+
+    return { open, close, closeAll };
+  })();
+
+  // ASON Status Constant: single source of truth for ASON status across the site
+  const STATUS_ASON = "[TODO: Provisional application filed | Patent filed | In preparation]";
+  const isAsonPatentFiled = STATUS_ASON.toLowerCase().includes("patent filed") || STATUS_ASON.toLowerCase().includes("provisional");
+
   // Custom SVG Visualizations for each project
   const projectVisuals = {
     'tio2': `
@@ -323,30 +395,32 @@
       theme: 'cyan',
       statusClass: 'badge-live',
       desc: '"Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, synthesized using a natural, plant-based approach."',
+      credit: 'Team project developed with 2 peers under faculty mentorship.',
       problem: 'Conventional humidity sensors often rely on synthetic industrial precursors and lack sustainable synthesis routes.',
-      solution: 'TiO₂ nanoparticles derived via Tulsi leaf extract hydrothermal calcination in a silver-decorated polypyrrole matrix.',
-      impact: 'Characterized via XRD/SEM/FTIR at NCQTAM-2026 (REVA Univ); demonstrated rapid kinetics now moving to sensing circuits.',
+      solution: 'TiO₂ nanoparticles made by a green combustion route using Tulsi (Ocimum tenuiflorum) leaf extract as the reducing agent, then loaded at 2–10 wt% into a silver-decorated polypyrrole matrix.',
+      impact: 'XRD, SEM/EDS and FTIR confirmed uniform TiO₂ dispersion in the matrix. Thin films responded across 13–97% RH with a reversible response, and the composites were also tested for AC conductivity and EMI shielding in the S-band (2–3 GHz). Presented at NCQTAM-2026, REVA University.',
       metrics: {
-        crystallite: '18nm crystallite',
-        responseTime: '[TODO: response time]',
-        humidityRange: '[TODO: humidity range tested]',
-        sensitivity: '[TODO: sensitivity]'
+        crystallite: '18nm', // [TODO: verify against XRD]
+        humidityRange: '13–97% RH',
+        loading: '2–10 wt%',
+        alsoTested: 'EMI shielding · S-band 2–3 GHz'
       },
-      tech: ['Tulsi Leaf Extract', 'Ag/PPy–TiO₂', 'XRD & SEM', 'FTIR Analysis', 'Resistive Humidity Sensing']
+      tech: ['Combustion Synthesis', 'Tulsi Leaf Extract', 'Ag/PPy–TiO₂', 'XRD & SEM/EDS', 'FTIR Analysis', 'Resistive Humidity Sensing', 'EMI Shielding']
     },
     'ason': {
       id: 'ason',
       number: '02',
       title: 'ASON: Adaptive Self-Healing OS Network',
-      // Reminder: Use "Patent Pending" only if an application has actually been filed with the patent office.
-      category: 'Systems · Networking · [TODO: "Provisional application filed" or "Patent filed" or "In preparation"]',
+      category: 'Systems · Networking',
       theme: 'purple',
       statusClass: 'badge-patent',
       desc: '"A research-grade system prototype unifying operating system and network awareness into a single autonomous fabric capable of observing and sustaining its own condition."',
       problem: 'Traditional systems require manual intervention when OS or network faults occur — recovery is slow and reactive.',
       solution: '[Details withheld — patent in preparation]',
-      impact: 'Patent pending. Full implementation details intentionally withheld under ongoing patent preparation.',
-      hardwareSpecs: 'Status: [TODO: "Provisional application filed" or "Patent filed" or "In preparation"] · Patent preparation active. Architecture details withheld.',
+      impact: (isAsonPatentFiled 
+        ? 'Patent filed. Full implementation details intentionally withheld under ongoing patent preparation.' 
+        : 'Full implementation details intentionally withheld under ongoing patent preparation [Status: ' + STATUS_ASON + '].'),
+      hardwareSpecs: 'Status: ' + STATUS_ASON + ' · Architecture details withheld under patent preparation.',
       tech: ['Autonomous Fabric', 'OS & Network Awareness', 'Self-Healing Topology', 'Fault Recovery', 'System Prototype']
     },
     'aria': {
@@ -474,6 +548,19 @@
     if (titleEl) titleEl.textContent = `${data.number} — ${data.title}`;
     if (categoryEl) categoryEl.textContent = data.category;
     if (descEl) descEl.textContent = data.desc;
+
+    // Credit line under description
+    const creditEl = document.getElementById('featured-credit');
+    if (creditEl) {
+      if (data.credit) {
+        creditEl.style.display = 'block';
+        creditEl.textContent = data.credit;
+      } else {
+        creditEl.style.display = 'none';
+        creditEl.textContent = '';
+      }
+    }
+
     if (problemEl) problemEl.textContent = data.problem;
     if (solutionEl) solutionEl.textContent = data.solution;
     if (impactEl) impactEl.textContent = data.impact;
@@ -492,18 +579,19 @@
           <div class="metric-item">
             <span class="metric-label">Crystallite Size</span>
             <span class="metric-value">${data.metrics.crystallite}</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label">Response Time</span>
-            <span class="metric-value">${data.metrics.responseTime}</span>
+            <!-- [TODO: verify against XRD] -->
           </div>
           <div class="metric-item">
             <span class="metric-label">Humidity Range</span>
             <span class="metric-value">${data.metrics.humidityRange}</span>
           </div>
           <div class="metric-item">
-            <span class="metric-label">Sensitivity</span>
-            <span class="metric-value">${data.metrics.sensitivity}</span>
+            <span class="metric-label">TiO₂ Loading</span>
+            <span class="metric-value">${data.metrics.loading}</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Also Tested</span>
+            <span class="metric-value">${data.metrics.alsoTested}</span>
           </div>
         `;
       } else {
@@ -582,7 +670,7 @@
   }
 
   // Open Detailed Project Modal
-  function openProjectModal(projectId) {
+  function openProjectModal(projectId, triggerEl) {
     const data = projectsData[projectId];
     if (!data) return;
 
@@ -597,7 +685,8 @@
         </div>
 
         <div style="padding-left: 0.25rem;">
-          <p style="font-size: 0.95rem; font-style: italic; color: #94a3b8; line-height: 1.5;">${data.desc}</p>
+          <p style="font-size: 0.95rem; font-style: italic; color: #94a3b8; line-height: 1.5; margin-bottom: 0.35rem;">${data.desc}</p>
+          ${data.credit ? `<p class="featured-credit" style="font-size: 0.78rem; color: #64748b; margin-top: 0.35rem; margin-bottom: 0.85rem;">${data.credit}</p>` : ''}
         </div>
 
         <div class="breakdown-grid" style="gap: 24px;">
@@ -620,18 +709,19 @@
                 <div class="metric-item">
                   <span class="metric-label">Crystallite Size</span>
                   <span class="metric-value">${data.metrics.crystallite}</span>
-                </div>
-                <div class="metric-item">
-                  <span class="metric-label">Response Time</span>
-                  <span class="metric-value">${data.metrics.responseTime}</span>
+                  <!-- [TODO: verify against XRD] -->
                 </div>
                 <div class="metric-item">
                   <span class="metric-label">Humidity Range</span>
                   <span class="metric-value">${data.metrics.humidityRange}</span>
                 </div>
                 <div class="metric-item">
-                  <span class="metric-label">Sensitivity</span>
-                  <span class="metric-value">${data.metrics.sensitivity}</span>
+                  <span class="metric-label">TiO₂ Loading</span>
+                  <span class="metric-value">${data.metrics.loading}</span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Also Tested</span>
+                  <span class="metric-value">${data.metrics.alsoTested}</span>
                 </div>
               </div>
             ` : ''}
@@ -667,12 +757,16 @@
       </div>
     `;
 
-    projectModal.classList.add('open');
-    projectModal.setAttribute('aria-hidden', 'false');
+    if (window.ModalManager) {
+      window.ModalManager.open(projectModal, triggerEl || btnOpenDetails);
+    } else {
+      projectModal.classList.add('open');
+      projectModal.setAttribute('aria-hidden', 'false');
+    }
   }
 
   // Open All Projects Modal
-  function openAllProjectsModal() {
+  function openAllProjectsModal(triggerEl) {
     modalAllProjectsBody.innerHTML = `
       <div style="display: grid; grid-template-columns: 1fr; gap: 1.75rem;">
         ${Object.values(projectsData).map(p => `
@@ -725,13 +819,21 @@
     // Click handler for modal items
     modalAllProjectsBody.querySelectorAll('[data-open-project]').forEach(card => {
       card.addEventListener('click', () => {
-        allProjectsModal.classList.remove('open');
-        openProjectModal(card.dataset.openProject);
+        if (window.ModalManager) {
+          window.ModalManager.close(allProjectsModal);
+        } else {
+          allProjectsModal.classList.remove('open');
+        }
+        openProjectModal(card.dataset.openProject, card);
       });
     });
 
-    allProjectsModal.classList.add('open');
-    allProjectsModal.setAttribute('aria-hidden', 'false');
+    if (window.ModalManager) {
+      window.ModalManager.open(allProjectsModal, triggerEl || btnViewAll);
+    } else {
+      allProjectsModal.classList.add('open');
+      allProjectsModal.setAttribute('aria-hidden', 'false');
+    }
   }
 
   // Event Listeners
@@ -744,25 +846,35 @@
 
   if (btnOpenDetails) {
     btnOpenDetails.addEventListener('click', () => {
-      openProjectModal(currentActiveId);
+      openProjectModal(currentActiveId, btnOpenDetails);
     });
   }
 
   if (modalProjectClose) {
     modalProjectClose.addEventListener('click', () => {
-      projectModal.classList.remove('open');
-      projectModal.setAttribute('aria-hidden', 'true');
+      if (window.ModalManager) {
+        window.ModalManager.close(projectModal);
+      } else {
+        projectModal.classList.remove('open');
+        projectModal.setAttribute('aria-hidden', 'true');
+      }
     });
   }
 
   if (btnViewAll) {
-    btnViewAll.addEventListener('click', openAllProjectsModal);
+    btnViewAll.addEventListener('click', () => {
+      openAllProjectsModal(btnViewAll);
+    });
   }
 
   if (modalAllProjectsClose) {
     modalAllProjectsClose.addEventListener('click', () => {
-      allProjectsModal.classList.remove('open');
-      allProjectsModal.setAttribute('aria-hidden', 'true');
+      if (window.ModalManager) {
+        window.ModalManager.close(allProjectsModal);
+      } else {
+        allProjectsModal.classList.remove('open');
+        allProjectsModal.setAttribute('aria-hidden', 'true');
+      }
     });
   }
 
@@ -771,8 +883,12 @@
     if (modal) {
       modal.addEventListener('click', (e) => {
         if (e.target === modal) {
-          modal.classList.remove('open');
-          modal.setAttribute('aria-hidden', 'true');
+          if (window.ModalManager) {
+            window.ModalManager.close(modal);
+          } else {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+          }
         }
       });
     }

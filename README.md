@@ -23,11 +23,10 @@ The portfolio is architected across 6 cinematic acts with synchronized scroll-sp
 3. **Act 03: The Lab** (`#act-03`)
    - Cyber dark blue high-tech ambiance (`#050d1a`) with glowing cyan accents.
    - Interactive project selector with live tabs:
-     1. **TiO₂ Nanoparticle Research** (Material Science · Green Synthesis) — Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, derived via Tulsi leaf extract and presented at NCQTAM-2026, REVA University.
-     2. **ASON: Adaptive Self-Healing OS Network** (Systems · Networking · Patent Pending) — Research-grade system prototype unifying OS and network awareness into an autonomous self-sustaining fabric.
-     3. **ARIA: Ambient Room Intelligence Assistant** (TinyML · IoT · Edge AI) — General-purpose ambient intelligence device with on-device TinyML multi-sensor inference.
-     4. **AI Student Feedback Chatbot** (AI · CBSE Capstone · 12th Standard) — AI chatbot assessing post-class concept comprehension and instructional efficacy.
-     5. **Pictournic: Travel & Creative Portal** (Web Development · Live · Production) — Full production client travel portal with interactive maps, 3D destination globe, and travel recommendation tools at pictournic.com.
+     1. **TiO₂ Nanoparticle Research** (Material Science · Green Synthesis) — Green combustion synthesis of TiO₂ nanoparticles using Tulsi leaf extract reducing agent, loaded into silver-decorated polypyrrole for 13–97% RH resistive humidity sensing and S-band EMI shielding. Presented at NCQTAM-2026, REVA University.
+     2. **ASON: Adaptive Self-Healing OS Network** (Systems · Networking) — Research-grade system prototype unifying OS and network awareness into an autonomous self-sustaining fabric. Architecture details withheld under patent preparation.
+     3. **ARIA** (Edge AI · TinyML · Ongoing Capstone) — Ongoing capstone project under literature review and prospective patent evaluation.
+     4. **Pictournic: Travel & Creative Portal** (Web Development · Live · Production) — Full production client travel portal with interactive maps, 3D destination globe, and travel recommendation tools at pictournic.com.
    - Interactive Featured Card with device mockup preview, thumbnail gallery, Problem / Solution / Impact breakdown, and deep-dive specification modals.
 
 4. **Act 04: The Human** (`#act-04`)

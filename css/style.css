@@ -440,6 +440,7 @@ body {
 }
 
 .act-section {
+  scroll-margin-top: var(--nav-height);
   min-height: 100vh;
   height: 100vh;
   scroll-snap-align: start;
@@ -560,6 +561,21 @@ body {
   color: #ffffff;
 }
 
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.25);
+  transform: translateY(-2px);
+}
+
 .btn-arrow {
   transition: transform 0.25s ease;
 }
@@ -635,6 +651,61 @@ body {
   letter-spacing: 0.03em;
   margin-top: 0.45rem;
   font-family: var(--font-body);
+}
+
+.hero-chips-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  transition: all 0.25s ease;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+.hero-chip-link {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-chip-link:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(0, 200, 255, 0.08);
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.2);
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.chip-dot.dot-cyan {
+  background: var(--cyan);
+}
+
+.chip-dot.dot-purple {
+  background: var(--purple);
 }
 
 .entry-visual-col {
@@ -1285,6 +1356,14 @@ body {
   margin: 0;
 }
 
+.featured-credit {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #64748b;
+  margin-top: 0.4rem;
+  letter-spacing: 0.03em;
+}
+
 .breakdown-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1839,6 +1918,16 @@ body {
   gap: 0.65rem;
 }
 
+.input-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+}
+
 .input-field input,
 .input-field textarea {
   width: 100%;
@@ -1880,6 +1969,32 @@ body {
   background: var(--cyan);
   color: #040914;
   box-shadow: 0 0 20px var(--cyan-glow);
+}
+
+.btn-send-signal:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-live-status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  margin-top: 0.5rem;
+  min-height: 1.2rem;
+  display: none;
+  line-height: 1.4;
+}
+
+.form-live-status.success {
+  display: block;
+  color: #10b981;
+}
+
+.form-live-status.error {
+  display: block;
+  color: #f87171;
 }
 
 /* Visual Silhouette Side */
@@ -2655,6 +2770,32 @@ body {
 }
 
 /* ==========================================================================
+   LINING NUMERALS (Fix oldstyle numerals in Cormorant Garamond & Titles)
+   ========================================================================== */
+.tab-index,
+.featured-title,
+#featured-title,
+.modal-title,
+.project-heading-group h3,
+.entry-headline,
+.origin-headline,
+.lab-headline,
+.human-headline,
+.signal-headline,
+.explorer-headline,
+.act-num,
+.act-tag,
+.metric-value,
+.hero-chip,
+.resume-sheet h4,
+.resume-section-title,
+.nav-act-btn,
+.nav-act-num {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+/* ==========================================================================
    KEYBOARD ACCESSIBILITY & VISIBLE FOCUS STATES
    ========================================================================== */
 :focus-visible {
@@ -2672,9 +2813,14 @@ body {
 .btn-featured-secondary:focus-visible,
 .btn-view-live:focus-visible,
 .btn-pill:focus-visible,
+.btn-outline:focus-visible,
+.hero-chip-link:focus-visible,
 .category-pill:focus-visible,
 .modal-close-btn:focus-visible,
 .btn-resume-action:focus-visible,
+.btn-send-signal:focus-visible,
+.input-field input:focus-visible,
+.input-field textarea:focus-visible,
 .btn-back-to-top:focus-visible,
 .scroll-hint-btn:focus-visible,
 .book-spine:focus-visible {

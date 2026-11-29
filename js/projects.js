@@ -411,7 +411,7 @@
     'ason': {
       id: 'ason',
       number: '02',
-      title: 'ASON: Adaptive Self-Healing OS Network',
+      title: 'ASON',
       category: 'Systems · Networking',
       theme: 'purple',
       statusClass: 'badge-patent',

@@ -139,8 +139,10 @@
     });
   }
 
-  // Formspree endpoint constant (Single source of truth for contact transmission)
-  const FORMSPREE_ENDPOINT = "[TODO: Formspree endpoint URL, e.g. https://formspree.io/f/your_form_id]";
+  // FormSubmit AJAX endpoint — delivers real emails directly to prabhuhimani35@gmail.com
+  // After your first test submission on the live site, click "Activate Form" in the confirmation email from FormSubmit.
+  // Tip: You can later replace the email below with the anonymous hash string FormSubmit includes in that email.
+  const CONTACT_ENDPOINT = "https://formsubmit.co/ajax/prabhuhimani35@gmail.com";
 
   // Act 05: Contact Transmission Form
   const contactForm = document.getElementById('signal-contact-form');
@@ -149,6 +151,27 @@
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      // Silently ignore spam bots that fill the hidden honeypot field
+      const honeypot = contactForm.querySelector('input[name="_honey"]');
+      if (honeypot && honeypot.value) {
+        contactForm.reset();
+        return;
+      }
+
+      const nameVal = (contactForm.elements['name']?.value || '').trim();
+      const emailVal = (contactForm.elements['email']?.value || '').trim();
+      const messageVal = (contactForm.elements['message']?.value || '').trim();
+
+      if (!nameVal || !emailVal || !messageVal) {
+        if (contactStatus) {
+          contactStatus.style.display = '';
+          contactStatus.className = 'form-live-status error';
+          contactStatus.textContent = 'Please fill in your name, email, and message.';
+        }
+        return;
+      }
+
       const btn = contactForm.querySelector('button[type="submit"]');
       const originalText = btn.innerHTML;
 
@@ -161,27 +184,16 @@
         contactStatus.textContent = 'Transmitting message...';
       }
 
-      // Check if endpoint is configured or still a placeholder
-      const isConfigured = FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes('[TODO');
-
-      if (!isConfigured) {
-        // Fallback simulation when endpoint is pending real Formspree configuration
-        setTimeout(() => {
-          btn.innerHTML = originalText;
-          btn.disabled = false;
-          contactForm.reset();
-          if (contactStatus) {
-            contactStatus.className = 'form-live-status success';
-            contactStatus.textContent = 'Transmission simulated (Formspree endpoint pending configuration). Message received! Himani will reply shortly. ✦';
-          }
-          window.showToast('Transmission received! Himani will reply shortly. ✦', 4500);
-        }, 1200);
-        return;
-      }
-
       try {
         const formData = new FormData(contactForm);
-        const response = await fetch(FORMSPREE_ENDPOINT, {
+        formData.set('name', nameVal);
+        formData.set('email', emailVal);
+        formData.set('message', messageVal);
+        formData.set('_subject', `Portfolio Transmission from ${nameVal}`);
+        formData.set('_template', 'table');
+        formData.set('_captcha', 'false');
+
+        const response = await fetch(CONTACT_ENDPOINT, {
           method: 'POST',
           body: formData,
           headers: {
@@ -189,27 +201,38 @@
           }
         });
 
-        if (response.ok) {
-          btn.innerHTML = originalText;
-          btn.disabled = false;
+        const data = await response.json().catch(() => ({}));
+        const isSuccess = response.ok && (data.success === true || data.success === 'true');
+        const msgLower = String(data.message || '').toLowerCase();
+
+        if (isSuccess) {
           contactForm.reset();
           if (contactStatus) {
+            contactStatus.style.display = '';
             contactStatus.className = 'form-live-status success';
-            contactStatus.textContent = 'Transmission received successfully! Himani will reply shortly. ✦';
+            contactStatus.textContent = 'Transmission received! Your message has been emailed to Himani. ✦';
           }
-          window.showToast('Transmission received! Himani will reply shortly. ✦', 4500);
+          window.showToast('Transmission sent! Himani will reply shortly. ✦', 4500);
+        } else if (msgLower.includes('activat')) {
+          if (contactStatus) {
+            contactStatus.style.display = '';
+            contactStatus.className = 'form-live-status error';
+            contactStatus.textContent = 'One-time setup: FormSubmit sent an activation email to prabhuhimani35@gmail.com. Click "Activate Form" in that email to finish enabling live mail.';
+          }
+          window.showToast('Check prabhuhimani35@gmail.com to click Activate Form once!', 6000);
         } else {
-          const data = await response.json().catch(() => ({}));
-          throw new Error(data.error || 'Transmission failed. Please try again or email directly.');
+          throw new Error(data.message || 'Transmission failed.');
         }
       } catch (err) {
-        btn.innerHTML = originalText;
-        btn.disabled = false;
         if (contactStatus) {
+          contactStatus.style.display = '';
           contactStatus.className = 'form-live-status error';
-          contactStatus.textContent = 'Could not send message. Please email directly at prabhuhimani35@gmail.com';
+          contactStatus.textContent = 'Could not send message right now. Please email directly at prabhuhimani35@gmail.com';
         }
         window.showToast('Transmission error. Direct email: prabhuhimani35@gmail.com', 5000);
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
       }
     });
   }

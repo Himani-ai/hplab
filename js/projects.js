@@ -75,6 +75,7 @@
   // ASON Status Constant: single source of truth for ASON status across the site
   const STATUS_ASON = "[TODO: Provisional application filed | Patent filed | In preparation]";
   const isAsonPatentFiled = STATUS_ASON.toLowerCase().includes("patent filed") || STATUS_ASON.toLowerCase().includes("provisional");
+  const GITHUB_PROFILE_URL = "https://github.com/Himani-ai";
 
   // Custom SVG Visualizations for each project
   const projectVisuals = {
@@ -776,6 +777,26 @@
   function openAllProjectsModal(triggerEl) {
     modalAllProjectsBody.innerHTML = `
       <div style="display: grid; grid-template-columns: 1fr; gap: 1.75rem;">
+        <!-- GitHub Profile Section (Shown first before scrolling to projects) -->
+        <div class="github-spotlight-card">
+          <div class="github-spotlight-left">
+            <div class="card-icon-bubble github-icon-bubble" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+            </div>
+            <div class="github-spotlight-info">
+              <span class="github-spotlight-eyebrow">GITHUB · CODE &amp; REPOSITORIES</span>
+              <h4 class="github-spotlight-title">github.com/Himani-ai</h4>
+              <p class="github-spotlight-sub">Explore public repositories, experiments, and source code before browsing the projects below.</p>
+            </div>
+          </div>
+          <a href="${GITHUB_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="btn-view-live">
+            <span>VISIT GITHUB</span>
+            <span>↗</span>
+          </a>
+        </div>
+
         ${Object.values(projectsData).map(p => `
           <div class="contact-card" style="flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; cursor: pointer; background: rgba(14, 18, 30, 0.85);" data-open-project="${p.id}">
             <div style="display: flex; justify-content: space-between; align-items: baseline; width: 100%; flex-wrap: wrap; gap: 0.5rem;">

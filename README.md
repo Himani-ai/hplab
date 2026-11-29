@@ -25,7 +25,7 @@ The portfolio is architected across 6 cinematic acts with synchronized scroll-sp
    - Interactive project selector with live tabs:
      1. **TiO₂ Nanoparticle Research** (Material Science · Green Synthesis) — Green combustion synthesis of TiO₂ nanoparticles using Tulsi leaf extract reducing agent, loaded into silver-decorated polypyrrole for 13–97% RH resistive humidity sensing and S-band EMI shielding. Presented at NCQTAM-2026, REVA University.
      2. **ASON: Adaptive Self-Healing OS Network** (Systems · Networking) — Research-grade system prototype unifying OS and network awareness into an autonomous self-sustaining fabric. Architecture details withheld under patent preparation.
-     3. **ARIA** (Edge AI · TinyML · Ongoing Capstone) — Ongoing capstone project under literature review and prospective patent evaluation.
+     3. **ARIA** (Ongoing Capstone · Research) — Ongoing capstone project under literature review and prospective patent evaluation.
      4. **Pictournic: Travel & Creative Portal** (Web Development · Live · Production) — Full production client travel portal with interactive maps, 3D destination globe, and travel recommendation tools at pictournic.com.
    - Interactive Featured Card with device mockup preview, thumbnail gallery, Problem / Solution / Impact breakdown, and deep-dive specification modals.
 

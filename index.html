@@ -28,7 +28,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=2.9">
+  <link rel="stylesheet" href="css/style.css?v=3.0">
 </head>
 <body class="theme-space">
   <!-- Fixed Interactive Cosmic Canvas Background -->
@@ -58,8 +58,24 @@
         <a href="#act-06" class="nav-act" data-act="6"><span class="act-num">06</span><span class="act-title">Explorer</span></a>
       </nav>
 
-      <!-- Utility Controls: Ambient Audio Synthesizer & Mobile Menu -->
+      <!-- Utility Controls: Quick Links, Ambient Audio & Mobile Menu -->
       <div class="nav-actions">
+        <a href="https://github.com/Himani-ai" class="nav-icon-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+
+        <a href="https://linkedin.com/in/himaniprabhu" class="nav-icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+
+        <button type="button" id="nav-resume-btn" class="nav-resume-btn" aria-label="View Resume">RESUME</button>
+
         <button id="audio-toggle" class="audio-btn" aria-label="Toggle Cosmic Ambient Audio" title="Toggle Cosmic Ambient Audio">
           <span class="soundwave-bars">
             <span class="bar bar-1"></span>
@@ -76,6 +92,7 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress-track" aria-hidden="true"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
   </header>
 
   <!-- Mobile Menu Drawer -->
@@ -93,6 +110,11 @@
       <li><a href="#act-06" class="drawer-link" data-act="6"><span class="drawer-num">06</span> The Explorer</a></li>
     </ul>
     <div class="drawer-footer">
+      <div class="drawer-recruiter-links">
+        <button type="button" id="drawer-resume-btn" class="nav-resume-btn">Resume</button>
+        <a href="https://github.com/Himani-ai" target="_blank" rel="noopener noreferrer" class="drawer-quick-link">GitHub ↗</a>
+        <a href="https://linkedin.com/in/himaniprabhu" target="_blank" rel="noopener noreferrer" class="drawer-quick-link">LinkedIn ↗</a>
+      </div>
       <a href="mailto:prabhuhimani35@gmail.com" class="drawer-contact">prabhuhimani35@gmail.com</a>
     </div>
   </div>
@@ -108,7 +130,10 @@
         <div class="entry-layout">
           <!-- Left Editorial Content -->
           <div class="entry-text-col reveal-item">
-            <div class="act-tag">// ACT 01 — THE ENTRY</div>
+            <div class="hero-eyebrow-row">
+              <div class="act-tag">// ACT 01 — THE ENTRY</div>
+              <a href="#act-05" class="availability-pill"><span class="avail-dot"></span>OPEN TO INTERNSHIPS &amp; COLLABORATIONS</a>
+            </div>
             
             <!-- 
               Headline Alternative Selected:
@@ -132,9 +157,9 @@
               <p class="entry-tagline">Engineer · Builder · Creative Technologist</p>
               <p class="entry-sub-tagline">CSE student at PES University building IoT, edge-AI and web products.</p>
               <div class="hero-chips-row">
-                <span class="hero-chip"><span class="chip-dot"></span>Presented at NCQTAM-2026</span>
+                <a href="#act-03" class="hero-chip hero-chip-link" data-jump-project="tio2"><span class="chip-dot"></span>Presented at NCQTAM-2026</a>
                 <a href="https://pictournic.com" target="_blank" rel="noopener noreferrer" class="hero-chip hero-chip-link"><span class="chip-dot dot-cyan"></span>Live client site: pictournic.com ↗</a>
-                <span class="hero-chip"><span class="chip-dot dot-purple"></span>Capstone: ARIA · TinyML</span>
+                <a href="#act-03" class="hero-chip hero-chip-link" data-jump-project="aria"><span class="chip-dot dot-purple"></span>Capstone: ARIA · TinyML</a>
               </div>
             </div>
 
@@ -147,6 +172,10 @@
                 <span>VIEW MY WORK</span>
                 <span class="btn-arrow">→</span>
               </a>
+              <button type="button" class="btn-pill btn-ghost-resume" id="hero-resume-btn">
+                <span>RESUME</span>
+                <span class="btn-arrow">↗</span>
+              </button>
             </div>
           </div>
 
@@ -910,19 +939,19 @@
             </a>
           </div>
         </div>
+      </div>
 
-        <!-- Alpine Twilight Backdrop Silhouette -->
-        <div class="explorer-backdrop-visual" aria-hidden="true">
-          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop" 
-               alt="Alpine sunset mountain ridge with crescent moon and starry dusk sky" 
-               class="dusk-mountain-img"
-               loading="lazy"
-               decoding="async"
-               width="1600"
-               height="900">
-          <div class="dusk-gradient-overlay"></div>
-          <div class="crescent-moon"></div>
-        </div>
+      <!-- Alpine Twilight Backdrop Silhouette (Full-Bleed Act 06 Child) -->
+      <div class="explorer-backdrop-visual" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop" 
+             alt="Alpine sunset mountain ridge with crescent moon and starry dusk sky" 
+             class="dusk-mountain-img"
+             loading="lazy"
+             decoding="async"
+             width="1600"
+             height="900">
+        <div class="dusk-gradient-overlay"></div>
+        <div class="crescent-moon"></div>
       </div>
     </section>
 
@@ -991,7 +1020,22 @@
           <div class="resume-sheet-header">
             <h4>HIMANI PRABHU</h4>
             <p>Engineer · Builder · Creative Technologist</p>
-            <p class="resume-contact-line">prabhuhimani35@gmail.com · linkedin.com/in/himaniprabhu · Bengaluru / Global</p>
+            <p class="resume-contact-line">
+              <a href="mailto:prabhuhimani35@gmail.com">prabhuhimani35@gmail.com</a> ·
+              <a href="https://github.com/Himani-ai" target="_blank" rel="noopener noreferrer">github.com/Himani-ai</a> ·
+              <a href="https://linkedin.com/in/himaniprabhu" target="_blank" rel="noopener noreferrer">linkedin.com/in/himaniprabhu</a> ·
+              Bengaluru
+            </p>
+          </div>
+
+          <div class="resume-section">
+            <h5 class="resume-section-title">EDUCATION</h5>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <strong>PES University, Bengaluru</strong>
+                <span class="resume-entry-date">B.Tech · Computer Science &amp; Engineering</span>
+              </div>
+            </div>
           </div>
           
           <div class="resume-section">
@@ -1092,6 +1136,9 @@
     </div>
   </div>
 
+  <!-- Floating Act Chapter Transition Whisper -->
+  <div class="act-transition-whisper" id="act-transition-whisper" aria-hidden="true"></div>
+
   <!-- Toast Notification -->
   <div class="toast-notification" id="toast" role="status" aria-live="polite">
     <span class="toast-icon">✓</span>
@@ -1099,10 +1146,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/space-canvas.js?v=2.7"></script>
+  <script src="js/space-canvas.js?v=3.0"></script>
   <script src="js/audio.js?v=2.7"></script>
-  <script src="js/projects.js?v=2.9"></script>
+  <script src="js/projects.js?v=3.0"></script>
   <script src="js/collage.js?v=2.7"></script>
-  <script src="js/main.js?v=2.10"></script>
+  <script src="js/main.js?v=3.0"></script>
 </body>
 </html>

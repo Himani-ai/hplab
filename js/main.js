@@ -54,39 +54,113 @@
   const glowCyan = document.getElementById('ambient-cyan');
   const glowPurple = document.getElementById('ambient-purple');
   const glowWarm = document.getElementById('ambient-warm');
+  const progressBar = document.getElementById('scroll-progress-bar');
+  const actWhisper = document.getElementById('act-transition-whisper');
 
   const actThemes = {
-    '1': { space: 'cosmic', warmGlow: 0, cyanGlow: 0.35, purpleGlow: 0.35 },
-    '2': { space: 'warm', warmGlow: 0.65, cyanGlow: 0.05, purpleGlow: 0.1 },
-    '3': { space: 'cyan', warmGlow: 0, cyanGlow: 0.55, purpleGlow: 0.15 },
-    '4': { space: 'purple', warmGlow: 0.1, cyanGlow: 0.15, purpleGlow: 0.65 },
-    '5': { space: 'cosmic', warmGlow: 0, cyanGlow: 0.45, purpleGlow: 0.45 },
-    '6': { space: 'dusk', warmGlow: 0.45, cyanGlow: 0.1, purpleGlow: 0.5 }
+    '1': {
+      space: 'cosmic', label: '01 · THE ENTRY', warmGlow: 0, cyanGlow: 0.35, purpleGlow: 0.35,
+      cyanShift: 'translate(0, 0) scale(1)', purpleShift: 'translate(0, 0) scale(1)', warmShift: 'translate(0, 0) scale(1)'
+    },
+    '2': {
+      space: 'warm', label: '02 · THE ORIGIN', warmGlow: 0.65, cyanGlow: 0.05, purpleGlow: 0.1,
+      cyanShift: 'translate(-4%, 6%) scale(0.95)', purpleShift: 'translate(4%, -5%) scale(0.92)', warmShift: 'translate(-6%, -4%) scale(1.12)'
+    },
+    '3': {
+      space: 'cyan', label: '03 · THE LAB', warmGlow: 0, cyanGlow: 0.55, purpleGlow: 0.15,
+      cyanShift: 'translate(-8%, 5%) scale(1.12)', purpleShift: 'translate(5%, -4%) scale(0.95)', warmShift: 'translate(0, 5%) scale(0.9)'
+    },
+    '4': {
+      space: 'purple', label: '04 · THE HUMAN', warmGlow: 0.1, cyanGlow: 0.15, purpleGlow: 0.65,
+      cyanShift: 'translate(5%, -4%) scale(0.94)', purpleShift: 'translate(-6%, -6%) scale(1.14)', warmShift: 'translate(4%, 4%) scale(1)'
+    },
+    '5': {
+      space: 'cosmic', label: '05 · THE SIGNAL', warmGlow: 0, cyanGlow: 0.45, purpleGlow: 0.45,
+      cyanShift: 'translate(-3%, 8%) scale(1.06)', purpleShift: 'translate(4%, 4%) scale(1.08)', warmShift: 'translate(0, 0) scale(0.92)'
+    },
+    '6': {
+      space: 'dusk', label: '06 · THE EXPLORER', warmGlow: 0.45, cyanGlow: 0.1, purpleGlow: 0.5,
+      cyanShift: 'translate(6%, -6%) scale(0.95)', purpleShift: 'translate(-4%, -8%) scale(1.1)', warmShift: 'translate(5%, -5%) scale(1.08)'
+    }
   };
 
+  let currentAct = 1;
+  let hasInitializedAct = false;
+  let whisperTimer = null;
+
+  function showActWhisper(label, spaceTheme) {
+    if (!actWhisper || !label) return;
+    actWhisper.textContent = label;
+    actWhisper.className = `act-transition-whisper whisper-${spaceTheme || 'cosmic'} visible`;
+
+    if (whisperTimer) clearTimeout(whisperTimer);
+    whisperTimer = setTimeout(() => {
+      actWhisper.classList.remove('visible');
+    }, 1150);
+  }
+
   function updateActiveAct(actNumber) {
+    const nextAct = Number(actNumber) || 1;
+
     // Update Navbar Number states
     navActs.forEach(nav => {
-      nav.classList.toggle('active', nav.dataset.act === String(actNumber));
+      nav.classList.toggle('active', nav.dataset.act === String(nextAct));
     });
 
     // Update Ambient Atmosphere Overlays
-    const theme = actThemes[actNumber] || actThemes['1'];
-    if (window.setSpaceTheme) {
+    const theme = actThemes[String(nextAct)] || actThemes['1'];
+    if (hasInitializedAct && nextAct !== currentAct) {
+      const dir = nextAct > currentAct ? 1 : -1;
+      if (window.triggerActWarp) {
+        window.triggerActWarp(dir, theme.space);
+      }
+      showActWhisper(theme.label, theme.space);
+    } else if (window.setSpaceTheme) {
       window.setSpaceTheme(theme.space);
     }
 
-    if (glowWarm) glowWarm.style.opacity = theme.warmGlow;
-    if (glowCyan) glowCyan.style.opacity = theme.cyanGlow;
-    if (glowPurple) glowPurple.style.opacity = theme.purpleGlow;
+    if (glowWarm) {
+      glowWarm.style.opacity = theme.warmGlow;
+      glowWarm.style.transform = theme.warmShift;
+    }
+    if (glowCyan) {
+      glowCyan.style.opacity = theme.cyanGlow;
+      glowCyan.style.transform = theme.cyanShift;
+    }
+    if (glowPurple) {
+      glowPurple.style.opacity = theme.purpleGlow;
+      glowPurple.style.transform = theme.purpleShift;
+    }
 
     // Toggle Nav Scrolled Class
-    if (actNumber > 1) {
+    if (nextAct > 1) {
       topNav.classList.add('nav-scrolled');
     } else {
       topNav.classList.remove('nav-scrolled');
     }
+
+    currentAct = nextAct;
+    hasInitializedAct = true;
   }
+
+  // Top Scroll Progress Bar
+  function updateScrollProgress() {
+    if (!progressBar) return;
+    const useContainer = window.innerWidth > 1024 && scrollContainer && scrollContainer.scrollHeight > scrollContainer.clientHeight;
+    const scrollTop = useContainer ? scrollContainer.scrollTop : (window.scrollY || document.documentElement.scrollTop);
+    const maxScroll = useContainer
+      ? (scrollContainer.scrollHeight - scrollContainer.clientHeight)
+      : (document.documentElement.scrollHeight - window.innerHeight);
+
+    const percent = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+    progressBar.style.width = `${percent.toFixed(1)}%`;
+  }
+
+  if (scrollContainer) {
+    scrollContainer.addEventListener('scroll', updateScrollProgress, { passive: true });
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('resize', updateScrollProgress, { passive: true });
 
   // IntersectionObserver for entrance animations and active section tracking
   const observerOptions = {
@@ -108,15 +182,25 @@
 
   sections.forEach(section => observer.observe(section));
 
-  // Smooth Scroll Link Handling
+  // Smooth Scroll Link Handling (plus Lab project deep-links & warp transitions)
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
       if (!targetId || targetId === '#') return;
 
+      const projectKey = this.dataset.jumpProject;
+      if (projectKey && window.selectLabProject) {
+        window.selectLabProject(projectKey);
+      }
+
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
+        const targetAct = Number(targetEl.dataset.act);
+        if (targetAct && targetAct !== currentAct && window.triggerActWarp) {
+          const theme = actThemes[String(targetAct)] || actThemes['1'];
+          window.triggerActWarp(targetAct > currentAct ? 1 : -1, theme.space);
+        }
         targetEl.scrollIntoView({
           behavior: 'smooth',
           block: 'start'
@@ -237,22 +321,31 @@
     });
   }
 
-  // Act 05: Resume Modal & Download
+  // Act 05 / Global: Resume Modal & Download
   const resumeModal = document.getElementById('resume-modal');
-  const btnViewResume = document.getElementById('btn-view-resume');
+  const resumeTriggers = [
+    document.getElementById('btn-view-resume'),
+    document.getElementById('nav-resume-btn'),
+    document.getElementById('hero-resume-btn'),
+    document.getElementById('drawer-resume-btn')
+  ].filter(Boolean);
   const modalResumeClose = document.getElementById('modal-resume-close');
   const btnDownloadResumePdf = document.getElementById('btn-download-resume-pdf');
 
-  if (btnViewResume && resumeModal) {
-    btnViewResume.addEventListener('click', () => {
+  resumeTriggers.forEach(triggerEl => {
+    triggerEl.addEventListener('click', () => {
+      if (triggerEl.id === 'drawer-resume-btn') {
+        closeDrawer();
+      }
+      if (!resumeModal) return;
       if (window.ModalManager) {
-        window.ModalManager.open(resumeModal, btnViewResume);
+        window.ModalManager.open(resumeModal, triggerEl);
       } else {
         resumeModal.classList.add('open');
         resumeModal.setAttribute('aria-hidden', 'false');
       }
     });
-  }
+  });
 
   if (modalResumeClose && resumeModal) {
     modalResumeClose.addEventListener('click', () => {
@@ -440,4 +533,5 @@
 
   // Initial trigger
   updateActiveAct(1);
+  updateScrollProgress();
 })();

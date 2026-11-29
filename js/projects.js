@@ -936,6 +936,9 @@
     }
   });
 
+  // Expose Lab project switcher for clickable Hero proof chips
+  window.selectLabProject = updateFeaturedCard;
+
   // Initial render
   updateFeaturedCard('tio2');
 })();

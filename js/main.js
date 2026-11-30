@@ -60,27 +60,27 @@
 
   const actThemes = {
     '1': {
-      space: 'cosmic', label: '01 · THE ENTRY', warmGlow: 0, cyanGlow: 0.35, purpleGlow: 0.35,
+      space: 'cosmic', sectionKey: 'entry', label: 'INTRODUCTION', warmGlow: 0, cyanGlow: 0.16, purpleGlow: 0.18,
       cyanShift: 'translate(0, 0) scale(1)', purpleShift: 'translate(0, 0) scale(1)', warmShift: 'translate(0, 0) scale(1)'
     },
     '2': {
-      space: 'warm', label: '02 · THE ORIGIN', warmGlow: 0.65, cyanGlow: 0.05, purpleGlow: 0.1,
+      space: 'warm', sectionKey: 'origin', label: 'ABOUT ME', warmGlow: 0.24, cyanGlow: 0, purpleGlow: 0.04,
       cyanShift: 'translate(-4%, 6%) scale(0.95)', purpleShift: 'translate(4%, -5%) scale(0.92)', warmShift: 'translate(-6%, -4%) scale(1.12)'
     },
     '3': {
-      space: 'cyan', label: '03 · THE LAB', warmGlow: 0, cyanGlow: 0.55, purpleGlow: 0.15,
+      space: 'cyan', sectionKey: 'lab', label: 'SELECTED WORK', warmGlow: 0, cyanGlow: 0.36, purpleGlow: 0.1,
       cyanShift: 'translate(-8%, 5%) scale(1.12)', purpleShift: 'translate(5%, -4%) scale(0.95)', warmShift: 'translate(0, 5%) scale(0.9)'
     },
     '4': {
-      space: 'purple', label: '04 · THE HUMAN', warmGlow: 0.1, cyanGlow: 0.15, purpleGlow: 0.65,
+      space: 'purple', sectionKey: 'human', label: 'BEYOND ENGINEERING', warmGlow: 0.04, cyanGlow: 0.06, purpleGlow: 0.22,
       cyanShift: 'translate(5%, -4%) scale(0.94)', purpleShift: 'translate(-6%, -6%) scale(1.14)', warmShift: 'translate(4%, 4%) scale(1)'
     },
     '5': {
-      space: 'cosmic', label: '05 · THE SIGNAL', warmGlow: 0, cyanGlow: 0.45, purpleGlow: 0.45,
+      space: 'cosmic', sectionKey: 'signal', label: 'GET IN TOUCH', warmGlow: 0, cyanGlow: 0.2, purpleGlow: 0.18,
       cyanShift: 'translate(-3%, 8%) scale(1.06)', purpleShift: 'translate(4%, 4%) scale(1.08)', warmShift: 'translate(0, 0) scale(0.92)'
     },
     '6': {
-      space: 'dusk', label: '06 · THE EXPLORER', warmGlow: 0.45, cyanGlow: 0.1, purpleGlow: 0.5,
+      space: 'dusk', sectionKey: 'explorer', label: 'EXPLORER', warmGlow: 0.14, cyanGlow: 0.05, purpleGlow: 0.22,
       cyanShift: 'translate(6%, -6%) scale(0.95)', purpleShift: 'translate(-4%, -8%) scale(1.1)', warmShift: 'translate(5%, -5%) scale(1.08)'
     }
   };
@@ -113,11 +113,11 @@
     if (hasInitializedAct && nextAct !== currentAct) {
       const dir = nextAct > currentAct ? 1 : -1;
       if (window.triggerActWarp) {
-        window.triggerActWarp(dir, theme.space);
+        window.triggerActWarp(dir, theme.space, theme.sectionKey);
       }
       showActWhisper(theme.label, theme.space);
     } else if (window.setSpaceTheme) {
-      window.setSpaceTheme(theme.space);
+      window.setSpaceTheme(theme.space, theme.sectionKey);
     }
 
     if (glowWarm) {
@@ -200,7 +200,7 @@
         const targetAct = Number(targetEl.dataset.act);
         if (targetAct && targetAct !== currentAct && window.triggerActWarp) {
           const theme = actThemes[String(targetAct)] || actThemes['1'];
-          window.triggerActWarp(targetAct > currentAct ? 1 : -1, theme.space);
+          window.triggerActWarp(targetAct > currentAct ? 1 : -1, theme.space, theme.sectionKey);
         }
         targetEl.scrollIntoView({
           behavior: 'smooth',

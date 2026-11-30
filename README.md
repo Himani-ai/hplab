@@ -2,62 +2,54 @@
 
 An immersive, dark-themed personal portfolio website built with HTML5, CSS3, and vanilla JavaScript. Features a deep space cosmic aesthetic, smooth scroll-snap sections, interactive project tabs, authentic polaroid collages, Web Audio API ambient sound synthesizer, and dynamic canvas effects.
 
-## Visual Aesthetic & Acts Breakdown
+## Visual Aesthetic & Sections Breakdown
 
-The portfolio is architected across 6 cinematic acts with synchronized scroll-spy and atmospheric color shifts:
+The portfolio is architected across 6 sections with synchronized scroll-spy and subtle atmospheric color shifts:
 
-1. **Act 01: The Entry** (`#act-01`)
+1. **Introduction** (`#act-01`)
    - Deep space void `#0a0a0f` with purple & cyan volumetric nebula glow.
-   - Editorial headline: *"I didn't choose **curiosity.** It chose me at age 6."* with glowing purple italic serif typography (*Cormorant Garamond*).
+   - Editorial headline: *"Driven by **questions** most people outgrow."* with glowing purple italic serif typography (*Cormorant Garamond*).
    - Monogram `//H HIMANI PRABHU` and tagline.
    - Cinematic figure looking into cosmic orbit rings with stardust and handwritten annotation *"same girl bigger dreams ✨"*.
    - Smooth scroll-to-begin prompt.
 
-2. **Act 02: The Origin** (`#act-02`)
-   - Warm dark amber/brown tone shift with candlelight memory mood.
+2. **About Me** (`#act-02`)
+   - Warm restrained charcoal/brown tone shift with memory mood.
    - Headline: *"Where it all **began.**"*
    - Tactile pinned polaroid board with vintage CRT workstation, starry sky questions, compass and engineering blueprints.
    - Pinned memo: *"small steps big dreams"*.
    - Interactive vintage book stack (`TECHNOLOGY`, `ART`, `MUSIC`, `TRAVEL`) with slide-out tooltips.
 
-3. **Act 03: The Lab** (`#act-03`)
+3. **Selected Work** (`#act-03`)
    - Cyber dark blue high-tech ambiance (`#050d1a`) with glowing cyan accents.
    - Interactive project selector with live tabs:
      1. **TiO₂ Nanoparticle Research** (Material Science · Green Synthesis) — Green combustion synthesis of TiO₂ nanoparticles using Tulsi leaf extract reducing agent, loaded into silver-decorated polypyrrole for 13–97% RH resistive humidity sensing and S-band EMI shielding. Presented at NCQTAM-2026, REVA University.
      2. **Pictournic: Travel & Creative Portal** (Web Development · Live · Production) — Full production client travel portal with interactive maps, 3D destination globe, and travel recommendation tools at pictournic.com.
    - Interactive Featured Card with Problem / Solution / Impact breakdown, metrics, and deep-dive specification modals.
 
-4. **Act 04: The Human** (`#act-04`)
-   - Luminous violet/purple glow (`#0d071d`).
+4. **Beyond Engineering** (`#act-04`)
+   - Restrained plum/purple tone (`#0d0916`).
    - Headline: *"More than **just code.**"*
    - Category filter pills: `ALL FACETS`, `⭐ ARTIST`, `🎵 MUSICIAN`, `🧭 TRAVELER`, `🌿 PLANTS`, `🐟 FISH KEEPER`.
-   - Dynamic mosaic collage with polaroid white borders, authentic handwritten captions, and full-screen image lightbox:
-     - Watercolors & botanical studies
-     - Sunlit acoustic guitar corner
-     - Alpine lake reflection: *"collect moments not things ♡"*
-     - Santorini cliffside village: *"different places same sunset ♡"*
-     - Lush indoor tropical monstera sanctuary
-     - Glowing planted aquascape with schooling neon fish: *"little creatures big joy ♡"*
+   - Dynamic mosaic collage with polaroid white borders, authentic handwritten captions, and full-screen image lightbox.
 
-5. **Act 05: The Signal** (`#act-05`)
-   - Deep celestial nebula void with rotating constellation rings.
-   - Headline: *"Every interesting journey begins when two **curious people** **decide to talk.**"*
-   - Contact channels:
+5. **Get in Touch** (`#act-05`)
+   - Deep celestial void with subtle nebula visual and prominent contact channels:
      - Email card `prabhuhimani35@gmail.com` with one-click copy button and toast confirmation.
      - LinkedIn profile card with direct link out.
-     - Curriculum Vitae card with interactive modal viewer and printable CV download.
+     - Resume card with interactive modal viewer and 1-page printable PDF view.
    - Interactive transmission form with live sending state.
    - Handwritten annotation: *"let's connect ♡"*.
 
-6. **Act 06: The Explorer** (`#act-06`)
-   - Twilight dusk alpine horizon with mountain ridges and crescent moon.
+6. **Explorer** (`#act-06`)
+   - Twilight dusk alpine horizon with mountain ridges, crescent moon, and dark readability scrim.
    - Grand editorial headline: `EXPLORER`.
-   - Subhead: *"I don't think I'll ever fit neatly into one definition. Choose where to go."*
+   - Subhead: *"Where engineering rigor and creative instinct fuel one another. Choose where to go."*
    - 6 Interactive Identity Matrix Tiles:
      - `♾️ ENGINEER` · `🎨 ARTIST` · `🎵 MUSICIAN` · `↗️ TRAVELER` · `⚛️ EXPERIMENTER` · `🤍 HUMAN`
      - Each card opens an in-depth modal with personal reflections and philosophical principles.
    - Handwritten signature: *"Still exploring. ♡"*.
-   - Quick jump: `↑ BACK TO THE BEGINNING` (smoothly snaps back to Act 01).
+   - Quick jump: `↑ BACK TO THE BEGINNING` (smoothly snaps back to Introduction).
 
 ---
 

@@ -13,15 +13,15 @@
   let dpr = window.devicePixelRatio || 1;
 
   // Starfield parameters
-  const STAR_COUNT = 420;
-  const SHOOTING_STAR_COUNT = 5;
+  const STAR_COUNT = 200;
+  const SHOOTING_STAR_COUNT = 3;
   const stars = [];
   const shootingStars = [];
 
   // Mouse parallax
   const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
-  // Smooth RGB theme interpolation
+  // Smooth RGB theme & per-section intensity interpolation
   const themeColors = {
     cosmic: [235, 245, 255],
     warm: [254, 215, 170],
@@ -29,9 +29,19 @@
     purple: [220, 185, 255],
     dusk: [244, 200, 245]
   };
+  const sectionIntensities = {
+    entry: 0.48,
+    origin: 0.12,
+    lab: 0.44,
+    human: 0.12,
+    signal: 0.22,
+    explorer: 0.18
+  };
   let currentTheme = 'cosmic';
   const currentRgb = [235, 245, 255];
   let targetRgb = themeColors.cosmic;
+  let currentIntensity = sectionIntensities.entry;
+  let targetIntensity = sectionIntensities.entry;
 
   // Scroll / Act-change starlight warp velocity
   let warpVelocity = 0;
@@ -46,30 +56,30 @@
       this.y = initial ? Math.random() * height : -12;
 
       const roll = Math.random();
-      if (roll < 0.65) {
+      if (roll < 0.72) {
         // Tier 1: distant micro-stars
-        this.size = 0.4 + Math.random() * 0.6;
+        this.size = 0.35 + Math.random() * 0.5;
         this.depth = 0.15 + Math.random() * 0.27;
-        this.baseAlpha = 0.22 + Math.random() * 0.45;
+        this.baseAlpha = 0.16 + Math.random() * 0.32;
         this.isSparkle = false;
-      } else if (roll < 0.9) {
+      } else if (roll < 0.96) {
         // Tier 2: mid-field stars
-        this.size = 1.0 + Math.random() * 0.75;
+        this.size = 0.85 + Math.random() * 0.55;
         this.depth = 0.42 + Math.random() * 0.4;
-        this.baseAlpha = 0.35 + Math.random() * 0.5;
+        this.baseAlpha = 0.26 + Math.random() * 0.38;
         this.isSparkle = false;
       } else {
-        // Tier 3: bright hero stars with 4-point diffraction flares
-        this.size = 1.75 + Math.random() * 0.75;
+        // Tier 3: subtle hero stars with 4-point diffraction flares
+        this.size = 1.45 + Math.random() * 0.5;
         this.depth = 0.82 + Math.random() * 0.43;
-        this.baseAlpha = 0.55 + Math.random() * 0.4;
+        this.baseAlpha = 0.42 + Math.random() * 0.32;
         this.isSparkle = true;
       }
 
       this.alpha = this.baseAlpha;
-      this.twinkleSpeed = Math.random() * 0.018 + 0.004;
+      this.twinkleSpeed = Math.random() * 0.011 + 0.003;
       this.twinkleOffset = Math.random() * Math.PI * 2;
-      this.speedY = (Math.random() * 0.12 + 0.04) * this.depth;
+      this.speedY = (Math.random() * 0.08 + 0.025) * this.depth;
     }
 
     update(time) {
@@ -83,20 +93,21 @@
         this.x = Math.random() * width;
       }
 
-      // Sine wave twinkle
-      this.alpha = this.baseAlpha + Math.sin(time * this.twinkleSpeed + this.twinkleOffset) * 0.25;
-      this.alpha = Math.max(0.1, Math.min(1, this.alpha));
+      // Sine wave twinkle (restrained amplitude)
+      this.alpha = this.baseAlpha + Math.sin(time * this.twinkleSpeed + this.twinkleOffset) * 0.12;
+      this.alpha = Math.max(0.06, Math.min(0.85, this.alpha));
     }
 
-    draw(ctx, offsetX, offsetY, r, g, b) {
+    draw(ctx, offsetX, offsetY, r, g, b, intensity) {
       const renderX = this.x + offsetX * this.depth;
       const renderY = this.y + offsetY * this.depth;
+      const effectiveAlpha = Math.max(0.02, Math.min(0.9, this.alpha * intensity));
 
-      // During Act warp transitions, morph stars into crisp light streaks
+      // During Act warp transitions, morph stars into subtle light streaks
       if (Math.abs(warpVelocity) > 0.6) {
-        const streakLen = warpVelocity * this.depth * 1.35;
-        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(1, this.alpha * 0.95)})`;
-        ctx.lineWidth = Math.max(0.7, this.size * 0.85);
+        const streakLen = warpVelocity * this.depth * 1.15;
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${Math.min(0.9, effectiveAlpha * 0.9)})`;
+        ctx.lineWidth = Math.max(0.65, this.size * 0.8);
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(renderX, renderY);
@@ -105,17 +116,17 @@
         return;
       }
 
-      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${this.alpha})`;
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${effectiveAlpha})`;
       ctx.beginPath();
       ctx.arc(renderX, renderY, this.size, 0, Math.PI * 2);
       ctx.fill();
 
-      // Lightweight 4-point cross diffraction flare on hero stars (avoids expensive shadowBlur)
-      if (this.isSparkle) {
-        const arm = this.size * 3.1;
-        const flareAlpha = this.alpha * 0.65;
+      // Lightweight 4-point cross diffraction flare on hero stars
+      if (this.isSparkle && intensity > 0.15) {
+        const arm = this.size * 2.8;
+        const flareAlpha = effectiveAlpha * 0.55;
         ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${flareAlpha})`;
-        ctx.lineWidth = 0.85;
+        ctx.lineWidth = 0.75;
         ctx.beginPath();
         ctx.moveTo(renderX - arm, renderY);
         ctx.lineTo(renderX + arm, renderY);
@@ -123,10 +134,10 @@
         ctx.lineTo(renderX, renderY + arm);
         ctx.stroke();
 
-        // Crisp bright core pin
+        // Crisp core pin
         ctx.fillStyle = `rgba(255, 255, 255, ${flareAlpha})`;
         ctx.beginPath();
-        ctx.arc(renderX, renderY, this.size * 0.55, 0, Math.PI * 2);
+        ctx.arc(renderX, renderY, this.size * 0.5, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -163,18 +174,19 @@
       }
     }
 
-    draw(ctx, r, g, b) {
+    draw(ctx, r, g, b, intensity) {
       if (!this.active) return;
       const tailX = this.x - Math.cos(this.angle) * this.len;
       const tailY = this.y - Math.sin(this.angle) * this.len;
+      const drawAlpha = this.opacity * Math.min(1, intensity * 1.15) * 0.65;
 
       const grad = ctx.createLinearGradient(this.x, this.y, tailX, tailY);
-      grad.addColorStop(0, `rgba(255, 255, 255, ${this.opacity})`);
-      grad.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, ${this.opacity * 0.78})`);
+      grad.addColorStop(0, `rgba(255, 255, 255, ${drawAlpha})`);
+      grad.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, ${drawAlpha * 0.78})`);
       grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
 
       ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.9;
+      ctx.lineWidth = 1.6;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(this.x, this.y);
@@ -184,6 +196,8 @@
   }
 
   function resize() {
+    const prevWidth = width;
+    const prevHeight = height;
     dpr = window.devicePixelRatio || 1;
     width = window.innerWidth;
     height = window.innerHeight;
@@ -198,14 +212,20 @@
       for (let i = 0; i < SHOOTING_STAR_COUNT; i++) {
         shootingStars.push(new ShootingStar());
       }
+    } else if (prevWidth > 0 && prevHeight > 0) {
+      for (const s of stars) {
+        s.x = (s.x / prevWidth) * width;
+        s.y = (s.y / prevHeight) * height;
+      }
     }
   }
 
   // Shooting star periodic trigger
   let lastShootingTime = 0;
   function maybeSpawnShootingStar(time) {
-    if (time - lastShootingTime > 2600) {
-      if (Math.random() < 0.5) {
+    if (currentIntensity < 0.25) return;
+    if (time - lastShootingTime > 4800) {
+      if (Math.random() < 0.22) {
         const inactive = shootingStars.find(s => !s.active);
         if (inactive) inactive.trigger();
       }
@@ -246,10 +266,11 @@
     }
     ctx.clearRect(0, 0, width, height);
 
-    // Smooth RGB color transition toward current Act theme
+    // Smooth RGB color & section intensity transition toward current section theme
     currentRgb[0] += (targetRgb[0] - currentRgb[0]) * 0.035;
     currentRgb[1] += (targetRgb[1] - currentRgb[1]) * 0.035;
     currentRgb[2] += (targetRgb[2] - currentRgb[2]) * 0.035;
+    currentIntensity += (targetIntensity - currentIntensity) * 0.04;
     const r = Math.round(currentRgb[0]);
     const g = Math.round(currentRgb[1]);
     const b = Math.round(currentRgb[2]);
@@ -257,7 +278,7 @@
     if (prefersReducedMotion.matches) {
       warpVelocity = 0;
       for (const star of stars) {
-        star.draw(ctx, 0, 0, r, g, b);
+        star.draw(ctx, 0, 0, r, g, b, currentIntensity);
       }
       reducedMotionTimer = setTimeout(() => {
         if (!document.hidden && isRunning) {
@@ -284,14 +305,14 @@
     // Draw stars
     for (const star of stars) {
       star.update(time);
-      star.draw(ctx, offsetX, offsetY, r, g, b);
+      star.draw(ctx, offsetX, offsetY, r, g, b, currentIntensity);
     }
 
     // Spawn and update shooting stars
     maybeSpawnShootingStar(time);
     for (const ss of shootingStars) {
       ss.update();
-      ss.draw(ctx, r, g, b);
+      ss.draw(ctx, r, g, b, currentIntensity);
     }
 
     animationId = requestAnimationFrame(animate);
@@ -316,10 +337,13 @@
   startLoop();
 
   // Expose theme switcher, shooting star, and Act warp helpers
-  window.setSpaceTheme = function (theme) {
+  window.setSpaceTheme = function (theme, sectionKey) {
     if (theme && themeColors[theme]) {
       currentTheme = theme;
       targetRgb = themeColors[theme];
+    }
+    if (sectionKey && sectionIntensities[sectionKey] !== undefined) {
+      targetIntensity = sectionIntensities[sectionKey];
     }
   };
 
@@ -333,17 +357,19 @@
     }
   };
 
-  window.triggerActWarp = function (direction = 1, theme) {
+  window.triggerActWarp = function (direction = 1, theme, sectionKey) {
     if (theme && themeColors[theme]) {
       currentTheme = theme;
       targetRgb = themeColors[theme];
     }
+    if (sectionKey && sectionIntensities[sectionKey] !== undefined) {
+      targetIntensity = sectionIntensities[sectionKey];
+    }
     if (prefersReducedMotion && prefersReducedMotion.matches) return;
 
-    warpVelocity = (direction >= 0 ? 1 : -1) * 18;
-    window.triggerShootingStar();
-    setTimeout(() => {
+    warpVelocity = (direction >= 0 ? 1 : -1) * 9;
+    if (targetIntensity >= 0.25) {
       window.triggerShootingStar();
-    }, 140);
+    }
   };
 })();

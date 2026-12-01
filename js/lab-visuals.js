@@ -370,62 +370,43 @@
   }
 
   function mountPictournicVisual(container, project, session) {
-    const destinations = [
-      { id: 'india', label: 'India Hub', lat: 21.1, lon: 79.0, color: '#fb7185', note: 'Core India travel discovery & regional mapping.' },
-      { id: 'rajasthan', label: 'Rajasthan', lat: 26.9, lon: 73.8, color: '#38bdf8', note: 'Heritage circuit recommendations & desert trails.' },
-      { id: 'kerala', label: 'Kerala', lat: 10.2, lon: 76.5, color: '#22d3ee', note: 'Backwater stays & southern route exploration.' },
-      { id: 'himalayas', label: 'Himalayas', lat: 32.2, lon: 77.2, color: '#38bdf8', note: 'Alpine getaway itineraries & inquiry routing.' },
-      { id: 'tokyo', label: 'Tokyo', lat: 35.67, lon: 139.65, color: '#a78bfa', note: 'East Asia destination recommendations & visual cards.' },
-      { id: 'london', label: 'London', lat: 51.5, lon: -0.12, color: '#a78bfa', note: 'European cultural guide exploration.' },
-      { id: 'reykjavik', label: 'Reykjavik', lat: 64.14, lon: -21.94, color: '#38bdf8', note: 'Nordic ring-route inspiration & inquiry flow.' }
-    ];
+    // Static showcase globe: no auto-rotation, no drag, no continuous animation.
+    // The full interactive globe experience lives on the real website.
+    const BENGALURU = { lat: 12.9716, lon: 77.5946 };
+    const FACE_TARGET = { lat: 18.5, lon: 78.4 }; // centre of view: India, slightly north of Bengaluru
+    const RADIUS = 1.56;
+    const liveUrl = project.liveUrl || 'https://pictournic.com';
 
     container.innerHTML = `
       <div class="exhibit-world exhibit-pictournic" data-world="pictournic">
-        <div class="exhibit-canvas-wrap" id="pictournic-canvas-wrap">
-          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D Earth destination globe for Pictournic"></canvas>
+        <div class="exhibit-canvas-wrap is-static" id="pictournic-canvas-wrap" role="img"
+             aria-label="Still 3D globe with India facing the viewer and a pin marking Bengaluru, Karnataka, India">
+          <canvas class="exhibit-3d-canvas" aria-hidden="true"></canvas>
         </div>
 
         <div class="pictournic-ui-layer">
-          <!-- Quiet Destination Marker Chips & Zoom Bar (Bottom Left) -->
-          <div class="pictournic-controls-cluster">
-            <div class="pictournic-dest-bar" role="group" aria-label="Destination markers on globe">
-              ${destinations
-                .map(
-                  (d, idx) => `
-                  <button type="button" class="dest-chip-btn ${idx === 0 ? 'is-active' : ''}" data-dest-id="${d.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
-                    ${escapeHtml(d.label)}
-                  </button>
-                `
-                )
-                .join('')}
-            </div>
-
-            <div class="globe-zoom-controls" role="group" aria-label="Globe camera zoom controls">
-              <button type="button" class="globe-zoom-btn" id="globe-zoom-in" aria-label="Zoom in globe">+</button>
-              <button type="button" class="globe-zoom-btn" id="globe-zoom-out" aria-label="Zoom out globe">−</button>
-              <button type="button" class="globe-zoom-btn is-text" id="globe-zoom-reset" aria-label="Reset globe view">Reset</button>
-              <span class="globe-drag-caption">Drag to orbit · Ctrl + Scroll to zoom</span>
-            </div>
+          <div class="globe-pin-label" id="globe-pin-label" hidden>
+            <span class="globe-pin-dot" aria-hidden="true"></span>
+            <span class="globe-pin-text">
+              <strong>Bengaluru</strong>
+              <span>Karnataka, India</span>
+            </span>
           </div>
 
-          <!-- Integrated Bottom-Right Live Portal Plate -->
-          <a href="${escapeHtml(project.liveUrl || 'https://pictournic.com')}" target="_blank" rel="noopener noreferrer" class="pictournic-portal-plate" id="pictournic-portal-plate">
+          <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer"
+             class="pictournic-portal-plate" id="pictournic-portal-plate">
             <div class="portal-plate-thumb">
-              <img
-                src="${escapeHtml(project.screenshot || 'assets/pictournic-preview.jpg')}"
-                alt="Pictournic live travel portal interface"
-                loading="lazy"
-              >
+              <img src="${escapeHtml(project.screenshot || 'assets/pictournic-preview.jpg')}"
+                   alt="Pictournic live travel portal interface" loading="lazy">
             </div>
             <div class="portal-plate-meta">
               <div class="portal-plate-top">
                 <span class="portal-live-dot" aria-hidden="true"></span>
-                <span>pictournic.com</span>
-                <span class="portal-ext-arrow">↗</span>
+                <span>Live site · pictournic.com</span>
+                <span class="portal-ext-arrow" aria-hidden="true">↗</span>
               </div>
-              <strong id="pictournic-active-dest">India Hub</strong>
-              <p id="pictournic-dest-note">${escapeHtml(destinations[0].note)}</p>
+              <strong>Explore the interactive globe</strong>
+              <p>Rotate the globe and browse destinations on the live Pictournic website.</p>
             </div>
           </a>
         </div>
@@ -433,16 +414,9 @@
     `;
 
     const wrap = container.querySelector('#pictournic-canvas-wrap');
-    const destBtns = container.querySelectorAll('[data-dest-id]');
-    const activeDestTitle = container.querySelector('#pictournic-active-dest');
-    const activeDestNote = container.querySelector('#pictournic-dest-note');
-    const zoomInBtn = container.querySelector('#globe-zoom-in');
-    const zoomOutBtn = container.querySelector('#globe-zoom-out');
-    const zoomResetBtn = container.querySelector('#globe-zoom-reset');
+    const pinLabel = container.querySelector('#globe-pin-label');
 
-    const RADIUS = 1.56;
-
-    // Exact match to Three.js SphereGeometry equirectangular UV mapping
+    // Matches Three.js SphereGeometry equirectangular UV mapping
     function sphereVec(latDeg, lonDeg, r) {
       const phi = ((lonDeg + 180) / 180) * Math.PI;
       const theta = ((90 - latDeg) / 180) * Math.PI;
@@ -453,77 +427,52 @@
       };
     }
 
-    function targetRotationFor(latDeg, lonDeg) {
-      const v = sphereVec(latDeg, lonDeg, 1);
-      return {
-        rotY: Math.atan2(-v.x, v.z),
-        rotX: Math.max(-0.78, Math.min(0.78, Math.asin(Math.max(-0.9, Math.min(0.9, v.y))) * 0.72))
-      };
+    // Euler order 'XYZ' applies Y first, then X: bring FACE_TARGET to +Z (towards the camera)
+    const faceVec = sphereVec(FACE_TARGET.lat, FACE_TARGET.lon, 1);
+    const ROT_Y = Math.atan2(-faceVec.x, faceVec.z);
+    const ROT_X = Math.atan2(faceVec.y, Math.hypot(faceVec.x, faceVec.z));
+
+    function placeLabel(x, y) {
+      if (!pinLabel) return;
+      pinLabel.style.transform = `translate(${Math.round(x + 16)}px, ${Math.round(y)}px) translateY(-50%)`;
+      pinLabel.hidden = false;
     }
 
-    const initialRot = targetRotationFor(destinations[0].lat, destinations[0].lon);
-    const camState = {
-      rotX: initialRot.rotX,
-      rotY: initialRot.rotY,
-      targetRotX: initialRot.rotX,
-      targetRotY: initialRot.rotY,
-      velX: 0,
-      velY: 0,
-      zoomDist: 5.15,
-      targetZoomDist: 5.15,
-      autoSpin: true,
-      dragging: false,
-      activeId: destinations[0].id
-    };
-
-    function focusDestination(destId) {
-      const dest = destinations.find((d) => d.id === destId);
-      if (!dest) return;
-      camState.activeId = dest.id;
-      camState.autoSpin = false;
-      const trg = targetRotationFor(dest.lat, dest.lon);
-      // Shortest angular path on Y
-      let dy = (trg.rotY - camState.rotY) % (Math.PI * 2);
-      if (dy > Math.PI) dy -= Math.PI * 2;
-      if (dy < -Math.PI) dy += Math.PI * 2;
-      camState.targetRotY = camState.rotY + dy;
-      camState.targetRotX = trg.rotX;
-      camState.velX = 0;
-      camState.velY = 0;
-
-      destBtns.forEach((b) => {
-        const active = b.dataset.destId === dest.id;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      if (activeDestTitle) activeDestTitle.textContent = dest.label;
-      if (activeDestNote) activeDestNote.textContent = dest.note;
-    }
-
-    destBtns.forEach((btn) => {
-      btn.addEventListener('click', () => focusDestination(btn.dataset.destId));
-    });
-
-    if (zoomInBtn) {
-      zoomInBtn.addEventListener('click', () => {
-        camState.targetZoomDist = Math.max(3.35, camState.targetZoomDist - 0.55);
-      });
-    }
-    if (zoomOutBtn) {
-      zoomOutBtn.addEventListener('click', () => {
-        camState.targetZoomDist = Math.min(7.2, camState.targetZoomDist + 0.55);
-      });
-    }
-    if (zoomResetBtn) {
-      zoomResetBtn.addEventListener('click', () => {
-        camState.targetZoomDist = 5.15;
-        focusDestination('india');
-        camState.autoSpin = true;
+    function drawFallback() {
+      wrap.innerHTML = '<canvas class="exhibit-3d-canvas" aria-hidden="true"></canvas>';
+      const c = wrap.querySelector('canvas');
+      setupHiDpiCanvas(c, session, (width, height, ctx) => {
+        ctx.clearRect(0, 0, width, height);
+        const compact = width < 820;
+        const cx = compact ? width * 0.5 : width * 0.6;
+        const cy = height * (compact ? 0.44 : 0.5);
+        const radius = Math.min(width, height) * 0.34;
+        const grad = ctx.createRadialGradient(cx - radius * 0.3, cy - radius * 0.3, radius * 0.1, cx, cy, radius);
+        grad.addColorStop(0, '#1b3556');
+        grad.addColorStop(1, '#070f1e');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        const v = sphereVec(BENGALURU.lat, BENGALURU.lon, 1);
+        const p = project3D(v.x, v.y, v.z, ROT_X, ROT_Y, cx, cy, radius, 4.8);
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        placeLabel(p.x, p.y);
       });
     }
 
     loadThreeOnce().then((THREE) => {
-      if (!THREE || session.isDisposed() || !wrap.isConnected) return;
+      if (session.isDisposed() || !wrap.isConnected) return;
+      if (!THREE) {
+        drawFallback();
+        return;
+      }
 
       let renderer;
       let scene;
@@ -532,340 +481,191 @@
         const w = Math.max(300, rect.width);
         const h = Math.max(260, rect.height);
 
-        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(w, h);
         renderer.domElement.className = 'exhibit-3d-canvas';
         renderer.domElement.dataset.renderer = 'three';
-        renderer.domElement.setAttribute('aria-label', 'Interactive 3D Earth destination globe for Pictournic');
+        renderer.domElement.setAttribute('aria-hidden', 'true');
 
         wrap.innerHTML = '';
         wrap.appendChild(renderer.domElement);
 
         scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-        camera.position.set(0, 0.1, camState.zoomDist);
 
-        // Lighting
-        scene.add(new THREE.AmbientLight(0x8fa8c8, 0.95));
-        const sun = new THREE.DirectionalLight(0xe0f2fe, 2.2);
-        sun.position.set(5, 3.5, 5);
-        scene.add(sun);
-        const rim = new THREE.DirectionalLight(0xfb7185, 0.9);
-        rim.position.set(-5, -2, -3);
+        // Soft, controlled lighting: key light from the upper-left front so India reads clearly
+        scene.add(new THREE.AmbientLight(0x8fa8c8, 0.9));
+        const key = new THREE.DirectionalLight(0xe0f2fe, 2.1);
+        key.position.set(-3, 3.2, 5.5);
+        scene.add(key);
+        const rim = new THREE.DirectionalLight(0xfb7185, 0.85);
+        rim.position.set(5, -2, -4);
         scene.add(rim);
 
         const worldPivot = new THREE.Group();
-        worldPivot.position.set(w > 960 ? 0.52 : 0, w > 960 ? 0.06 : 0.14, 0);
         scene.add(worldPivot);
 
         const globeGroup = new THREE.Group();
         globeGroup.rotation.order = 'XYZ';
-        globeGroup.rotation.set(camState.rotX, camState.rotY, 0);
+        globeGroup.rotation.set(ROT_X, ROT_Y, 0);
         worldPivot.add(globeGroup);
 
-        // Textured PBR Earth sphere
         const { mapTex, bumpTex } = buildEarthTextures(THREE);
-        const earthMat = new THREE.MeshStandardMaterial({
-          map: mapTex,
-          bumpMap: bumpTex,
-          bumpScale: 0.035,
-          roughness: 0.62,
-          metalness: 0.16
-        });
-        const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(RADIUS, 64, 64), earthMat);
-        globeGroup.add(earthMesh);
-
-        // Atmospheric Fresnel Glow Shell
-        const atmoMat = new THREE.ShaderMaterial({
-          transparent: true,
-          depthWrite: false,
-          side: THREE.BackSide,
-          blending: THREE.AdditiveBlending,
-          uniforms: { glowColor: { value: new THREE.Color(0x38bdf8) } },
-          vertexShader: `
-            varying vec3 vNormal;
-            void main() {
-              vNormal = normalize(normalMatrix * normal);
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            }
-          `,
-          fragmentShader: `
-            varying vec3 vNormal;
-            uniform vec3 glowColor;
-            void main() {
-              float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
-              gl_FragColor = vec4(glowColor, max(0.0, intensity) * 0.62);
-            }
-          `
-        });
-        globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(RADIUS * 1.08, 48, 48), atmoMat));
-
-        // Tilted orbital ring
-        const orbitRing = new THREE.Mesh(
-          new THREE.TorusGeometry(RADIUS * 1.28, 0.008, 12, 128),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.24 })
+        const earth = new THREE.Mesh(
+          new THREE.SphereGeometry(RADIUS, 72, 72),
+          new THREE.MeshStandardMaterial({
+            map: mapTex,
+            bumpMap: bumpTex,
+            bumpScale: 0.035,
+            roughness: 0.62,
+            metalness: 0.16
+          })
         );
-        orbitRing.rotation.x = Math.PI * 0.43;
-        orbitRing.rotation.y = 0.22;
+        globeGroup.add(earth);
+
+        // Atmospheric rim glow
+        globeGroup.add(
+          new THREE.Mesh(
+            new THREE.SphereGeometry(RADIUS * 1.08, 48, 48),
+            new THREE.ShaderMaterial({
+              transparent: true,
+              depthWrite: false,
+              side: THREE.BackSide,
+              blending: THREE.AdditiveBlending,
+              uniforms: { glowColor: { value: new THREE.Color(0x38bdf8) } },
+              vertexShader: `
+                varying vec3 vNormal;
+                void main() {
+                  vNormal = normalize(normalMatrix * normal);
+                  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+              `,
+              fragmentShader: `
+                varying vec3 vNormal;
+                uniform vec3 glowColor;
+                void main() {
+                  float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
+                  gl_FragColor = vec4(glowColor, max(0.0, intensity) * 0.6);
+                }
+              `
+            })
+          )
+        );
+
+        // Bengaluru pin: surface rings + stem + head, oriented along the surface normal
+        const pinColor = new THREE.Color(0xfb7185);
+        const surface = sphereVec(BENGALURU.lat, BENGALURU.lon, RADIUS);
+        const normal = new THREE.Vector3(surface.x, surface.y, surface.z).normalize();
+        const pin = new THREE.Group();
+        pin.position.set(surface.x, surface.y, surface.z);
+        pin.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+        globeGroup.add(pin);
+
+        const innerRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.03, 0.05, 40),
+          new THREE.MeshBasicMaterial({ color: pinColor, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        innerRing.rotation.x = -Math.PI / 2;
+        innerRing.position.y = 0.004;
+        pin.add(innerRing);
+
+        const outerRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.075, 0.085, 48),
+          new THREE.MeshBasicMaterial({ color: pinColor, side: THREE.DoubleSide, transparent: true, opacity: 0.4 })
+        );
+        outerRing.rotation.x = -Math.PI / 2;
+        outerRing.position.y = 0.004;
+        pin.add(outerRing);
+
+        const stem = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.007, 0.007, 0.14, 10),
+          new THREE.MeshStandardMaterial({ color: 0xffe4e6, roughness: 0.4, metalness: 0.3 })
+        );
+        stem.position.y = 0.07;
+        pin.add(stem);
+
+        const head = new THREE.Mesh(
+          new THREE.SphereGeometry(0.036, 24, 24),
+          new THREE.MeshStandardMaterial({
+            color: pinColor,
+            emissive: pinColor,
+            emissiveIntensity: 0.55,
+            roughness: 0.3,
+            metalness: 0.2
+          })
+        );
+        head.position.y = 0.15;
+        pin.add(head);
+
+        // Static orbital ring and sparse dust for depth (no animation)
+        const orbitRing = new THREE.Mesh(
+          new THREE.TorusGeometry(RADIUS * 1.28, 0.006, 12, 160),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.2 })
+        );
+        orbitRing.rotation.set(Math.PI * 0.43, 0.22, 0);
         worldPivot.add(orbitRing);
 
-        // Sparse ambient dust points
-        const starCount = 160;
-        const starPos = new Float32Array(starCount * 3);
-        for (let i = 0; i < starCount; i++) {
-          const r = 2.6 + Math.random() * 2.8;
+        const dustCount = 140;
+        const dustPos = new Float32Array(dustCount * 3);
+        for (let i = 0; i < dustCount; i++) {
+          const r = 2.7 + Math.random() * 2.6;
           const th = Math.random() * Math.PI * 2;
           const ph = Math.acos(2 * Math.random() - 1);
-          starPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
-          starPos[i * 3 + 1] = r * Math.cos(ph);
-          starPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+          dustPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+          dustPos[i * 3 + 1] = r * Math.cos(ph);
+          dustPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th) - 1.5;
         }
-        const starGeo = new THREE.BufferGeometry();
-        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-        const stars = new THREE.Points(
-          starGeo,
-          new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.024, transparent: true, opacity: 0.55 })
+        const dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+        worldPivot.add(
+          new THREE.Points(
+            dustGeo,
+            new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.022, transparent: true, opacity: 0.5 })
+          )
         );
-        worldPivot.add(stars);
 
-        // Destination Marker Beacons & Elevated Route Arcs
-        const markerMeshes = [];
-        const arcPulses = [];
-        const hubPos = sphereVec(destinations[0].lat, destinations[0].lon, RADIUS + 0.02);
-        const hubV3 = new THREE.Vector3(hubPos.x, hubPos.y, hubPos.z);
+        const headWorld = new THREE.Vector3();
 
-        destinations.forEach((dest, idx) => {
-          const pos = sphereVec(dest.lat, dest.lon, RADIUS + 0.025);
-          const v3 = new THREE.Vector3(pos.x, pos.y, pos.z);
-          const col = new THREE.Color(dest.color);
+        function frame(width, height) {
+          const compact = width < 820 || height < 460;
+          camera.aspect = width / height;
+          camera.position.set(0, 0.05, compact ? 6.3 : 5.15);
+          camera.updateProjectionMatrix();
+          // Desktop: globe sits right of centre so the top-left editorial has open space
+          worldPivot.position.set(width > 960 ? 0.55 : 0, compact ? 0.32 : 0.02, 0);
+        }
 
-          // Stem + glowing beacon sphere
-          const beaconGroup = new THREE.Group();
-          beaconGroup.position.copy(v3);
-          beaconGroup.lookAt(v3.clone().multiplyScalar(2));
+        function renderStill() {
+          if (session.isDisposed()) return;
+          renderer.render(scene, camera);
+          head.getWorldPosition(headWorld);
+          headWorld.project(camera);
+          const size = renderer.getSize(new THREE.Vector2());
+          placeLabel(((headWorld.x + 1) / 2) * size.x, ((1 - headWorld.y) / 2) * size.y);
+        }
 
-          const head = new THREE.Mesh(
-            new THREE.SphereGeometry(dest.id === 'india' ? 0.055 : 0.042, 16, 16),
-            new THREE.MeshBasicMaterial({ color: col })
-          );
-          head.position.z = 0.035;
-          head.userData = { destId: dest.id };
-          beaconGroup.add(head);
-
-          const halo = new THREE.Mesh(
-            new THREE.RingGeometry(0.052, 0.075, 24),
-            new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
-          );
-          halo.position.z = 0.015;
-          halo.userData = { destId: dest.id };
-          beaconGroup.add(halo);
-
-          // Invisible wider pick sphere for clean tapping/clicking
-          const hitMesh = new THREE.Mesh(
-            new THREE.SphereGeometry(0.14, 12, 12),
-            new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
-          );
-          hitMesh.userData = { destId: dest.id };
-          beaconGroup.add(hitMesh);
-
-          globeGroup.add(beaconGroup);
-          markerMeshes.push({ head, halo, hitMesh, destId: dest.id, baseScale: 1 });
-
-          if (idx > 0) {
-            const mid = hubV3.clone().add(v3).multiplyScalar(0.5).normalize().multiplyScalar(RADIUS * 1.32);
-            const curve = new THREE.QuadraticBezierCurve3(hubV3, mid, v3);
-            const arcTube = new THREE.Mesh(
-              new THREE.TubeGeometry(curve, 36, 0.006, 6, false),
-              new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.42 })
-            );
-            globeGroup.add(arcTube);
-
-            const pulseOrb = new THREE.Mesh(
-              new THREE.SphereGeometry(0.026, 10, 10),
-              new THREE.MeshBasicMaterial({ color: 0xffffff })
-            );
-            globeGroup.add(pulseOrb);
-            arcPulses.push({ curve, mesh: pulseOrb, speed: 0.24 + idx * 0.04, offset: idx * 0.17 });
-          }
-        });
-
-        // Raycaster + Inertial Drag Orbit + Non-intrusive Ctrl+Wheel Zoom
-        const raycaster = new THREE.Raycaster();
-        const pointerNdc = new THREE.Vector2();
-        const hitTargets = markerMeshes.map((m) => m.hitMesh);
-        let hoveredDest = null;
-
-        let isDragging = false;
-        let movedDist = 0;
-        let lastX = 0;
-        let lastY = 0;
-
-        const updateNdc = (e) => {
-          const r = renderer.domElement.getBoundingClientRect();
-          pointerNdc.x = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
-          pointerNdc.y = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
-        };
-
-        const onPointerDown = (e) => {
-          isDragging = true;
-          camState.dragging = true;
-          camState.autoSpin = false;
-          movedDist = 0;
-          lastX = e.clientX;
-          lastY = e.clientY;
-          wrap.classList.add('is-dragging');
-          if (typeof renderer.domElement.setPointerCapture === 'function') {
-            try {
-              renderer.domElement.setPointerCapture(e.pointerId);
-            } catch (_) {}
-          }
-        };
-
-        const onPointerMove = (e) => {
-          updateNdc(e);
-          if (isDragging) {
-            const dx = e.clientX - lastX;
-            const dy = e.clientY - lastY;
-            movedDist += Math.hypot(dx, dy);
-            lastX = e.clientX;
-            lastY = e.clientY;
-            camState.targetRotY += dx * 0.0075;
-            camState.targetRotX = Math.max(-0.95, Math.min(0.95, camState.targetRotX + dy * 0.0055));
-            camState.velY = dx * 0.003;
-            camState.velX = dy * 0.002;
-            return;
-          }
-
-          raycaster.setFromCamera(pointerNdc, camera);
-          const hits = raycaster.intersectObjects(hitTargets, false);
-          hoveredDest = hits.length ? hits[0].object.userData.destId : null;
-          renderer.domElement.style.cursor = hoveredDest ? 'pointer' : 'grab';
-        };
-
-        const onPointerUp = (e) => {
-          if (!isDragging) return;
-          isDragging = false;
-          camState.dragging = false;
-          wrap.classList.remove('is-dragging');
-          if (typeof renderer.domElement.releasePointerCapture === 'function') {
-            try {
-              renderer.domElement.releasePointerCapture(e.pointerId);
-            } catch (_) {}
-          }
-
-          if (movedDist < 6) {
-            updateNdc(e);
-            raycaster.setFromCamera(pointerNdc, camera);
-            const hits = raycaster.intersectObjects(hitTargets, false);
-            if (hits.length) {
-              focusDestination(hits[0].object.userData.destId);
-            }
-          }
-        };
-
-        const onWheel = (e) => {
-          if (!e.ctrlKey && !e.metaKey) return;
-          e.preventDefault();
-          camState.targetZoomDist = Math.max(3.35, Math.min(7.2, camState.targetZoomDist + e.deltaY * 0.0035));
-        };
+        frame(w, h);
+        renderStill();
 
         const onResize = () => {
           if (session.isDisposed() || !wrap.isConnected) return;
           const r2 = wrap.getBoundingClientRect();
           const nw = Math.max(300, r2.width);
           const nh = Math.max(260, r2.height);
-          camera.aspect = nw / nh;
-          camera.updateProjectionMatrix();
           renderer.setSize(nw, nh);
-          worldPivot.position.set(nw > 960 ? 0.52 : 0, nw > 960 ? 0.06 : 0.14, 0);
+          frame(nw, nh);
+          renderStill();
         };
-
-        renderer.domElement.addEventListener('pointerdown', onPointerDown);
-        window.addEventListener('pointermove', onPointerMove);
-        window.addEventListener('pointerup', onPointerUp);
-        window.addEventListener('pointercancel', onPointerUp);
-        renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
         window.addEventListener('resize', onResize);
 
         session.onCleanup(() => {
-          renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-          window.removeEventListener('pointermove', onPointerMove);
-          window.removeEventListener('pointerup', onPointerUp);
-          window.removeEventListener('pointercancel', onPointerUp);
-          renderer.domElement.removeEventListener('wheel', onWheel);
           window.removeEventListener('resize', onResize);
           disposeThreeScene(scene, renderer);
         });
-
-        session.startLoop((dt, t) => {
-          if (camState.autoSpin && !camState.dragging) {
-            camState.targetRotY += dt * 0.16;
-          } else if (!camState.dragging) {
-            camState.targetRotY += camState.velY;
-            camState.targetRotX = Math.max(-0.95, Math.min(0.95, camState.targetRotX + camState.velX));
-            camState.velY *= 0.92;
-            camState.velX *= 0.92;
-          }
-
-          camState.rotY += (camState.targetRotY - camState.rotY) * Math.min(1, dt * 7);
-          camState.rotX += (camState.targetRotX - camState.rotX) * Math.min(1, dt * 7);
-          camState.zoomDist += (camState.targetZoomDist - camState.zoomDist) * Math.min(1, dt * 8);
-
-          globeGroup.rotation.set(camState.rotX, camState.rotY, 0);
-          camera.position.z = camState.zoomDist;
-          stars.rotation.y += dt * 0.025;
-          orbitRing.rotation.z += dt * 0.04;
-
-          markerMeshes.forEach((m, idx) => {
-            const isSelected = m.destId === camState.activeId;
-            const isHover = m.destId === hoveredDest;
-            const targetS = isSelected ? 1.35 : isHover ? 1.25 : 1.0;
-            m.baseScale += (targetS - m.baseScale) * Math.min(1, dt * 10);
-            const pulse = 1 + 0.18 * Math.sin(t * 2.8 + idx);
-            m.head.scale.setScalar(m.baseScale);
-            m.halo.scale.setScalar(m.baseScale * pulse);
-          });
-
-          arcPulses.forEach((p) => {
-            const u = (t * p.speed + p.offset) % 1;
-            p.mesh.position.copy(p.curve.getPointAt(u));
-          });
-
-          renderer.render(scene, camera);
-        });
       } catch (_) {
-        // Fallback minimal Canvas2D render only if WebGL context cannot be created
-        const fallbackCanvas = document.createElement('canvas');
-        fallbackCanvas.className = 'exhibit-3d-canvas';
-        wrap.innerHTML = '';
-        wrap.appendChild(fallbackCanvas);
-        const ctrl = setupHiDpiCanvas(fallbackCanvas, session);
-        attachDragOrbit(wrap, session, camState);
-        session.startLoop((dt) => {
-          if (!ctrl) return;
-          if (!camState.dragging) camState.rotY += dt * 0.2;
-          const { width, height, ctx } = ctrl.getSize();
-          ctx.clearRect(0, 0, width, height);
-          const cx = width * 0.56;
-          const cy = height * 0.48;
-          const radius = Math.min(width, height) * 0.34;
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-          ctx.stroke();
-          destinations.forEach((d) => {
-            const v = sphereVec(d.lat, d.lon, 1);
-            const p = project3D(v.x, v.y, v.z, camState.rotX, camState.rotY, cx, cy, radius, 4.8);
-            if (p.z > 0) {
-              ctx.fillStyle = d.color;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          });
-        });
+        if (renderer) disposeThreeScene(scene, renderer);
+        drawFallback();
       }
     });
   }

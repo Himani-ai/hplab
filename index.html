@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" href="favicon.png?v=2">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=6.0">
+  <link rel="stylesheet" href="css/style.css?v=6.1">
 </head>
 <body class="theme-space">
   <a href="#scroll-container" class="skip-link">Skip to main content</a>
@@ -829,38 +829,45 @@
   <!-- MODALS & OVERLAYS                          -->
   <!-- ========================================== -->
 
-  <!-- 1. Slide-Over Project Detail Drawer -->
-  <div class="modal-backdrop" id="project-modal" aria-hidden="true">
-    <div class="modal-dialog modal-drawer" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
-      <div class="modal-header">
-        <div class="modal-title-meta">
-          <span class="modal-badge badge-live" id="modal-project-badge">01 · WEB &amp; FULL-STACK</span>
-          <h3 class="modal-title" id="modal-project-title">Pictournic: Travel &amp; Creative Portal</h3>
-          <p class="drawer-subtitle" id="modal-project-role"></p>
-        </div>
-        <button class="modal-close-btn" id="modal-project-close" aria-label="Close dialog">&times;</button>
+  <!-- 1. Full-Screen Project Detail View (Explore Details) -->
+  <div class="modal-backdrop project-detail-backdrop" id="project-modal" aria-hidden="true" data-project-theme="pictournic">
+    <div class="modal-dialog project-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+      <div class="detail-topbar">
+        <button type="button" class="detail-back-btn" data-close-modal>
+          <span aria-hidden="true">←</span> Back to Project
+        </button>
+        <span class="detail-crumb" id="modal-project-badge">01 / 07 · Web &amp; Full-Stack</span>
+        <button type="button" class="modal-close-btn" id="modal-project-close" aria-label="Close project details">&times;</button>
       </div>
 
-      <div class="modal-body drawer-body" id="modal-project-body">
-        <div class="drawer-metrics-row" id="modal-metrics-row"></div>
-        <div id="modal-visual-wrap"></div>
-        <div class="drawer-detail-block">
-          <h4>THE CHALLENGE</h4>
-          <p id="modal-problem"></p>
+      <div class="detail-layout" id="modal-project-body">
+        <aside class="detail-intro">
+          <span class="detail-eyebrow" id="modal-project-role"></span>
+          <h3 class="detail-title" id="modal-project-title">Pictournic</h3>
+          <p class="detail-summary" id="modal-project-summary"></p>
+          <div class="drawer-metrics-row" id="modal-metrics-row"></div>
+          <div class="drawer-links-bar" id="modal-links"></div>
+        </aside>
+
+        <div class="detail-content">
+          <div id="modal-visual-wrap"></div>
+          <section class="drawer-detail-block">
+            <h4>The Challenge</h4>
+            <p id="modal-problem"></p>
+          </section>
+          <section class="drawer-detail-block">
+            <h4>Implementation &amp; Role</h4>
+            <p id="modal-implementation"></p>
+          </section>
+          <section class="drawer-detail-block">
+            <h4>Outcome &amp; Verified Status</h4>
+            <p id="modal-outcome"></p>
+          </section>
+          <section class="drawer-detail-block">
+            <h4>Technologies</h4>
+            <div class="drawer-tech-list" id="modal-tech-tags"></div>
+          </section>
         </div>
-        <div class="drawer-detail-block">
-          <h4>IMPLEMENTATION &amp; ROLE</h4>
-          <p id="modal-implementation"></p>
-        </div>
-        <div class="drawer-detail-block">
-          <h4>OUTCOME &amp; VERIFIED STATUS</h4>
-          <p id="modal-outcome"></p>
-        </div>
-        <div class="drawer-detail-block">
-          <h4>TECHNOLOGIES</h4>
-          <div class="drawer-tech-list" id="modal-tech-tags"></div>
-        </div>
-        <div class="drawer-links-bar" id="modal-links"></div>
       </div>
     </div>
   </div>
@@ -1052,8 +1059,8 @@
   <!-- Scripts -->
   <script src="js/space-canvas.js?v=3.5"></script>
   <script src="js/audio.js?v=3.3"></script>
-  <script src="js/lab-visuals.js?v=3.0"></script>
-  <script src="js/projects.js?v=6.0"></script>
+  <script src="js/lab-visuals.js?v=3.1"></script>
+  <script src="js/projects.js?v=6.1"></script>
   <script src="js/collage.js?v=3.3"></script>
   <script src="js/main.js?v=3.4"></script>
 </body>

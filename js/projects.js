@@ -406,9 +406,13 @@
     const modal = document.getElementById('project-modal');
     if (!modal || !project) return;
 
+    // Carry the project's accent identity into the details view
+    modal.dataset.projectTheme = project.id;
+
     const badge = document.getElementById('modal-project-badge');
     const title = document.getElementById('modal-project-title');
     const role = document.getElementById('modal-project-role');
+    const summary = document.getElementById('modal-project-summary');
     const metricsWrap = document.getElementById('modal-metrics-row');
     const problem = document.getElementById('modal-problem');
     const impl = document.getElementById('modal-implementation');
@@ -417,9 +421,10 @@
     const techTags = document.getElementById('modal-tech-tags');
     const links = document.getElementById('modal-links');
 
-    if (badge) badge.textContent = `${project.number} · ${project.domain.toUpperCase()}`;
+    if (badge) badge.textContent = `${project.number} / 07 · ${project.domain}`;
     if (title) title.textContent = project.title;
     if (role) role.textContent = `${project.role} · ${project.duration}`;
+    if (summary) summary.textContent = project.summary;
 
     if (metricsWrap) {
       metricsWrap.innerHTML = project.metrics
@@ -455,7 +460,7 @@
       const items = [];
       if (project.liveUrl) {
         items.push(
-          `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-exhibit-link">VISIT PICTOURNIC.COM ↗</a>`
+          `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-exhibit-link">Explore the live site · pictournic.com ↗</a>`
         );
       }
       if (project.githubUrl) {

@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" href="favicon.png?v=2">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=4.0">
+  <link rel="stylesheet" href="css/style.css?v=5.3">
 </head>
 <body class="theme-space">
   <a href="#scroll-container" class="skip-link">Skip to main content</a>
@@ -357,209 +357,49 @@
 
 
     <!-- ========================================== -->
-    <!-- SELECTED WORK — ENGINEERING LABORATORY    -->
+    <!-- SELECTED WORK — 3D EXHIBITION GALLERY     -->
     <!-- ========================================== -->
     <section class="act-section act-lab" id="act-03" data-act="3" data-project-theme="pictournic">
-      <!-- Scoped Laboratory Architectural Backdrop -->
-      <div class="lab-environment" aria-hidden="true">
-        <div class="lab-ambient-beam"></div>
-        <div class="lab-grid-plane"></div>
+      <div class="exhibition-top-bar">
+        <div class="exhibition-heading">
+          <span class="act-tag tag-cyan">03 · WORK EXHIBITION</span>
+          <h2 class="lab-headline">
+            Selected <span class="text-gradient-cyan-purple">Engineering</span> &amp; Research.
+          </h2>
+        </div>
+        <button type="button" class="btn-exhibit-index" id="btn-view-all-projects">
+          <span>ALL 7 PROJECTS</span>
+          <span aria-hidden="true">⊞</span>
+        </button>
       </div>
 
-      <div class="section-content">
-        <!-- Lab Header: Title Left & Domain Filter Pills Right -->
-        <div class="lab-header reveal-item">
-          <div class="lab-header-left">
-            <span class="act-tag tag-cyan">SELECTED WORK · ENGINEERING LABORATORY</span>
-            <h2 class="lab-headline">
-              Building solutions for <span class="text-gradient-cyan-purple">real problems.</span>
-            </h2>
-          </div>
-          <div class="lab-header-right">
-            <div class="lab-filter-bar" role="group" aria-label="Filter projects by domain">
-              <button type="button" class="lab-filter-pill active" data-domain-filter="all" aria-pressed="true">All (7)</button>
-              <button type="button" class="lab-filter-pill" data-domain-filter="web" aria-pressed="false">Web &amp; Full-Stack</button>
-              <button type="button" class="lab-filter-pill" data-domain-filter="iot" aria-pressed="false">IoT &amp; Hardware</button>
-              <button type="button" class="lab-filter-pill" data-domain-filter="systems" aria-pressed="false">Systems &amp; DBMS</button>
-              <button type="button" class="lab-filter-pill" data-domain-filter="research" aria-pressed="false">Research &amp; ML</button>
-            </div>
-          </div>
+      <div class="exhibition-shell" id="exhibition-shell" data-active-project="pictournic">
+        <!-- Interactive Project-Specific 3D Stage -->
+        <div class="lab-specimen-stage" id="lab-specimen-stage" aria-label="Interactive 3D project stage"></div>
+
+        <!-- Subtle Editorial Readability Scrim -->
+        <div class="exhibition-scrim" aria-hidden="true"></div>
+
+        <!-- Minimal Floating Editorial Overlay -->
+        <div class="exhibition-editorial" aria-live="polite">
+          <span class="exhibit-attr-pill" id="featured-attribution-badge">01 · Web Developer Intern · Jun–Jul 2026</span>
+          <h3 class="exhibit-title" id="featured-title">Pictournic: Travel &amp; Creative Portal</h3>
+          <p class="exhibit-summary" id="featured-summary">
+            Live custom travel portal featuring interactive India mapping, destination globe exploration, recommendation tools, and user inquiry workflows.
+          </p>
+          <p class="exhibit-outcome" id="featured-outcome">
+            Shipped to production at pictournic.com using HTML, CSS, JavaScript &amp; MERN-related web technologies.
+          </p>
+          <div class="exhibit-metrics-row" id="featured-metrics-grid"></div>
+          <div class="exhibit-tech-row" id="featured-tech-stack"></div>
+          <div class="exhibit-actions-row" id="featured-actions-container"></div>
         </div>
 
-        <!-- Lab Interactive Workbench: Left 7-Specimen Rail & Right Interactive Stage + Dossier -->
-        <div class="lab-layout">
-          <!-- Left 7-Project Specimen Rail -->
-          <div class="lab-projects-list reveal-item" id="lab-projects-list" role="tablist" aria-label="Engineering Projects">
-            <button type="button" class="project-tab-btn active" id="tab-pictournic" data-project-id="pictournic" data-domains="web" role="tab" aria-selected="true" aria-controls="featured-project-card">
-              <span class="tab-domain-dot dot-web" aria-hidden="true"></span>
-              <span class="tab-index">01</span>
-              <span class="tab-info">
-                <span class="tab-name">Pictournic</span>
-                <span class="tab-badge">Live Client · Web Development</span>
-              </span>
-              <span class="tab-arrow">→</span>
-            </button>
-
-            <button type="button" class="project-tab-btn" id="tab-ruview" data-project-id="ruview" data-domains="iot" role="tab" aria-selected="false" aria-controls="featured-project-card">
-              <span class="tab-domain-dot dot-iot" aria-hidden="true"></span>
-              <span class="tab-index">02</span>
-              <span class="tab-info">
-                <span class="tab-name">RuView</span>
-                <span class="tab-badge">Individual · WiFi CSI · ESP32-S3</span>
-              </span>
-              <span class="tab-arrow">→</span>
-            </button>
-
-            <button type="button" class="project-tab-btn" id="tab-aerofresh" data-project-id="aerofresh" data-domains="iot" role="tab" aria-selected="false" aria-controls="featured-project-card">
-              <span class="tab-domain-dot dot-aero" aria-hidden="true"></span>
-              <span class="tab-index">03</span>
-              <span class="tab-info">
-                <span class="tab-name">AeroFresh</span>
-                <span class="tab-badge">Group · IoT ESP32 &amp; MQTT</span>
-              </span>
-              <span class="tab-arrow">→</span>
-            </button>
-
-            <button type="button" class="project-tab-btn" id="tab-pathsnap" data-project-id="pathsnap" data-domains="web research" role="tab" aria-selected="false" aria-controls="featured-project-card">
-              <span class="tab-domain-dot dot-map" aria-hidden="true"></span>
-              <span class="tab-index">04</span>
-              <span class="tab-info">
-                <span class="tab-name">PathSnap</span>
-                <span class="tab-badge">Group · ML &amp; HMM Route Map</span>
-              </span>
-              <span class="tab-arrow">→</span>
-            </button>
-
-            <button type="button" class="project-tab-btn" id="tab-student-records" data-project-id="student-records" data-domains="systems" role="tab" aria-selected="false" aria-controls="featured-project-card">
-              <span class="tab-domain-dot dot-sys" aria-hidden="true"></span>
-              <span class="tab-index">05</span>
-              <span class="tab-info">
-                <span class="tab-name">Student Record System</span>
-                <span class="tab-badge">Group · C/C++ Systems</span>
-              </span>
-              <span class="tab-arrow">→</span>
-            </button>
-
-            <button type="button" class="project-tab-btn" id="tab-campustrade" data-project-id="campustrade" data-domains="web systems" role="tab" aria-selected="false" aria-controls="featured-project-card">
-              <span class="tab-domain-dot dot-db" aria-hidden="true"></span>
-              <span class="tab-index">06</span>
-              <span class="tab-info">
-                <span class="tab-name">CampusTrade</span>
-                <span class="tab-badge">2-Person Team · Dual DBMS</span>
-              </span>
-              <span class="tab-arrow">→</span>
-            </button>
-
-            <button type="button" class="project-tab-btn" id="tab-tio2" data-project-id="tio2" data-domains="research" role="tab" aria-selected="false" aria-controls="featured-project-card">
-              <span class="tab-domain-dot dot-sci" aria-hidden="true"></span>
-              <span class="tab-index">07</span>
-              <span class="tab-info">
-                <span class="tab-name">TiO₂ Nanoparticle Research</span>
-                <span class="tab-badge">Materials Research · NCQTAM-2026</span>
-              </span>
-              <span class="tab-arrow">→</span>
-            </button>
-
-            <div class="view-all-wrapper">
-              <button type="button" class="btn-text-glow" id="btn-view-all-projects">
-                <span>VIEW ALL 7 PROJECTS</span>
-                <span class="btn-arrow">→</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Right Interactive Laboratory Specimen Workbench -->
-          <div class="lab-featured-wrapper reveal-item" id="featured-project-container">
-            <article class="featured-card" id="featured-project-card" role="tabpanel" aria-labelledby="tab-pictournic">
-              <!-- Card Top Bar -->
-              <div class="featured-card-header">
-                <div class="featured-badges">
-                  <span class="badge-featured" id="featured-specimen-counter">SPECIMEN 01 / 07</span>
-                  <span class="badge-attribution" id="featured-attribution-badge">Individual · Live Client Project</span>
-                  <span class="badge-status badge-live" id="featured-status-badge">Web Development · Live Production</span>
-                </div>
-                <div class="window-controls">
-                  <span class="dot dot-red"></span>
-                  <span class="dot dot-yellow"></span>
-                  <span class="dot dot-green"></span>
-                </div>
-              </div>
-
-              <!-- Main Card Body -->
-              <div class="featured-card-body">
-                <!-- Interactive Domain-Specific Visual World -->
-                <div class="lab-specimen-stage" id="lab-specimen-stage" aria-label="Interactive project specimen visualization"></div>
-
-                <!-- Project Title & Explicit Attribution Line -->
-                <div class="featured-card-header-info">
-                  <div class="project-heading-group">
-                    <h3 class="featured-title" id="featured-title">01 — Pictournic: Travel &amp; Creative Portal</h3>
-                    <p class="featured-category" id="featured-category">Web Development · Live Production</p>
-                  </div>
-                  <p class="featured-desc" id="featured-desc">
-                    "A real client website — designed and built from scratch for an inspirational travel company, blending storytelling, navigation, and modern web craft."
-                  </p>
-                  <p class="featured-credit" id="featured-credit">Individual client build — designed, engineered, and iterated directly from real client feedback.</p>
-                </div>
-
-                <!-- 3-Column Readable Dossier Grid -->
-                <div class="breakdown-grid" id="featured-breakdown-grid">
-                  <div class="breakdown-item item-problem">
-                    <span class="breakdown-label">THE PROBLEM</span>
-                    <p class="breakdown-text" id="featured-problem">
-                      Travelers struggle to visualize destination itineraries and navigate fragmented booking and route information.
-                    </p>
-                  </div>
-
-                  <div class="breakdown-item item-solution">
-                    <span class="breakdown-label">IMPLEMENTATION</span>
-                    <p class="breakdown-text" id="featured-solution">
-                      Designed and developed a complete travel portal from scratch — featuring an interactive India map, destination globe, recommendation tools, and live inquiry flows.
-                    </p>
-                  </div>
-
-                  <div class="breakdown-item item-impact">
-                    <span class="breakdown-label">STATUS &amp; OUTCOME</span>
-                    <p class="breakdown-text" id="featured-impact">
-                      Live in production at pictournic.com. Continuously iterating branding, visual polish, and responsive navigation based on real client feedback.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Dynamic Metrics Grid (TiO2) -->
-                <div class="metrics-grid" id="featured-metrics-grid" style="display: none;"></div>
-
-                <!-- Dynamic Honest Scope / Status Banner -->
-                <div class="featured-extra-content" id="featured-extra-content"></div>
-
-                <!-- Bottom Row: Tech Stack Tags & Verified Links -->
-                <div class="featured-footer-row">
-                  <div class="featured-tech-stack" id="featured-tech-stack">
-                    <span class="tech-tag">Interactive India Map</span>
-                    <span class="tech-tag">3D Destination Globe</span>
-                    <span class="tech-tag">Recommendation Engine</span>
-                    <span class="tech-tag">Live Inquiry Flow</span>
-                    <span class="tech-tag">HTML5 / CSS3 / JavaScript</span>
-                  </div>
-
-                  <div class="featured-actions" id="featured-actions-container">
-                    <a href="https://pictournic.com" target="_blank" rel="noopener noreferrer" class="btn-view-live">
-                      <span>VIEW LIVE SITE</span>
-                      <span>↗</span>
-                    </a>
-                    <button type="button" class="btn-featured-primary" id="btn-open-project-details">
-                      <span>DEEP DIVE SPEC</span>
-                      <span>↗</span>
-                    </button>
-                    <a href="#act-05" class="btn-featured-secondary" id="btn-featured-secondary">
-                      <span>INQUIRE</span>
-                      <span>→</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
+        <!-- Compact Bottom Floating Exhibition Dock -->
+        <div class="exhibition-dock">
+          <button type="button" class="dock-step-btn" id="btn-prev-project" aria-label="Previous project">← Prev</button>
+          <div class="exhibition-dock-list" id="lab-projects-list" role="navigation" aria-label="Select featured project"></div>
+          <button type="button" class="dock-step-btn" id="btn-next-project" aria-label="Next project">Next →</button>
         </div>
       </div>
     </section>
@@ -998,19 +838,37 @@
   <!-- MODALS & OVERLAYS                          -->
   <!-- ========================================== -->
 
-  <!-- 1. Deep Dive Project Details Modal -->
+  <!-- 1. Slide-Over Project Detail Drawer -->
   <div class="modal-backdrop" id="project-modal" aria-hidden="true">
-    <div class="modal-dialog modal-large" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-dialog modal-drawer" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
       <div class="modal-header">
         <div class="modal-title-meta">
-          <span class="modal-badge badge-live" id="modal-project-badge">PROJECT SPECIFICATION</span>
-          <h3 class="modal-title" id="modal-project-title">TiO₂ Nanoparticle Research</h3>
+          <span class="modal-badge badge-live" id="modal-project-badge">01 · WEB &amp; FULL-STACK</span>
+          <h3 class="modal-title" id="modal-project-title">Pictournic: Travel &amp; Creative Portal</h3>
+          <p class="drawer-subtitle" id="modal-project-role"></p>
         </div>
         <button class="modal-close-btn" id="modal-project-close" aria-label="Close dialog">&times;</button>
       </div>
 
-      <div class="modal-body" id="modal-project-body">
-        <!-- Injected via projects.js -->
+      <div class="modal-body drawer-body" id="modal-project-body">
+        <div id="modal-visual-wrap"></div>
+        <div class="drawer-detail-block">
+          <h4>THE CHALLENGE</h4>
+          <p id="modal-problem"></p>
+        </div>
+        <div class="drawer-detail-block">
+          <h4>IMPLEMENTATION &amp; ROLE</h4>
+          <p id="modal-implementation"></p>
+        </div>
+        <div class="drawer-detail-block">
+          <h4>OUTCOME &amp; VERIFIED STATUS</h4>
+          <p id="modal-outcome"></p>
+        </div>
+        <div class="drawer-detail-block">
+          <h4>TECHNOLOGIES</h4>
+          <div class="drawer-tech-list" id="modal-tech-tags"></div>
+        </div>
+        <div class="drawer-links-bar" id="modal-links"></div>
       </div>
     </div>
   </div>
@@ -1074,34 +932,65 @@
               </div>
             </div>
           </div>
-          
+
           <div class="resume-section">
-            <h5 class="resume-section-title">RESEARCH</h5>
+            <h5 class="resume-section-title">INTERNSHIP EXPERIENCE</h5>
             <div class="resume-entry">
               <div class="resume-entry-header">
-                <strong>TiO₂ Nanoparticle Research (Ag/PPy–TiO₂ Nanocomposite)</strong>
-                <span class="resume-entry-date">Presented · NCQTAM-2026</span>
+                <strong>Web Developer Intern — Pictournic (<a href="https://pictournic.com" target="_blank" rel="noopener noreferrer">pictournic.com</a>)</strong>
+                <span class="resume-entry-date">June 1 – July 31, 2026</span>
               </div>
-              <p>TiO₂ nanoparticles made by a green combustion route using Tulsi leaf extract reducing agent, loaded at 2–10 wt% into a silver-decorated polypyrrole matrix. Reversible 13–97% RH sensing and S-band (2–3 GHz) EMI shielding. Presented at NCQTAM-2026, REVA University.</p>
+              <p>Built live customer-facing travel portal screens with interactive India mapping, destination globe interactions, recommendation tools, and user inquiry flows using HTML, CSS, JavaScript, and MERN-related web technologies.</p>
             </div>
           </div>
 
           <div class="resume-section">
-            <h5 class="resume-section-title">CORE VENTURES & PROJECTS</h5>
+            <h5 class="resume-section-title">RESEARCH</h5>
             <div class="resume-entry">
               <div class="resume-entry-header">
-                <strong>Pictournic: Travel & Creative Portal (Live Client Production)</strong>
-                <span class="resume-entry-date">Live at pictournic.com</span>
+                <strong>TiO₂ Nanoparticle Research (Ag/PPy–TiO₂ Nanocomposite) — Team Research</strong>
+                <span class="resume-entry-date">Presented · NCQTAM-2026</span>
               </div>
-              <p>Complete custom travel portal featuring interactive India mapping, a destination globe, travel recommendation tools, and live inquiry flows.</p>
+              <p>Synthesized Anatase TiO₂ (~18 nm) via a Tulsi leaf green combustion route with two peers under faculty mentorship, loaded 2–10 wt% into an Ag/PPy matrix (XRD/SEM/EDS/FTIR verified). Demonstrated reversible 13–97% RH sensing and S-band (2–3 GHz) EMI shielding at NCQTAM-2026, REVA University.</p>
             </div>
-            <!-- Earlier Work: Single-sentence line -->
-            <div class="resume-entry earlier-work-entry">
+          </div>
+
+          <div class="resume-section">
+            <h5 class="resume-section-title">PROJECTS</h5>
+            <div class="resume-entry">
               <div class="resume-entry-header">
-                <strong>Earlier work:</strong>
-                <span class="resume-entry-date">12th Standard · CBSE Capstone</span>
+                <strong>RuView — Wi-Fi CSI Sensing System (Individual Project)</strong>
+                <span class="resume-entry-date">ESP32-S3 · Docker · Python</span>
               </div>
-              <p>AI Student Feedback Chatbot — built a post-class conversational quiz tool to probe concept retention and give teachers immediate feedback on lesson clarity.</p>
+              <p>Flashed custom ESP32-S3 CSI firmware, configured live Wi-Fi CSI packet streaming to a Docker-based sensing server, and verified real-time reception and Python signal processing.</p>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <strong>CampusTrade — Dual-DBMS Marketplace (Two-Person Collaborative Project)</strong>
+                <span class="resume-entry-date">Next.js · PostgreSQL · MongoDB</span>
+              </div>
+              <p>Co-developed with a partner using Next.js, React, and TypeScript across a polyglot database split—PostgreSQL for relational transactions and MongoDB for flexible listing specs and peer reviews.</p>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <strong>PathSnap — GPS Trajectory &amp; Map-Matching Engine (Group Project)</strong>
+                <span class="resume-entry-date">Python · FastAPI · React · HMM/Viterbi</span>
+              </div>
+              <p>Collaborated on reconstructing noisy GPS routes onto road networks using ML and HMM/Viterbi decoding across FastAPI endpoints, a React/Vite evaluator UI, two-laptop deployment, and technical docs.</p>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <strong>AeroFresh — IoT Storage Monitoring Prototype (Group Project)</strong>
+                <span class="resume-entry-date">ESP32 DevKit · Sensors · MQTT</span>
+              </div>
+              <p>Integrated ESP32 DevKit hardware with DHT22, MQ-135 gas, LDR light sensors, indicator LEDs, and buzzer alongside working MQTT sensor monitoring.</p>
+            </div>
+            <div class="resume-entry">
+              <div class="resume-entry-header">
+                <strong>Student Record System (Group Project)</strong>
+                <span class="resume-entry-date">C / C++ · SRS &amp; SADS</span>
+              </div>
+              <p>Contributed admin authentication, role-based CLI menu navigation, record create/view/search workflows in C/C++, and complete SRS &amp; SADS software engineering specifications.</p>
             </div>
           </div>
 
@@ -1109,21 +998,20 @@
             <h5 class="resume-section-title">TECHNICAL EXPERTISE</h5>
             <div class="resume-skills-grid">
               <div class="resume-skill-group">
-                <strong class="skill-group-title">IoT & Hardware:</strong>
-                <span class="skill-group-items">Arduino, sensor interfacing, microcontrollers, embedded hardware fundamentals</span>
+                <strong class="skill-group-title">Web &amp; Full-Stack:</strong>
+                <span class="skill-group-items">HTML5, CSS3, JavaScript, React, Next.js, TypeScript, Three.js, MERN-related web technologies <span class="skill-project-tag">(Pictournic, CampusTrade, PathSnap, Portfolio)</span></span>
               </div>
               <div class="resume-skill-group">
-                <strong class="skill-group-title">Frontend:</strong>
-                <!-- [TODO: verify - only keep React and TypeScript if used in a real project; tag them with that project once confirmed] -->
-                <span class="skill-group-items">JavaScript, HTML5, CSS3, Three.js, Web Audio API <span class="skill-project-tag">(Pictournic, this portfolio)</span></span>
+                <strong class="skill-group-title">Backend, DBMS &amp; Systems:</strong>
+                <span class="skill-group-items">Python, FastAPI, PostgreSQL, MongoDB, Docker, MQTT, C / C++ <span class="skill-project-tag">(CampusTrade, RuView, PathSnap, Student Records)</span></span>
               </div>
               <div class="resume-skill-group">
-                <strong class="skill-group-title">Applied ML & Backend:</strong>
-                <span class="skill-group-items">Python, FastAPI, Node.js, MongoDB, REST APIs <span class="skill-project-tag">(college projects)</span></span>
+                <strong class="skill-group-title">IoT &amp; Embedded Hardware:</strong>
+                <span class="skill-group-items">ESP32-S3, Wi-Fi CSI extraction, ESP32 DevKit, DHT22, MQ-135, LDR <span class="skill-project-tag">(RuView, AeroFresh)</span></span>
               </div>
               <div class="resume-skill-group">
-                <strong class="skill-group-title">Research:</strong>
-                <span class="skill-group-items">XRD/SEM/FTIR characterization, green combustion synthesis <span class="skill-project-tag">(TiO₂)</span>, experimental materials research</span>
+                <strong class="skill-group-title">Research &amp; Synthesis:</strong>
+                <span class="skill-group-items">XRD, SEM, EDS, FTIR characterization, Tulsi green combustion synthesis <span class="skill-project-tag">(TiO₂ · NCQTAM-2026)</span></span>
               </div>
             </div>
           </div>
@@ -1153,8 +1041,9 @@
         </div>
         <button class="modal-close-btn" id="modal-all-projects-close" aria-label="Close dialog">&times;</button>
       </div>
-      <div class="modal-body" id="modal-all-projects-body">
-        <!-- Injected via projects.js -->
+      <div class="modal-body archive-body" id="modal-all-projects-body">
+        <div class="archive-filter-bar" id="all-projects-filter-bar" role="group" aria-label="Filter archive by domain"></div>
+        <div class="archive-projects-grid" id="all-projects-grid"></div>
       </div>
     </div>
   </div>
@@ -1171,8 +1060,8 @@
   <!-- Scripts -->
   <script src="js/space-canvas.js?v=3.5"></script>
   <script src="js/audio.js?v=3.3"></script>
-  <script src="js/lab-visuals.js?v=1.2"></script>
-  <script src="js/projects.js?v=4.1"></script>
+  <script src="js/lab-visuals.js?v=2.0"></script>
+  <script src="js/projects.js?v=5.1"></script>
   <script src="js/collage.js?v=3.3"></script>
   <script src="js/main.js?v=3.4"></script>
 </body>

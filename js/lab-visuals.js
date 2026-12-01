@@ -359,7 +359,6 @@
 
         <div class="pcb-inspector-bar">
           <span class="pcb-inspector-text" id="pcb-inspector-text">${hardwareSpecs.esp32}</span>
-          <span class="pcb-scope-flag">Python / SQLite: Not Integrated</span>
         </div>
       </div>
     `;
@@ -603,7 +602,7 @@
     container.innerHTML = `
       <div class="specimen-cli" data-specimen="student-records">
         <div class="cli-topbar">
-          <span class="cli-prompt-title">team11@srs:~/cpp-records$ <em id="cli-cmd-text">${cliViews.view.cmd}</em></span>
+          <span class="cli-prompt-title">admin@srs:~/cpp-records$ <em id="cli-cmd-text">${cliViews.view.cmd}</em></span>
           <span class="cli-doc-tag">C/C++ · SRS &amp; SADS</span>
         </div>
         <div class="cli-tabs" role="group" aria-label="C++ CLI module preview">
@@ -1046,7 +1045,7 @@
         <text x="417" y="99" font-family="'JetBrains Mono', monospace" font-size="10" fill="#e0f2fe" text-anchor="middle">MQTT Comms</text>
         <rect x="365" y="190" width="105" height="50" rx="8" fill="rgba(245, 158, 11, 0.08)" stroke="#f59e0b"/>
         <text x="417" y="219" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#fef3c7" text-anchor="middle">LEDs + Buzzer</text>
-        <text x="25" y="295" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#f59e0b" letter-spacing="1">NOTE: PYTHON PROCESSING &amp; SQLITE NOT INTEGRATED</text>
+        <text x="25" y="295" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#6ee7b7" letter-spacing="1">ESP32 DEVKIT · DHT22 · MQ-135 · LDR · LEDs · BUZZER · MQTT</text>
       </svg>
     `,
     'pathsnap': `
@@ -1069,7 +1068,7 @@
     'student-records': `
       <svg class="project-visual-svg" viewBox="0 0 500 320" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="45" y="45" width="410" height="215" rx="10" fill="rgba(7, 15, 24, 0.95)" stroke="#34d399" stroke-width="1.4"/>
-        <text x="68" y="80" font-family="'JetBrains Mono', monospace" font-size="11" fill="#34d399" font-weight="600">TEAM 11 · STUDENT RECORD SYSTEM (C / C++)</text>
+        <text x="68" y="80" font-family="'JetBrains Mono', monospace" font-size="11" fill="#34d399" font-weight="600">STUDENT RECORD SYSTEM (C / C++)</text>
         <text x="68" y="114" font-family="'JetBrains Mono', monospace" font-size="10" fill="#e2e8f0">1. Administrator Authentication &amp; Role-Based Menus</text>
         <text x="68" y="142" font-family="'JetBrains Mono', monospace" font-size="10" fill="#e2e8f0">2. Create · View · Search Student Records</text>
         <text x="68" y="178" font-family="'JetBrains Mono', monospace" font-size="10" fill="#7dd3fc">DOCS: SRS &amp; SADS (System Overview, UX, Open Issues, Appendices)</text>

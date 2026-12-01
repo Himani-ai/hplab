@@ -32,7 +32,7 @@
   const sectionIntensities = {
     entry: 0.48,
     origin: 0.12,
-    lab: 0.44,
+    lab: 0.03,
     human: 0.12,
     signal: 0.22,
     explorer: 0.18

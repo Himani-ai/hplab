@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" href="favicon.png?v=2">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=3.5">
+  <link rel="stylesheet" href="css/style.css?v=4.0">
 </head>
 <body class="theme-space">
   <a href="#scroll-container" class="skip-link">Skip to main content</a>
@@ -357,63 +357,126 @@
 
 
     <!-- ========================================== -->
-    <!-- ACT 03: THE LAB                           -->
+    <!-- SELECTED WORK — ENGINEERING LABORATORY    -->
     <!-- ========================================== -->
-    <section class="act-section act-lab" id="act-03" data-act="3">
+    <section class="act-section act-lab" id="act-03" data-act="3" data-project-theme="pictournic">
+      <!-- Scoped Laboratory Architectural Backdrop -->
+      <div class="lab-environment" aria-hidden="true">
+        <div class="lab-ambient-beam"></div>
+        <div class="lab-grid-plane"></div>
+      </div>
+
       <div class="section-content">
-        <!-- Lab Header: Compact Row with Headline Left & Shorter Note on Top Right -->
+        <!-- Lab Header: Title Left & Domain Filter Pills Right -->
         <div class="lab-header reveal-item">
           <div class="lab-header-left">
-            <span class="act-tag tag-cyan">SELECTED WORK</span>
+            <span class="act-tag tag-cyan">SELECTED WORK · ENGINEERING LABORATORY</span>
             <h2 class="lab-headline">
               Building solutions for <span class="text-gradient-cyan-purple">real problems.</span>
             </h2>
           </div>
           <div class="lab-header-right">
-            <p class="lab-subhead">
-              Here are some of the experiments I've worked on — where logic, creativity and technology meet.
-            </p>
+            <div class="lab-filter-bar" role="group" aria-label="Filter projects by domain">
+              <button type="button" class="lab-filter-pill active" data-domain-filter="all" aria-pressed="true">All (7)</button>
+              <button type="button" class="lab-filter-pill" data-domain-filter="web" aria-pressed="false">Web &amp; Full-Stack</button>
+              <button type="button" class="lab-filter-pill" data-domain-filter="iot" aria-pressed="false">IoT &amp; Hardware</button>
+              <button type="button" class="lab-filter-pill" data-domain-filter="systems" aria-pressed="false">Systems &amp; DBMS</button>
+              <button type="button" class="lab-filter-pill" data-domain-filter="research" aria-pressed="false">Research &amp; ML</button>
+            </div>
           </div>
         </div>
 
-        <!-- Lab Interactive Showcase: Left List & Right Featured Card -->
+        <!-- Lab Interactive Workbench: Left 7-Specimen Rail & Right Interactive Stage + Dossier -->
         <div class="lab-layout">
-          <!-- Left Projects Navigation List -->
-          <div class="lab-projects-list reveal-item" id="lab-projects-list" role="tablist" aria-label="Featured Projects">
-            <button type="button" class="project-tab-btn active" id="tab-tio2" data-project-id="tio2" role="tab" aria-selected="true" aria-controls="featured-project-card">
+          <!-- Left 7-Project Specimen Rail -->
+          <div class="lab-projects-list reveal-item" id="lab-projects-list" role="tablist" aria-label="Engineering Projects">
+            <button type="button" class="project-tab-btn active" id="tab-pictournic" data-project-id="pictournic" data-domains="web" role="tab" aria-selected="true" aria-controls="featured-project-card">
+              <span class="tab-domain-dot dot-web" aria-hidden="true"></span>
               <span class="tab-index">01</span>
               <span class="tab-info">
-                <span class="tab-name">TiO₂ Nanoparticle Research</span>
-                <span class="tab-badge">Material Science · Green Synthesis</span>
+                <span class="tab-name">Pictournic</span>
+                <span class="tab-badge">Live Client · Web Development</span>
               </span>
               <span class="tab-arrow">→</span>
             </button>
 
-            <button type="button" class="project-tab-btn" id="tab-pictournic" data-project-id="pictournic" role="tab" aria-selected="false" aria-controls="featured-project-card">
+            <button type="button" class="project-tab-btn" id="tab-ruview" data-project-id="ruview" data-domains="iot" role="tab" aria-selected="false" aria-controls="featured-project-card">
+              <span class="tab-domain-dot dot-iot" aria-hidden="true"></span>
               <span class="tab-index">02</span>
               <span class="tab-info">
-                <span class="tab-name">Pictournic: Travel & Creative Portal</span>
-                <span class="tab-badge">Web Development · Live · Production</span>
+                <span class="tab-name">RuView</span>
+                <span class="tab-badge">Individual · WiFi CSI · ESP32-S3</span>
+              </span>
+              <span class="tab-arrow">→</span>
+            </button>
+
+            <button type="button" class="project-tab-btn" id="tab-aerofresh" data-project-id="aerofresh" data-domains="iot" role="tab" aria-selected="false" aria-controls="featured-project-card">
+              <span class="tab-domain-dot dot-aero" aria-hidden="true"></span>
+              <span class="tab-index">03</span>
+              <span class="tab-info">
+                <span class="tab-name">AeroFresh</span>
+                <span class="tab-badge">Team 21 · IoT ESP32 &amp; MQTT</span>
+              </span>
+              <span class="tab-arrow">→</span>
+            </button>
+
+            <button type="button" class="project-tab-btn" id="tab-pathsnap" data-project-id="pathsnap" data-domains="web research" role="tab" aria-selected="false" aria-controls="featured-project-card">
+              <span class="tab-domain-dot dot-map" aria-hidden="true"></span>
+              <span class="tab-index">04</span>
+              <span class="tab-info">
+                <span class="tab-name">PathSnap</span>
+                <span class="tab-badge">Team 2 · ML &amp; HMM Route Map</span>
+              </span>
+              <span class="tab-arrow">→</span>
+            </button>
+
+            <button type="button" class="project-tab-btn" id="tab-student-records" data-project-id="student-records" data-domains="systems" role="tab" aria-selected="false" aria-controls="featured-project-card">
+              <span class="tab-domain-dot dot-sys" aria-hidden="true"></span>
+              <span class="tab-index">05</span>
+              <span class="tab-info">
+                <span class="tab-name">Student Record System</span>
+                <span class="tab-badge">Team 11 · C/C++ Systems</span>
+              </span>
+              <span class="tab-arrow">→</span>
+            </button>
+
+            <button type="button" class="project-tab-btn" id="tab-campustrade" data-project-id="campustrade" data-domains="web systems" role="tab" aria-selected="false" aria-controls="featured-project-card">
+              <span class="tab-domain-dot dot-db" aria-hidden="true"></span>
+              <span class="tab-index">06</span>
+              <span class="tab-info">
+                <span class="tab-name">CampusTrade</span>
+                <span class="tab-badge">2-Person Team · Dual DBMS</span>
+              </span>
+              <span class="tab-arrow">→</span>
+            </button>
+
+            <button type="button" class="project-tab-btn" id="tab-tio2" data-project-id="tio2" data-domains="research" role="tab" aria-selected="false" aria-controls="featured-project-card">
+              <span class="tab-domain-dot dot-sci" aria-hidden="true"></span>
+              <span class="tab-index">07</span>
+              <span class="tab-info">
+                <span class="tab-name">TiO₂ Nanoparticle Research</span>
+                <span class="tab-badge">Materials Research · NCQTAM-2026</span>
               </span>
               <span class="tab-arrow">→</span>
             </button>
 
             <div class="view-all-wrapper">
               <button type="button" class="btn-text-glow" id="btn-view-all-projects">
-                <span>VIEW ALL PROJECTS</span>
+                <span>VIEW ALL 7 PROJECTS</span>
                 <span class="btn-arrow">→</span>
               </button>
             </div>
           </div>
 
-          <!-- Right Featured Project Display Card -->
+          <!-- Right Interactive Laboratory Specimen Workbench -->
           <div class="lab-featured-wrapper reveal-item" id="featured-project-container">
-            <article class="featured-card" id="featured-project-card" role="tabpanel" aria-labelledby="tab-tio2">
+            <article class="featured-card" id="featured-project-card" role="tabpanel" aria-labelledby="tab-pictournic">
               <!-- Card Top Bar -->
               <div class="featured-card-header">
                 <div class="featured-badges">
-                  <span class="badge-featured">FEATURED</span>
-                  <span class="badge-status" id="featured-status-badge">Material Science · Green Synthesis</span>
+                  <span class="badge-featured" id="featured-specimen-counter">SPECIMEN 01 / 07</span>
+                  <span class="badge-attribution" id="featured-attribution-badge">Individual · Live Client Project</span>
+                  <span class="badge-status badge-live" id="featured-status-badge">Web Development · Live Production</span>
                 </div>
                 <div class="window-controls">
                   <span class="dot dot-red"></span>
@@ -424,85 +487,72 @@
 
               <!-- Main Card Body -->
               <div class="featured-card-body">
-                <!-- Top Header: Title & Quote -->
+                <!-- Interactive Domain-Specific Visual World -->
+                <div class="lab-specimen-stage" id="lab-specimen-stage" aria-label="Interactive project specimen visualization"></div>
+
+                <!-- Project Title & Explicit Attribution Line -->
                 <div class="featured-card-header-info">
                   <div class="project-heading-group">
-                    <h3 class="featured-title" id="featured-title">01 — TiO₂ Nanoparticle Research</h3>
-                    <p class="featured-category" id="featured-category">Material Science · Green Synthesis</p>
+                    <h3 class="featured-title" id="featured-title">01 — Pictournic: Travel &amp; Creative Portal</h3>
+                    <p class="featured-category" id="featured-category">Web Development · Live Production</p>
                   </div>
                   <p class="featured-desc" id="featured-desc">
-                    "Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, synthesized using a natural, plant-based approach."
+                    "A real client website — designed and built from scratch for an inspirational travel company, blending storytelling, navigation, and modern web craft."
                   </p>
-                  <p class="featured-credit" id="featured-credit">Team project developed with 2 peers under faculty mentorship.</p>
+                  <p class="featured-credit" id="featured-credit">Individual client build — designed, engineered, and iterated directly from real client feedback.</p>
                 </div>
 
-                <!-- 3-Column Problem / Solution / Impact Grid -->
+                <!-- 3-Column Readable Dossier Grid -->
                 <div class="breakdown-grid" id="featured-breakdown-grid">
                   <div class="breakdown-item item-problem">
                     <span class="breakdown-label">THE PROBLEM</span>
                     <p class="breakdown-text" id="featured-problem">
-                      Conventional humidity sensors often rely on synthetic industrial precursors and lack sustainable synthesis routes.
+                      Travelers struggle to visualize destination itineraries and navigate fragmented booking and route information.
                     </p>
                   </div>
 
                   <div class="breakdown-item item-solution">
-                    <span class="breakdown-label">SOLUTION</span>
+                    <span class="breakdown-label">IMPLEMENTATION</span>
                     <p class="breakdown-text" id="featured-solution">
-                      TiO₂ nanoparticles made by a green combustion route using Tulsi (Ocimum tenuiflorum) leaf extract as the reducing agent, then loaded at 2–10 wt% into a silver-decorated polypyrrole matrix.
+                      Designed and developed a complete travel portal from scratch — featuring an interactive India map, destination globe, recommendation tools, and live inquiry flows.
                     </p>
                   </div>
 
                   <div class="breakdown-item item-impact">
-                    <span class="breakdown-label">IMPACT</span>
+                    <span class="breakdown-label">STATUS &amp; OUTCOME</span>
                     <p class="breakdown-text" id="featured-impact">
-                      XRD, SEM/EDS and FTIR confirmed uniform TiO₂ dispersion in the matrix. Thin films responded across 13–97% RH with a reversible response, and the composites were also tested for AC conductivity and EMI shielding in the S-band (2–3 GHz). Presented at NCQTAM-2026, REVA University.
+                      Live in production at pictournic.com. Continuously iterating branding, visual polish, and responsive navigation based on real client feedback.
                     </p>
                   </div>
                 </div>
 
-                <!-- Full-Width Metrics Row (TiO2) -->
-                <div class="metrics-grid" id="featured-metrics-grid">
-                  <div class="metric-item">
-                    <span class="metric-label">Crystallite Size</span>
-                    <span class="metric-value">18nm</span>
-                    <!-- [TODO: verify against XRD] -->
-                  </div>
-                  <div class="metric-item">
-                    <span class="metric-label">Humidity Range</span>
-                    <span class="metric-value">13–97% RH</span>
-                  </div>
-                  <div class="metric-item">
-                    <span class="metric-label">TiO₂ Loading</span>
-                    <span class="metric-value">2–10 wt%</span>
-                  </div>
-                  <div class="metric-item">
-                    <span class="metric-label">Also Tested</span>
-                    <span class="metric-value">EMI shielding · S-band 2–3 GHz</span>
-                  </div>
-                </div>
+                <!-- Dynamic Metrics Grid (TiO2) -->
+                <div class="metrics-grid" id="featured-metrics-grid" style="display: none;"></div>
 
-                <!-- Dynamic Project Specific Content (Placeholders, Live Site Links) -->
+                <!-- Dynamic Honest Scope / Status Banner -->
                 <div class="featured-extra-content" id="featured-extra-content"></div>
 
-                <!-- Bottom Row: Tech Tags & Action Buttons -->
+                <!-- Bottom Row: Tech Stack Tags & Verified Links -->
                 <div class="featured-footer-row">
                   <div class="featured-tech-stack" id="featured-tech-stack">
-                    <span class="tech-tag">Combustion Synthesis</span>
-                    <span class="tech-tag">Tulsi Leaf Extract</span>
-                    <span class="tech-tag">Ag/PPy–TiO₂</span>
-                    <span class="tech-tag">XRD & SEM/EDS</span>
-                    <span class="tech-tag">FTIR Analysis</span>
-                    <span class="tech-tag">Resistive Humidity Sensing</span>
-                    <span class="tech-tag">EMI Shielding</span>
+                    <span class="tech-tag">Interactive India Map</span>
+                    <span class="tech-tag">3D Destination Globe</span>
+                    <span class="tech-tag">Recommendation Engine</span>
+                    <span class="tech-tag">Live Inquiry Flow</span>
+                    <span class="tech-tag">HTML5 / CSS3 / JavaScript</span>
                   </div>
 
                   <div class="featured-actions" id="featured-actions-container">
-                    <button class="btn-featured-primary" id="btn-open-project-details">
+                    <a href="https://pictournic.com" target="_blank" rel="noopener noreferrer" class="btn-view-live">
+                      <span>VIEW LIVE SITE</span>
+                      <span>↗</span>
+                    </a>
+                    <button type="button" class="btn-featured-primary" id="btn-open-project-details">
                       <span>DEEP DIVE SPEC</span>
                       <span>↗</span>
                     </button>
                     <a href="#act-05" class="btn-featured-secondary" id="btn-featured-secondary">
-                      <span>INQUIRE / COLLABORATE</span>
+                      <span>INQUIRE</span>
                       <span>→</span>
                     </a>
                   </div>
@@ -1119,9 +1169,10 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/space-canvas.js?v=3.4"></script>
+  <script src="js/space-canvas.js?v=3.5"></script>
   <script src="js/audio.js?v=3.3"></script>
-  <script src="js/projects.js?v=3.3"></script>
+  <script src="js/lab-visuals.js?v=1.1"></script>
+  <script src="js/projects.js?v=4.0"></script>
   <script src="js/collage.js?v=3.3"></script>
   <script src="js/main.js?v=3.4"></script>
 </body>

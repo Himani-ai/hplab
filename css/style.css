@@ -1255,40 +1255,125 @@ body {
 }
 
 /* ==========================================================================
-   ACT 03 — THE LAB (Cyber Dark Blue Tone)
+   SELECTED WORK — ENGINEERING LABORATORY
    ========================================================================== */
 .act-lab {
-  background: radial-gradient(circle at 70% 30%, rgba(0, 200, 255, 0.08) 0%, rgba(6, 13, 25, 0.4) 60%, var(--bg-void) 100%);
-  padding-top: calc(var(--nav-height) + 0.65rem);
-  padding-bottom: 1rem;
+  --lab-accent: #38bdf8;
+  --lab-accent-2: #f59e0b;
+  --lab-accent-rgb: 56, 189, 248;
+  background: radial-gradient(circle at 72% 28%, rgba(var(--lab-accent-rgb), 0.1) 0%, rgba(7, 13, 25, 0.92) 55%, #050811 100%);
+  padding-top: calc(var(--nav-height) + 0.55rem);
+  padding-bottom: 0.95rem;
+  position: relative;
+}
+
+.act-lab[data-project-theme="pictournic"] {
+  --lab-accent: #38bdf8;
+  --lab-accent-2: #f59e0b;
+  --lab-accent-rgb: 56, 189, 248;
+}
+
+.act-lab[data-project-theme="ruview"] {
+  --lab-accent: #00e5ff;
+  --lab-accent-2: #22d3ee;
+  --lab-accent-rgb: 0, 229, 255;
+}
+
+.act-lab[data-project-theme="aerofresh"] {
+  --lab-accent: #10b981;
+  --lab-accent-2: #f59e0b;
+  --lab-accent-rgb: 16, 185, 129;
+}
+
+.act-lab[data-project-theme="pathsnap"] {
+  --lab-accent: #14b8a6;
+  --lab-accent-2: #fb7185;
+  --lab-accent-rgb: 20, 184, 166;
+}
+
+.act-lab[data-project-theme="student-records"] {
+  --lab-accent: #34d399;
+  --lab-accent-2: #60a5fa;
+  --lab-accent-rgb: 52, 211, 153;
+}
+
+.act-lab[data-project-theme="campustrade"] {
+  --lab-accent: #a855f7;
+  --lab-accent-2: #38bdf8;
+  --lab-accent-rgb: 168, 85, 247;
+}
+
+.act-lab[data-project-theme="tio2"] {
+  --lab-accent: #22d3ee;
+  --lab-accent-2: #34d399;
+  --lab-accent-rgb: 34, 211, 238;
+}
+
+/* Scoped Architectural Laboratory Floor & Rim Light */
+.lab-environment {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.lab-ambient-beam {
+  position: absolute;
+  top: -18%;
+  right: 4%;
+  width: 55vw;
+  height: 55vw;
+  max-width: 720px;
+  max-height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--lab-accent-rgb), 0.14) 0%, rgba(var(--lab-accent-rgb), 0) 68%);
+  filter: blur(45px);
+  transition: background 0.6s ease;
+}
+
+.lab-grid-plane {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: -18%;
+  height: 58%;
+  background-image:
+    linear-gradient(to right, rgba(var(--lab-accent-rgb), 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--lab-accent-rgb), 0.11) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(900px) rotateX(68deg);
+  transform-origin: center bottom;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 92%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 92%);
 }
 
 .lab-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 2rem;
-  margin-bottom: 0.85rem;
+  gap: 1.5rem;
+  margin-bottom: 0.7rem;
   width: 100%;
 }
 
 .lab-header-left {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
   flex-shrink: 0;
 }
 
 .lab-header-left .act-tag {
-  margin-bottom: 0.15rem;
-  font-size: 0.72rem;
+  margin-bottom: 0.1rem;
+  font-size: 0.7rem;
 }
 
 .lab-headline {
   font-family: var(--font-editorial);
-  font-size: clamp(2rem, 2.7vw, 2.5rem);
+  font-size: clamp(1.9rem, 2.5vw, 2.35rem);
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.12;
   color: #ffffff;
   margin: 0;
   white-space: nowrap;
@@ -1300,59 +1385,89 @@ body {
   justify-content: flex-end;
 }
 
-.lab-subhead {
-  max-width: 360px;
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-  text-align: right;
-  margin: 0;
-  padding-bottom: 0.25rem;
+/* Domain Filter Pills */
+.lab-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.lab-filter-pill {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  padding: 0.34rem 0.72rem;
+  border-radius: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lab-filter-pill:hover {
+  border-color: rgba(var(--lab-accent-rgb), 0.55);
+  color: #ffffff;
+}
+
+.lab-filter-pill.active {
+  background: rgba(var(--lab-accent-rgb), 0.16);
+  border-color: var(--lab-accent);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(var(--lab-accent-rgb), 0.22);
 }
 
 .lab-layout {
   display: grid;
-  grid-template-columns: 330px 1fr;
-  gap: 1.5rem;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 1.25rem;
   align-items: start;
 }
 
-/* Left Projects List */
+/* Left 7-Project Specimen Rail */
 .lab-projects-list {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.42rem;
   justify-content: flex-start;
+  min-width: 0;
 }
 
 .project-tab-btn {
-  background: rgba(15, 23, 42, 0.5);
-  border: 1px solid var(--border-glass);
+  background: rgba(12, 18, 32, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
-  padding: 0.7rem 0.95rem;
+  padding: 0.5rem 0.78rem;
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.65rem;
   color: var(--text-secondary);
   cursor: pointer;
   text-align: left;
-  transition: all 0.25s var(--ease-cinematic);
+  transition: all 0.22s var(--ease-cinematic);
   position: relative;
   overflow: hidden;
+  width: 100%;
+}
+
+.project-tab-btn.is-filtered-out {
+  display: none;
 }
 
 .project-tab-btn:hover {
-  background: rgba(30, 41, 59, 0.7);
-  border-color: rgba(0, 200, 255, 0.3);
-  color: var(--text-primary);
-  transform: translateX(4px);
+  background: rgba(24, 34, 54, 0.88);
+  border-color: rgba(var(--lab-accent-rgb), 0.38);
+  color: #ffffff;
+  transform: translateX(3px);
 }
 
 .project-tab-btn.active {
-  background: rgba(0, 200, 255, 0.08);
-  border-color: var(--cyan);
+  background: rgba(var(--lab-accent-rgb), 0.11);
+  border-color: var(--lab-accent);
   color: #ffffff;
-  box-shadow: 0 0 20px rgba(0, 200, 255, 0.15);
+  box-shadow: 0 0 18px rgba(var(--lab-accent-rgb), 0.16);
 }
 
 .project-tab-btn.active::before {
@@ -1361,28 +1476,43 @@ body {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 4px;
-  background: var(--cyan);
-  box-shadow: 0 0 10px var(--cyan);
+  width: 3px;
+  background: var(--lab-accent);
 }
+
+.tab-domain-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-web { background: #38bdf8; }
+.dot-iot { background: #00e5ff; }
+.dot-aero { background: #10b981; }
+.dot-map { background: #14b8a6; }
+.dot-sys { background: #34d399; }
+.dot-db { background: #a855f7; }
+.dot-sci { background: #22d3ee; }
 
 .tab-index {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--cyan);
+  color: var(--lab-accent);
+  flex-shrink: 0;
 }
 
 .tab-info {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.1rem;
   flex: 1;
   min-width: 0;
 }
 
 .tab-name {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -1390,22 +1520,21 @@ body {
 }
 
 .tab-badge {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-family: var(--font-mono);
-  color: #38bdf8;
-  opacity: 0.85;
-  letter-spacing: 0.03em;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 250px;
 }
 
 .tab-arrow {
   opacity: 0;
   transform: translateX(-4px);
   transition: all 0.2s ease;
-  color: var(--cyan);
+  color: var(--lab-accent);
+  flex-shrink: 0;
 }
 
 .project-tab-btn:hover .tab-arrow,
@@ -1415,71 +1544,89 @@ body {
 }
 
 .view-all-wrapper {
-  margin-top: 0.75rem;
+  margin-top: 0.45rem;
 }
 
 .btn-text-glow {
   background: none;
   border: none;
-  color: var(--cyan);
+  color: var(--lab-accent);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.15em;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
-  padding: 0.5rem 0;
+  padding: 0.4rem 0;
   transition: opacity 0.25s ease;
 }
 
 .btn-text-glow:hover {
-  opacity: 0.8;
+  opacity: 0.82;
 }
 
-/* Right Featured Project Card */
+/* Right Interactive Specimen Workbench */
+.lab-featured-wrapper {
+  min-width: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
 .featured-card {
-  background: rgba(9, 14, 26, 0.92);
-  border: 1px solid rgba(0, 200, 255, 0.25);
+  background: rgba(8, 13, 24, 0.94);
+  border: 1px solid rgba(var(--lab-accent-rgb), 0.28);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 200, 255, 0.06);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 24px rgba(var(--lab-accent-rgb), 0.08);
   display: flex;
   flex-direction: column;
 }
 
 .featured-card-header {
-  padding: 0.5rem 1.15rem;
-  background: rgba(15, 23, 42, 0.85);
+  padding: 0.48rem 1.1rem;
+  background: rgba(13, 20, 36, 0.92);
   border-bottom: 1px solid var(--border-glass);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .featured-badges {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
 .badge-featured {
-  background: var(--cyan);
+  background: var(--lab-accent);
   color: #040914;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.61rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 0.15rem 0.5rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: 4px;
+}
+
+.badge-attribution {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.12rem 0.5rem;
   border-radius: 4px;
 }
 
 .badge-status {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  color: var(--cyan);
-  border: 1px solid rgba(0, 200, 255, 0.3);
+  font-size: 0.63rem;
+  letter-spacing: 0.05em;
+  color: var(--lab-accent);
+  border: 1px solid rgba(var(--lab-accent-rgb), 0.32);
   padding: 0.12rem 0.45rem;
   border-radius: 4px;
 }
@@ -1487,6 +1634,7 @@ body {
 .window-controls {
   display: flex;
   gap: 5px;
+  flex-shrink: 0;
 }
 
 .dot {
@@ -1500,11 +1648,667 @@ body {
 .dot-green { background: #10b981; }
 
 .featured-card-body {
-  padding: 1.25rem 1.5rem;
+  padding: 0.9rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.72rem;
   flex: 1;
+}
+
+/* Interactive Specimen Stage (7 Distinct Visual Worlds) */
+.lab-specimen-stage {
+  width: 100%;
+  height: 205px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background: rgba(4, 8, 16, 0.96);
+  border: 1px solid rgba(var(--lab-accent-rgb), 0.24);
+  perspective: 950px;
+}
+
+/* 01 Pictournic — Digital Portal Frame */
+.specimen-pictournic {
+  width: 100%;
+  height: 100%;
+  padding: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.12) 0%, rgba(5, 9, 18, 0.96) 80%);
+}
+
+.portal-3d-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #060a14;
+  transition: transform 0.18s ease-out;
+}
+
+.portal-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.28rem 0.65rem;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.portal-live-beacon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: #e0f2fe;
+}
+
+.beacon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.beacon-dot.cyan {
+  background: #00e5ff;
+  box-shadow: 0 0 8px #00e5ff;
+}
+
+.portal-layer-chips {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.portal-layer-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  border-radius: 4px;
+  padding: 0.14rem 0.48rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  cursor: pointer;
+}
+
+.portal-layer-chip.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.portal-viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.portal-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.portal-reticle {
+  position: absolute;
+  left: 54%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: none;
+  transition: left 0.35s var(--ease-cinematic), top 0.35s var(--ease-cinematic);
+}
+
+.reticle-ring {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.22);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+.reticle-label {
+  background: rgba(6, 10, 20, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 0.14rem 0.45rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* 02 RuView — RF Oscilloscope */
+.specimen-ruview,
+.specimen-tio2 {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 229, 255, 0.08) 0%, #040812 85%);
+}
+
+.rf-canvas,
+.tio2-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tio2-canvas {
+  cursor: grab;
+}
+
+.tio2-canvas:active {
+  cursor: grabbing;
+}
+
+.rf-hud-top,
+.rf-hud-bottom,
+.tio2-hud-top,
+.tio2-hud-bottom,
+.map-hud-top,
+.map-hud-bottom {
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 3;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: #bae6fd;
+}
+
+.rf-hud-top,
+.tio2-hud-top,
+.map-hud-top {
+  top: 0.45rem;
+}
+
+.rf-hud-bottom,
+.tio2-hud-bottom,
+.map-hud-bottom {
+  bottom: 0.45rem;
+  color: #94a3b8;
+}
+
+.rf-pill,
+.tio2-badge,
+.map-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(6, 13, 25, 0.85);
+  border: 1px solid rgba(var(--lab-accent-rgb), 0.35);
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  color: #ffffff;
+}
+
+.rf-telemetry,
+.tio2-hint {
+  background: rgba(6, 13, 25, 0.85);
+  padding: 0.14rem 0.48rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* 03 AeroFresh — Embedded Hardware & MQTT PCB */
+.specimen-aerofresh {
+  width: 100%;
+  height: 100%;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.1) 0%, #050a0f 85%);
+}
+
+.pcb-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-height: 0;
+}
+
+.pcb-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.pcb-node {
+  background: rgba(12, 24, 28, 0.9);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 6px;
+  padding: 0.28rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.04rem;
+  cursor: pointer;
+  color: #ecfdf5;
+  transition: all 0.2s ease;
+}
+
+.pcb-node:hover,
+.pcb-node.active {
+  border-color: #34d399;
+  background: rgba(16, 185, 129, 0.18);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.24);
+}
+
+.pcb-mcu {
+  align-items: center;
+  text-align: center;
+  padding: 0.65rem 1.05rem;
+  border-width: 1.5px;
+}
+
+.pcb-tag {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  color: #6ee7b7;
+  letter-spacing: 0.08em;
+}
+
+.pcb-name {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.pcb-sub {
+  font-size: 0.62rem;
+  color: #a7f3d0;
+}
+
+.pcb-trace {
+  flex: 1;
+  height: 2px;
+  background: rgba(16, 185, 129, 0.28);
+  position: relative;
+  overflow: hidden;
+  min-width: 24px;
+}
+
+.trace-pulse {
+  position: absolute;
+  top: -1px;
+  left: -30%;
+  width: 30%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #34d399, transparent);
+  animation: pcbSignalFlow 2s linear infinite;
+}
+
+.trace-pulse.delay {
+  animation-delay: 0.8s;
+}
+
+@keyframes pcbSignalFlow {
+  from { left: -30%; }
+  to { left: 100%; }
+}
+
+.pcb-inspector-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: rgba(8, 15, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 0.34rem 0.65rem;
+  font-size: 0.72rem;
+  color: #d1fae5;
+}
+
+.pcb-scope-flag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  background: rgba(245, 158, 11, 0.1);
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* 04 PathSnap — Cartographic Map Stage */
+.specimen-pathsnap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.1) 0%, #050a10 85%);
+}
+
+.map-hud-top {
+  pointer-events: auto;
+}
+
+.map-mode-group {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.map-mode-btn {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  border-radius: 4px;
+  padding: 0.16rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  cursor: pointer;
+}
+
+.map-mode-btn.active {
+  background: rgba(20, 184, 166, 0.24);
+  border-color: #14b8a6;
+  color: #ffffff;
+}
+
+.map-plane-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.map-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.legend-gps { color: #fb7185; }
+.legend-road { color: #5eead4; }
+
+/* 05 Student Record System — C/C++ Systems Terminal */
+.specimen-cli {
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  background: linear-gradient(180deg, #060b12 0%, #04070d 100%);
+  font-family: var(--font-mono);
+}
+
+.cli-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  color: #6ee7b7;
+}
+
+.cli-prompt-title em {
+  color: #e2e8f0;
+  font-style: normal;
+}
+
+.cli-doc-tag {
+  font-size: 0.6rem;
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+}
+
+.cli-tabs {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.cli-tab-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cli-tab-btn.active {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+.cli-screen {
+  flex: 1;
+  background: rgba(2, 6, 12, 0.85);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  color: #e2e8f0;
+}
+
+.cli-log-line.ok {
+  color: #34d399;
+}
+
+.cli-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.3rem 0.75rem;
+  color: #cbd5e1;
+}
+
+.cli-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.cli-tr {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr 1.2fr 0.8fr;
+  font-size: 0.66rem;
+}
+
+.cli-tr.head {
+  color: #60a5fa;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.18rem;
+}
+
+.cli-record-card {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  padding: 0.45rem 0.65rem;
+  border-radius: 4px;
+}
+
+/* 06 CampusTrade — Hybrid Dual-DBMS Bridge */
+.specimen-campustrade {
+  width: 100%;
+  height: 100%;
+  padding: 0.6rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.48rem;
+  background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.12) 0%, #070612 85%);
+}
+
+.ct-frontend-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+
+.ct-stack-badge {
+  color: #e9d5ff;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  padding: 0.16rem 0.55rem;
+  border-radius: 4px;
+}
+
+.ct-team-pill {
+  color: #94a3b8;
+}
+
+.ct-bridge-layout {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.ct-db-card {
+  flex: 1;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  cursor: pointer;
+  color: #ffffff;
+  transition: all 0.22s ease;
+}
+
+.ct-db-card.ct-pg.active,
+.ct-db-card.ct-pg:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.ct-db-card.ct-mongo.active,
+.ct-db-card.ct-mongo:hover {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.ct-db-badge {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+
+.ct-db-badge.pg { color: #7dd3fc; }
+.ct-db-badge.mongo { color: #6ee7b7; }
+
+.ct-db-name {
+  font-family: var(--font-editorial);
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.ct-schema-list {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #cbd5e1;
+}
+
+.ct-sync-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.ct-bridge-line {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, #38bdf8, #a855f7, #10b981);
+}
+
+.ct-bridge-tag {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  color: #d8b4fe;
+}
+
+.ct-inspector {
+  background: rgba(10, 12, 24, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 0.34rem 0.65rem;
+  font-size: 0.72rem;
+  color: #e2e8f0;
+}
+
+/* Honest Scope Banner & GitHub Action Button */
+.project-scope-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: #fde68a;
+  border-radius: 6px;
+  padding: 0.42rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.btn-github-repo {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  padding: 0.42rem 0.9rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-github-repo:hover {
+  background: rgba(var(--lab-accent-rgb), 0.16);
+  border-color: var(--lab-accent);
+  color: #ffffff;
 }
 
 .featured-card-header-info {
@@ -3068,22 +3872,37 @@ body {
   .lab-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.65rem;
   }
-  
+
+  .lab-header-right,
+  .lab-filter-bar {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
   .lab-headline,
   .signal-line-1,
   .signal-line-2 {
     white-space: normal;
   }
-  
-  .lab-subhead {
-    text-align: left;
-    max-width: 100%;
-  }
 
   .lab-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-projects-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .view-all-wrapper {
+    grid-column: 1 / -1;
+  }
+
+  .lab-specimen-stage {
+    height: 210px;
   }
   
   .featured-card-body {
@@ -3285,6 +4104,55 @@ body {
     grid-template-columns: 1fr;
   }
   
+  .lab-projects-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-specimen-stage {
+    height: auto;
+    min-height: 210px;
+  }
+
+  .specimen-ruview,
+  .specimen-pathsnap,
+  .specimen-tio2,
+  .specimen-pictournic {
+    min-height: 210px;
+    height: 210px;
+  }
+
+  .pcb-stage,
+  .ct-bridge-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pcb-column {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pcb-trace,
+  .ct-sync-bridge {
+    display: none;
+  }
+
+  .pcb-inspector-bar,
+  .ct-frontend-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cli-menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
   .explorer-matrix {
     grid-template-columns: 1fr;
   }
@@ -3364,6 +4232,13 @@ body {
 .menu-toggle:focus-visible,
 .availability-pill:focus-visible,
 .project-tab-btn:focus-visible,
+.lab-filter-pill:focus-visible,
+.portal-layer-chip:focus-visible,
+.pcb-node:focus-visible,
+.map-mode-btn:focus-visible,
+.cli-tab-btn:focus-visible,
+.ct-db-card:focus-visible,
+.btn-github-repo:focus-visible,
 .identity-card:focus-visible,
 .btn-featured-primary:focus-visible,
 .btn-featured-secondary:focus-visible,
@@ -3427,8 +4302,13 @@ body {
   .pulse-ring,
   .shimmer-dot,
   .traveling-beam,
-  .flight-arc {
+  .flight-arc,
+  .trace-pulse {
     animation: none !important;
+  }
+
+  .portal-3d-frame {
+    transform: none !important;
   }
 }
 

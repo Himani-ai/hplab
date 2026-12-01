@@ -1,7 +1,7 @@
 /**
- * Projects Manager & Interactive Lab Showcase
- * Custom SVG vector visualizations for each project, 1-2 line concise text,
- * cyan/purple/green border accents, and interactive modal dialogs.
+ * Projects Manager & Interactive Engineering Laboratory
+ * Showcases ONLY the 7 finalized projects with distinct interactive visualizers,
+ * domain filtering, clear individual-vs-team attribution, and accessible modals.
  */
 (function () {
   // Shared Accessible Modal Manager (Focus trap, trigger restoration, and Escape handling)
@@ -74,136 +74,19 @@
 
   const GITHUB_PROFILE_URL = "https://github.com/Himani-ai";
 
-  // Custom SVG Visualizations for each project
-  const projectVisuals = {
-    'tio2': `
-      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="tio2-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.3"/>
-            <stop offset="100%" stop-color="#00c8ff" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="glow-blur-tio2" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-        </defs>
-        <circle cx="250" cy="170" r="135" fill="url(#tio2-glow)" />
-        <!-- Hexagonal Lattice Honeycomb -->
-        <g stroke="rgba(0, 200, 255, 0.22)" stroke-width="1.2">
-          <polygon points="250,110 295,135 295,185 250,210 205,185 205,135" fill="rgba(0, 200, 255, 0.05)" />
-          <polygon points="250,50 295,75 295,125 250,150 205,125 205,75" stroke-dasharray="4 3" opacity="0.6" />
-          <polygon points="340,110 385,135 385,185 340,210 295,185 295,135" fill="rgba(0, 200, 255, 0.03)" />
-          <polygon points="160,110 205,135 205,185 160,210 115,185 115,135" fill="rgba(0, 200, 255, 0.03)" />
-          <polygon points="250,170 295,195 295,245 250,270 205,245 205,195" stroke-dasharray="4 3" opacity="0.6" />
-          <polygon points="340,170 385,195 385,245 340,270 295,245 295,195" opacity="0.5" />
-          <polygon points="160,170 205,195 205,245 160,270 115,245 115,195" opacity="0.5" />
-        </g>
-        <!-- Tulsi Organic Chelation Rings -->
-        <circle cx="250" cy="170" r="85" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1" stroke-dasharray="6 5" fill="none" class="pulse-ring" />
-        <circle cx="250" cy="170" r="115" stroke="rgba(0, 200, 255, 0.25)" stroke-width="1" stroke-dasharray="4 4" fill="none" />
-        <!-- Bond Lines -->
-        <g stroke="#38bdf8" stroke-width="1.8">
-          <line x1="250" y1="110" x2="250" y2="170" />
-          <line x1="250" y1="170" x2="295" y2="185" />
-          <line x1="250" y1="170" x2="205" y2="185" />
-          <line x1="295" y1="135" x2="250" y2="170" />
-          <line x1="205" y1="135" x2="250" y2="170" />
-        </g>
-        <!-- Lattice Atoms -->
-        <circle cx="250" cy="170" r="9" fill="#ffffff" filter="url(#glow-blur-tio2)" />
-        <circle cx="250" cy="170" r="5" fill="#00c8ff" />
-        <circle cx="250" cy="110" r="6" fill="#ffffff" />
-        <circle cx="295" cy="135" r="5" fill="#38bdf8" />
-        <circle cx="295" cy="185" r="5" fill="#38bdf8" />
-        <circle cx="250" cy="210" r="6" fill="#ffffff" />
-        <circle cx="205" cy="185" r="5" fill="#38bdf8" />
-        <circle cx="205" cy="135" r="5" fill="#38bdf8" />
-        <!-- Silver Surface Decoration Dots -->
-        <circle cx="230" cy="130" r="3.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
-        <circle cx="275" cy="145" r="3" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
-        <circle cx="240" cy="195" r="3.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
-        <circle cx="280" cy="205" r="3" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
-        <circle cx="215" cy="165" r="3.5" fill="#f8fafc" class="shimmer-dot" filter="url(#glow-blur-tio2)" />
-        <!-- Watermark -->
-        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.65)" letter-spacing="1.5">ANATASE TiO₂ LATTICE · [101] PLANE · Ag/PPy MATRIX</text>
-        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(255, 255, 255, 0.4)" text-anchor="end" letter-spacing="1">18nm CRYSTALLITE</text>
-      </svg>
-    `,
-    'pictournic': `
-      <svg class="project-visual-svg" viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="globe-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#00c8ff" stop-opacity="0.25"/>
-            <stop offset="80%" stop-color="#a855f7" stop-opacity="0.1"/>
-            <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="globe-blur">
-            <feGaussianBlur stdDeviation="3" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        <circle cx="250" cy="170" r="130" fill="url(#globe-glow)"/>
-        <!-- Globe Wireframe Lines -->
-        <circle cx="250" cy="170" r="105" stroke="rgba(0, 200, 255, 0.4)" stroke-width="1.5"/>
-        <ellipse cx="250" cy="170" rx="105" ry="45" stroke="rgba(0, 200, 255, 0.2)" stroke-width="1" stroke-dasharray="4 3"/>
-        <ellipse cx="250" cy="170" rx="45" ry="105" stroke="rgba(0, 200, 255, 0.2)" stroke-width="1" stroke-dasharray="4 3"/>
-        <line x1="145" y1="170" x2="355" y2="170" stroke="rgba(0, 200, 255, 0.3)" stroke-width="1"/>
-        <line x1="250" y1="65" x2="250" y2="275" stroke="rgba(0, 200, 255, 0.3)" stroke-width="1"/>
-        <!-- Flight Route Arc -->
-        <path d="M200 180 Q250 85 305 155" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4" class="flight-arc"/>
-        <!-- Waypoints -->
-        <circle cx="200" cy="180" r="4.5" fill="#f8fafc" filter="url(#globe-blur)"/>
-        <circle cx="200" cy="180" r="9" stroke="#00c8ff" stroke-width="1" stroke-dasharray="2 2"/>
-        <circle cx="305" cy="155" r="5" fill="#ec4899" filter="url(#globe-blur)"/>
-        <circle cx="305" cy="155" r="10" stroke="#ec4899" stroke-width="1" class="pulse-ring"/>
-        <!-- Map Pin -->
-        <g transform="translate(297, 130)">
-          <path d="M8 0C3.6 0 0 3.6 0 8C0 14 8 20 8 20C8 20 16 14 16 8C16 3.6 12.4 0 8 0ZM8 11C6.3 11 5 9.7 5 8C5 6.3 6.3 5 8 5C9.7 5 11 6.3 11 8Z" fill="#a855f7"/>
-        </g>
-        <!-- Compass Points -->
-        <circle cx="250" cy="170" r="125" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1"/>
-        <circle cx="250" cy="45" r="2" fill="#00c8ff"/>
-        <circle cx="250" cy="295" r="2" fill="#00c8ff"/>
-        <circle cx="125" cy="170" r="2" fill="#00c8ff"/>
-        <circle cx="375" cy="170" r="2" fill="#00c8ff"/>
-        <!-- Watermark -->
-        <text x="25" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(0, 200, 255, 0.8)" letter-spacing="1.5">3D GLOBE & SPATIAL ITINERARY MAP</text>
-        <text x="475" y="315" font-family="'JetBrains Mono', monospace" font-size="9" fill="rgba(168, 85, 247, 0.8)" text-anchor="end" letter-spacing="1">PICTOURNIC.COM</text>
-      </svg>
-    `
-  };
-
-  // Concise data records with real depth, metrics, and theme triggers
+  // 7 Finalized Engineering Laboratory Projects (strictly verified facts & attribution)
   const projectsData = {
-    'tio2': {
-      id: 'tio2',
-      number: '01',
-      title: 'TiO₂ Nanoparticle Research',
-      category: 'Material Science · Green Synthesis',
-      theme: 'cyan',
-      statusClass: 'badge-live',
-      desc: '"Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, synthesized using a natural, plant-based approach."',
-      credit: 'Team project developed with 2 peers under faculty mentorship.',
-      problem: 'Conventional humidity sensors often rely on synthetic industrial precursors and lack sustainable synthesis routes.',
-      solution: 'TiO₂ nanoparticles made by a green combustion route using Tulsi (Ocimum tenuiflorum) leaf extract as the reducing agent, then loaded at 2–10 wt% into a silver-decorated polypyrrole matrix.',
-      impact: 'XRD, SEM/EDS and FTIR confirmed uniform TiO₂ dispersion in the matrix. Thin films responded across 13–97% RH with a reversible response, and the composites were also tested for AC conductivity and EMI shielding in the S-band (2–3 GHz). Presented at NCQTAM-2026, REVA University.',
-      metrics: {
-        crystallite: '18nm', // [TODO: verify against XRD]
-        humidityRange: '13–97% RH',
-        loading: '2–10 wt%',
-        alsoTested: 'EMI shielding · S-band 2–3 GHz'
-      },
-      tech: ['Combustion Synthesis', 'Tulsi Leaf Extract', 'Ag/PPy–TiO₂', 'XRD & SEM/EDS', 'FTIR Analysis', 'Resistive Humidity Sensing', 'EMI Shielding']
-    },
     'pictournic': {
       id: 'pictournic',
-      number: '02',
+      number: '01',
       title: 'Pictournic: Travel & Creative Portal',
-      category: 'Web Development · Live · Production',
-      theme: 'warm',
+      category: 'Web Development · Live Production',
+      attribution: 'Individual · Live Client Project',
+      domains: ['web'],
+      domainTheme: 'pictournic',
       statusClass: 'badge-live',
       desc: '"A real client website — designed and built from scratch for an inspirational travel company, blending storytelling, navigation, and modern web craft."',
+      credit: 'Individual client build — designed, engineered, and iterated directly from real client feedback.',
       problem: 'Travelers struggle to visualize destination itineraries and navigate fragmented booking and route information.',
       solution: 'Designed and developed a complete travel portal from scratch — featuring an interactive India map, destination globe, recommendation tools, and live inquiry flows.',
       impact: 'Live in production at pictournic.com. Continuously iterating branding, visual polish, and responsive navigation based on real client feedback.',
@@ -211,12 +94,125 @@
       screenshot: 'assets/pictournic-preview.jpg',
       screenshotAlt: 'Pictournic interactive 3D destination globe and travel explorer',
       tech: ['Interactive India Map', '3D Destination Globe', 'Recommendation Engine', 'Live Inquiry Flow', 'HTML5 / CSS3 / JavaScript']
+    },
+    'ruview': {
+      id: 'ruview',
+      number: '02',
+      title: 'RuView',
+      category: 'WiFi Sensing · IoT · ESP32-S3',
+      attribution: 'Individual Project',
+      domains: ['iot'],
+      domainTheme: 'ruview',
+      statusClass: 'badge-live',
+      desc: '"Individual WiFi-based sensing project using an ESP32-S3 to capture Channel State Information (CSI) from ambient WiFi signals."',
+      credit: 'Individual build — ESP32-S3 firmware configuration, Docker server setup, and CSI reception pipeline.',
+      problem: 'Capturing fine-grained physical Channel State Information (CSI) from WiFi frames requires custom edge firmware and reliable real-time ingestion.',
+      solution: 'Configured and flashed ESP32-S3 CSI firmware, established continuous WiFi CSI streaming into a Docker-based sensing server, and verified live CSI reception and Python processing.',
+      impact: 'Live ESP32-S3 CSI capture and real-time Docker server ingestion verified end-to-end. No public repository is published yet.',
+      scopeNote: 'Repository Status: No public repository yet — ESP32-S3 firmware flashing, Docker streaming, and live CSI processing verified.',
+      tech: ['ESP32-S3', 'WiFi CSI', 'Docker', 'Python', 'Signal Processing']
+    },
+    'aerofresh': {
+      id: 'aerofresh',
+      number: '03',
+      title: 'AeroFresh',
+      category: 'IoT Telemetry · ESP32 & MQTT',
+      attribution: 'Team 21 · Group Project',
+      domains: ['iot'],
+      domainTheme: 'aerofresh',
+      statusClass: 'badge-progress',
+      desc: '"IoT-based food spoilage risk analytics prototype built as a group effort, combining physical ESP32 sensor monitoring with MQTT communication."',
+      credit: 'Team 21 group project — worked collaboratively as a group, with my work focused on integrating physical hardware and implementing ESP32 sensor monitoring + MQTT communication.',
+      problem: 'Tracking storage-environment parameters requires dependable multi-sensor hardware wiring and structured telemetry transport from embedded nodes.',
+      solution: 'Integrated an ESP32 DevKit with DHT22, MQ-135 gas sensor, LDR light sensor, status LEDs, and buzzer alarms, streaming live readings over MQTT communication.',
+      impact: 'Physical hardware integration, ESP32 sensor monitoring, and MQTT communication are verified and working. Python analytics processing and SQLite storage are not integrated.',
+      githubUrl: 'https://github.com/Himani-ai/AeroFresh',
+      scopeNote: 'Implementation Scope: ESP32 hardware + MQTT working. Python processing & SQLite storage are not integrated; direct spoilage prediction is not claimed.',
+      tech: ['ESP32 DevKit', 'DHT22', 'MQ-135', 'LDR', 'LEDs & Buzzer', 'MQTT']
+    },
+    'pathsnap': {
+      id: 'pathsnap',
+      number: '04',
+      title: 'PathSnap',
+      category: 'ML Route Reconstruction · Full-Stack',
+      attribution: 'Team 2 · Group Project',
+      domains: ['web', 'research'],
+      domainTheme: 'pathsnap',
+      statusClass: 'badge-live',
+      desc: '"Machine-learning-based route reconstruction system that cleans noisy GPS observations and snaps trajectories onto road networks."',
+      credit: 'Collaborative Team 2 hackathon-style project — contributed across API development, evaluator UI, multi-laptop deployment, system integration, and technical documentation.',
+      problem: 'Raw GPS telemetry frequently suffers from urban noise and drift, placing consecutive points off actual traversable road geometry.',
+      solution: 'Built a route reconstruction pipeline combining machine-learning techniques with Hidden Markov Model (HMM) / Viterbi-based decoding behind a FastAPI backend and React/Vite UI.',
+      impact: 'Matched noisy GPS observations cleanly to road network segments across a cohesive FastAPI + React system deployed and evaluated together as Team 2.',
+      githubUrl: 'https://github.com/Hemaksh-b/PATHSNAP_TEAM2',
+      tech: ['Python', 'FastAPI', 'React', 'Vite', 'Machine Learning', 'HMM / Viterbi']
+    },
+    'student-records': {
+      id: 'student-records',
+      number: '05',
+      title: 'Student Record System',
+      category: 'Systems & Software Engineering · C/C++',
+      attribution: 'Team 11 · Group Project',
+      domains: ['systems'],
+      domainTheme: 'student-records',
+      statusClass: 'badge-live',
+      desc: '"Modular C/C++ student record management application backed by structured software engineering architecture and formal SRS/SADS specifications."',
+      credit: 'Team 11 group project — implemented admin authentication, role-based menus, and record create/view/search alongside authoring SRS & SADS sections (overview, UX, open issues, appendices).',
+      problem: 'Managing institutional student records in lightweight console environments demands strict access separation, clean search indexing, and documented system architecture.',
+      solution: 'Engineered role-gated administrator workflows in C/C++ for secure record creation, viewing, and querying, paired with formal SRS and SADS software engineering documentation.',
+      impact: 'Delivered a structured C/C++ CLI system alongside comprehensive Software Requirements (SRS) and Architecture & Design (SADS) documentation as Team 11.',
+      githubUrl: 'https://github.com/Himani-PES2UG24CS194/Software-engineering-',
+      tech: ['C++', 'C/C++', 'Database Management', 'Software Engineering', 'SRS & SADS']
+    },
+    'campustrade': {
+      id: 'campustrade',
+      number: '06',
+      title: 'CampusTrade',
+      category: 'Two-Person Full-Stack DBMS',
+      attribution: 'Two-Person Team · Collaborative',
+      domains: ['web', 'systems'],
+      domainTheme: 'campustrade',
+      statusClass: 'badge-live',
+      desc: '"Campus marketplace platform developed jointly by a two-person team to facilitate trusted peer-to-peer buying and selling within a student community."',
+      credit: 'Two-person collaborative project — jointly designed and implemented end-to-end with my teammate rather than divided into isolated individual ownership.',
+      problem: 'Campus marketplaces handle both transactional entities that benefit from relational integrity and dynamic product attributes/reviews suited to document schemas.',
+      solution: 'Jointly built a Next.js, React, and TypeScript marketplace pairing PostgreSQL for structured relational data with MongoDB for flexible listing metadata and reviews.',
+      impact: 'Unified dual-DBMS persistence (PostgreSQL + MongoDB) across a modern TypeScript web marketplace through close two-person collaborative development.',
+      githubUrl: 'https://github.com/Progamer24/CampusTrade-DBMS-Project',
+      tech: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'MongoDB']
+    },
+    'tio2': {
+      id: 'tio2',
+      number: '07',
+      title: 'TiO₂ Nanoparticle Research',
+      category: 'Materials Research · Green Synthesis',
+      attribution: 'Team Research · 3 Peers + Faculty Mentor',
+      domains: ['research'],
+      domainTheme: 'tio2',
+      statusClass: 'badge-live',
+      desc: '"Silver-decorated polypyrrole–titanium dioxide (Ag/PPy–TiO₂) nanocomposite for resistive humidity sensing, synthesized using a natural, plant-based approach."',
+      credit: 'Team project developed with 2 peers under faculty mentorship. Presented at NCQTAM-2026, REVA University.',
+      problem: 'Conventional humidity sensors often rely on synthetic industrial precursors and lack sustainable synthesis routes.',
+      solution: 'TiO₂ nanoparticles made by a green combustion route using Tulsi (Ocimum tenuiflorum) leaf extract as the reducing agent, then loaded at 2–10 wt% into a silver-decorated polypyrrole matrix.',
+      impact: 'XRD, SEM/EDS and FTIR confirmed uniform TiO₂ dispersion in the matrix. Thin films responded across 13–97% RH with a reversible response, and the composites were also tested for AC conductivity and EMI shielding in the S-band (2–3 GHz). Presented at NCQTAM-2026, REVA University.',
+      metrics: {
+        crystallite: '18nm',
+        humidityRange: '13–97% RH',
+        loading: '2–10 wt%',
+        alsoTested: 'EMI shielding · S-band 2–3 GHz'
+      },
+      tech: ['Combustion Synthesis', 'Tulsi Leaf Extract', 'Ag/PPy–TiO₂', 'XRD & SEM/EDS', 'FTIR Analysis', 'Resistive Humidity Sensing', 'EMI Shielding']
     }
   };
 
   // DOM Elements
-  const tabButtons = document.querySelectorAll('.project-tab-btn');
+  const labSection = document.getElementById('act-03');
+  const tabButtons = Array.from(document.querySelectorAll('.project-tab-btn'));
+  const filterButtons = Array.from(document.querySelectorAll('.lab-filter-pill'));
+  const specimenCounterEl = document.getElementById('featured-specimen-counter');
+  const attributionBadgeEl = document.getElementById('featured-attribution-badge');
   const statusBadge = document.getElementById('featured-status-badge');
+  const stageEl = document.getElementById('lab-specimen-stage');
   const titleEl = document.getElementById('featured-title');
   const categoryEl = document.getElementById('featured-category');
   const descEl = document.getElementById('featured-desc');
@@ -231,20 +227,51 @@
   const modalProjectTitle = document.getElementById('modal-project-title');
   const modalProjectBadge = document.getElementById('modal-project-badge');
   const modalProjectBody = document.getElementById('modal-project-body');
-  const btnOpenDetails = document.getElementById('btn-open-project-details');
 
   const allProjectsModal = document.getElementById('all-projects-modal');
   const btnViewAll = document.getElementById('btn-view-all-projects');
   const modalAllProjectsClose = document.getElementById('modal-all-projects-close');
   const modalAllProjectsBody = document.getElementById('modal-all-projects-body');
 
-  let currentActiveId = 'tio2';
+  let currentActiveId = 'pictournic';
+  let currentDomainFilter = 'all';
+
+  function getVisibleTabs() {
+    return tabButtons.filter(btn => !btn.classList.contains('is-filtered-out'));
+  }
+
+  function applyDomainFilter(domainKey) {
+    currentDomainFilter = domainKey || 'all';
+    filterButtons.forEach(btn => {
+      const match = btn.dataset.domainFilter === currentDomainFilter;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
+
+    tabButtons.forEach(btn => {
+      const id = btn.dataset.projectId;
+      const data = projectsData[id];
+      const matches = currentDomainFilter === 'all' || (data && data.domains.includes(currentDomainFilter));
+      btn.classList.toggle('is-filtered-out', !matches);
+    });
+
+    const visibleTabs = getVisibleTabs();
+    const activeStillVisible = visibleTabs.some(btn => btn.dataset.projectId === currentActiveId);
+    if (!activeStillVisible && visibleTabs.length > 0) {
+      updateFeaturedCard(visibleTabs[0].dataset.projectId);
+    }
+  }
 
   function updateFeaturedCard(projectId) {
     const data = projectsData[projectId];
     if (!data) return;
 
     currentActiveId = projectId;
+
+    // Switch domain lighting & theme on #act-03
+    if (labSection) {
+      labSection.setAttribute('data-project-theme', data.domainTheme || 'pictournic');
+    }
 
     // Update active tab styling & aria-selected state
     tabButtons.forEach(btn => {
@@ -258,53 +285,35 @@
       featuredCard.setAttribute('aria-labelledby', `tab-${projectId}`);
     }
 
-    // Content fade animation
+    // Subtle workbench refresh feedback
     const container = document.getElementById('featured-project-container');
     if (container) {
-      container.style.opacity = '0.75';
-      container.style.transform = 'translateY(4px)';
+      container.style.opacity = '0.84';
+      container.style.transform = 'translateY(3px)';
       setTimeout(() => {
         container.style.opacity = '1';
         container.style.transform = 'translateY(0)';
-      }, 140);
+      }, 120);
     }
 
-    // Dynamic Cosmic Background Animation & Shooting Star Shift
-    if (window.setSpaceTheme && data.theme) {
-      window.setSpaceTheme(data.theme);
-    }
-    if (window.triggerShootingStar) {
-      window.triggerShootingStar();
-    }
-
-    // Dynamic Ambient Glow Shifts based on project selected
-    const ambientCyan = document.getElementById('ambient-cyan');
-    const ambientPurple = document.getElementById('ambient-purple');
-    const ambientWarm = document.getElementById('ambient-warm');
-
-    if (ambientCyan && ambientPurple && ambientWarm) {
-      if (projectId === 'tio2') {
-        ambientCyan.style.opacity = '0.75';
-        ambientCyan.style.transform = 'scale(1.15)';
-        ambientPurple.style.opacity = '0.15';
-        ambientPurple.style.transform = 'scale(0.9)';
-        ambientWarm.style.opacity = '0';
-      } else if (projectId === 'pictournic') {
-        ambientCyan.style.opacity = '0.25';
-        ambientCyan.style.transform = 'scale(0.95)';
-        ambientPurple.style.opacity = '0.1';
-        ambientPurple.style.transform = 'scale(0.9)';
-        ambientWarm.style.opacity = '0.75';
-        ambientWarm.style.transform = 'translate(-50%, -50%) scale(1.2)';
-      }
+    // Header badges & counter
+    if (specimenCounterEl) specimenCounterEl.textContent = `SPECIMEN ${data.number} / 07`;
+    if (attributionBadgeEl) attributionBadgeEl.textContent = data.attribution;
+    if (statusBadge) {
+      statusBadge.textContent = data.category;
+      statusBadge.className = 'badge-status ' + data.statusClass;
     }
 
-    // Update textual contents (max 2 lines each)
+    // Mount distinctive interactive specimen visual inside workbench stage
+    if (stageEl && window.LabVisuals) {
+      window.LabVisuals.mount(stageEl, projectId);
+    }
+
+    // Dossier copy
     if (titleEl) titleEl.textContent = `${data.number} — ${data.title}`;
     if (categoryEl) categoryEl.textContent = data.category;
     if (descEl) descEl.textContent = data.desc;
 
-    // Credit line under description
     const creditEl = document.getElementById('featured-credit');
     if (creditEl) {
       if (data.credit) {
@@ -320,12 +329,7 @@
     if (solutionEl) solutionEl.textContent = data.solution;
     if (impactEl) impactEl.textContent = data.impact;
 
-    if (statusBadge) {
-      statusBadge.textContent = data.category;
-      statusBadge.className = 'badge-status ' + data.statusClass;
-    }
-
-    // Render Metrics Row (TiO2)
+    // Metrics Row (TiO2)
     const metricsGrid = document.getElementById('featured-metrics-grid');
     if (metricsGrid) {
       if (data.metrics) {
@@ -334,7 +338,6 @@
           <div class="metric-item">
             <span class="metric-label">Crystallite Size</span>
             <span class="metric-value">${data.metrics.crystallite}</span>
-            <!-- [TODO: verify against XRD] -->
           </div>
           <div class="metric-item">
             <span class="metric-label">Humidity Range</span>
@@ -355,64 +358,59 @@
       }
     }
 
-    // Render Project-Specific Extra Content (Placeholders, Specs)
+    // Honest Scope / Repository Note (AeroFresh & RuView)
     const extraContent = document.getElementById('featured-extra-content');
     if (extraContent) {
       extraContent.innerHTML = '';
-      if (data.hardwareSpecs) {
+      if (data.scopeNote) {
         extraContent.innerHTML = `
-          <div class="project-placeholder-box">
-            <span>⚙️ Specs & Status:</span>
-            <code>${data.hardwareSpecs}</code>
-          </div>
-        `;
-      } else if (data.mediaPlaceholder) {
-        extraContent.innerHTML = `
-          <div class="project-placeholder-box">
-            <span>🔗 Media:</span>
-            <code>${data.mediaPlaceholder}</code>
+          <div class="project-scope-banner">
+            <span class="scope-icon" aria-hidden="true">ℹ</span>
+            <span>${data.scopeNote}</span>
           </div>
         `;
       }
     }
 
-    // Render Dynamic Action Buttons (including prominent "View live site" for Pictournic)
+    // Dynamic Action Buttons (Live Site, Verified GitHub Repo, Deep Dive, Inquire)
     const actionsContainer = document.getElementById('featured-actions-container');
     if (actionsContainer) {
+      let actionsHtml = '';
       if (data.liveUrl) {
-        actionsContainer.innerHTML = `
+        actionsHtml += `
           <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-live">
             <span>VIEW LIVE SITE</span>
             <span>↗</span>
           </a>
-          <button class="btn-featured-primary" id="btn-open-project-details">
-            <span>DEEP DIVE SPEC</span>
-            <span>↗</span>
-          </button>
-          <a href="#act-05" class="btn-featured-secondary" id="btn-featured-secondary">
-            <span>INQUIRE / COLLABORATE</span>
-            <span>→</span>
-          </a>
         `;
-      } else {
-        actionsContainer.innerHTML = `
-          <button class="btn-featured-primary" id="btn-open-project-details">
-            <span>DEEP DIVE SPEC</span>
+      }
+      if (data.githubUrl) {
+        actionsHtml += `
+          <a href="${data.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-github-repo">
+            <span>GITHUB REPO</span>
             <span>↗</span>
-          </button>
-          <a href="#act-05" class="btn-featured-secondary" id="btn-featured-secondary">
-            <span>INQUIRE / COLLABORATE</span>
-            <span>→</span>
           </a>
         `;
       }
+      actionsHtml += `
+        <button type="button" class="btn-featured-primary" id="btn-open-project-details">
+          <span>DEEP DIVE SPEC</span>
+          <span>↗</span>
+        </button>
+        <a href="#act-05" class="btn-featured-secondary" id="btn-featured-secondary">
+          <span>INQUIRE</span>
+          <span>→</span>
+        </a>
+      `;
+      actionsContainer.innerHTML = actionsHtml;
+
       const newBtn = document.getElementById('btn-open-project-details');
       if (newBtn) {
         newBtn.addEventListener('click', () => openProjectModal(currentActiveId, newBtn));
       }
     }
 
-    // Render Tech Stack Badges
+    // Tech Stack Tags
     if (techStackEl) {
       techStackEl.innerHTML = '';
       data.tech.forEach(t => {
@@ -424,45 +422,49 @@
     }
   }
 
-  // Open Detailed Project Modal
+  // Open Detailed Project Modal (Deep Dive Spec)
   function openProjectModal(projectId, triggerEl) {
     const data = projectsData[projectId];
     if (!data) return;
 
     modalProjectTitle.textContent = `${data.number} — ${data.title}`;
-    modalProjectBadge.textContent = data.category;
+    modalProjectBadge.textContent = `${data.attribution} · ${data.category}`;
     modalProjectBadge.className = 'modal-badge ' + data.statusClass;
 
+    const visualMarkup = data.screenshot
+      ? `
+        <div class="visual-canvas-frame has-screenshot">
+          <img src="${data.screenshot}" alt="${data.screenshotAlt || data.title}" class="project-visual-img" width="1024" height="539" loading="lazy" decoding="async">
+        </div>
+      `
+      : `
+        <div class="visual-canvas-frame" style="max-height: 280px; width: 100%;">
+          ${window.LabVisuals ? window.LabVisuals.getModalMarkup(projectId) : ''}
+        </div>
+      `;
+
     modalProjectBody.innerHTML = `
-      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-        ${data.screenshot ? `
-          <div class="visual-canvas-frame has-screenshot">
-            <img src="${data.screenshot}" alt="${data.screenshotAlt || data.title}" class="project-visual-img" width="1024" height="539" loading="lazy" decoding="async">
-          </div>
-        ` : `
-          <div class="visual-canvas-frame" style="max-height: 280px; width: 100%;">
-            ${projectVisuals[projectId] || ''}
-          </div>
-        `}
+      <div style="display: flex; flex-direction: column; gap: 1.35rem;">
+        ${visualMarkup}
 
         <div style="padding-left: 0.25rem;">
-          <p style="font-size: 0.95rem; font-style: italic; color: #94a3b8; line-height: 1.5; margin-bottom: 0.35rem;">${data.desc}</p>
-          ${data.credit ? `<p class="featured-credit" style="font-size: 0.78rem; color: #64748b; margin-top: 0.35rem; margin-bottom: 0.85rem;">${data.credit}</p>` : ''}
+          <p style="font-size: 0.95rem; font-style: italic; color: #cbd5e1; line-height: 1.5; margin-bottom: 0.35rem;">${data.desc}</p>
+          ${data.credit ? `<p class="featured-credit" style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.35rem;">${data.credit}</p>` : ''}
         </div>
 
-        <div class="breakdown-grid" style="gap: 24px;">
+        <div class="breakdown-grid" style="gap: 20px;">
           <div class="breakdown-item item-problem">
             <span class="breakdown-label">The Problem</span>
             <p class="breakdown-text">${data.problem}</p>
           </div>
 
           <div class="breakdown-item item-solution">
-            <span class="breakdown-label">Solution</span>
+            <span class="breakdown-label">Implementation</span>
             <p class="breakdown-text">${data.solution}</p>
           </div>
 
           <div class="breakdown-item item-impact">
-            <span class="breakdown-label">Impact</span>
+            <span class="breakdown-label">Status &amp; Outcome</span>
             <p class="breakdown-text">${data.impact}</p>
 
             ${data.metrics ? `
@@ -470,7 +472,6 @@
                 <div class="metric-item">
                   <span class="metric-label">Crystallite Size</span>
                   <span class="metric-value">${data.metrics.crystallite}</span>
-                  <!-- [TODO: verify against XRD] -->
                 </div>
                 <div class="metric-item">
                   <span class="metric-label">Humidity Range</span>
@@ -487,32 +488,32 @@
               </div>
             ` : ''}
 
-            ${data.hardwareSpecs ? `
-              <div class="project-placeholder-box">
-                <span>⚙️ Architecture & Specs:</span>
-                <code>${data.hardwareSpecs}</code>
-              </div>
-            ` : ''}
-
-            ${data.mediaPlaceholder ? `
-              <div class="project-placeholder-box">
-                <span>🔗 Media:</span>
-                <code>${data.mediaPlaceholder}</code>
+            ${data.scopeNote ? `
+              <div class="project-scope-banner" style="margin-top: 0.65rem;">
+                <span>ℹ ${data.scopeNote}</span>
               </div>
             ` : ''}
           </div>
         </div>
 
-        ${data.liveUrl ? `
-          <div>
-            <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-live">
-              <span>VIEW LIVE SITE</span>
-              <span>↗</span>
-            </a>
+        ${(data.liveUrl || data.githubUrl) ? `
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            ${data.liveUrl ? `
+              <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-live">
+                <span>VIEW LIVE SITE</span>
+                <span>↗</span>
+              </a>
+            ` : ''}
+            ${data.githubUrl ? `
+              <a href="${data.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-github-repo">
+                <span>VIEW ON GITHUB</span>
+                <span>↗</span>
+              </a>
+            ` : ''}
           </div>
         ` : ''}
 
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem;">
           ${data.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
         </div>
       </div>
@@ -526,11 +527,10 @@
     }
   }
 
-  // Open All Projects Modal
+  // Open All Projects Modal (ONLY the 7 finalized projects + GitHub Spotlight)
   function openAllProjectsModal(triggerEl) {
     modalAllProjectsBody.innerHTML = `
-      <div style="display: grid; grid-template-columns: 1fr; gap: 1.75rem;">
-        <!-- GitHub Profile Section (Shown first before scrolling to projects) -->
+      <div style="display: grid; grid-template-columns: 1fr; gap: 1.5rem;">
         <div class="github-spotlight-card">
           <div class="github-spotlight-left">
             <div class="card-icon-bubble github-icon-bubble" aria-hidden="true">
@@ -541,7 +541,7 @@
             <div class="github-spotlight-info">
               <span class="github-spotlight-eyebrow">GITHUB · CODE &amp; REPOSITORIES</span>
               <h4 class="github-spotlight-title">github.com/Himani-ai</h4>
-              <p class="github-spotlight-sub">Explore public repositories, experiments, and source code before browsing the projects below.</p>
+              <p class="github-spotlight-sub">All seven featured projects across web engineering, IoT hardware, systems, DBMS, and materials research.</p>
             </div>
           </div>
           <a href="${GITHUB_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="btn-view-live">
@@ -551,53 +551,58 @@
         </div>
 
         ${Object.values(projectsData).map(p => `
-          <div class="contact-card" style="flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; cursor: pointer; background: rgba(14, 18, 30, 0.85);" data-open-project="${p.id}" tabindex="0" role="button" aria-label="Open details for ${p.title}">
+          <div class="contact-card all-project-item" style="flex-direction: column; align-items: flex-start; gap: 0.9rem; padding: 1.35rem; cursor: pointer; background: rgba(14, 18, 30, 0.88);" data-open-project="${p.id}" tabindex="0" role="button" aria-label="Inspect ${p.title}">
             <div style="display: flex; justify-content: space-between; align-items: baseline; width: 100%; flex-wrap: wrap; gap: 0.5rem;">
-              <h4 style="font-family: var(--font-editorial); font-size: 1.5rem; color: #fff;">${p.number} — ${p.title}</h4>
-              <span class="badge-status ${p.statusClass}" style="font-size: 0.72rem;">${p.category}</span>
-            </div>
-            
-            <p style="font-size: 0.85rem; font-style: italic; color: #94a3b8; line-height: 1.5;">${p.desc}</p>
-            
-            <div class="breakdown-grid" style="gap: 16px; width: 100%;">
-              <div class="breakdown-item item-problem" style="padding: 0.6rem 1rem;">
-                <span class="breakdown-label" style="font-size: 0.7rem;">The Problem</span>
-                <p class="breakdown-text" style="font-size: 0.82rem;">${p.problem}</p>
-              </div>
-              <div class="breakdown-item item-solution" style="padding: 0.6rem 1rem;">
-                <span class="breakdown-label" style="font-size: 0.7rem;">Solution</span>
-                <p class="breakdown-text" style="font-size: 0.82rem;">${p.solution}</p>
-              </div>
-              <div class="breakdown-item item-impact" style="padding: 0.6rem 1rem;">
-                <span class="breakdown-label" style="font-size: 0.7rem;">Impact</span>
-                <p class="breakdown-text" style="font-size: 0.82rem;">${p.impact}</p>
+              <h4 style="font-family: var(--font-editorial); font-size: 1.45rem; color: #fff;">${p.number} — ${p.title}</h4>
+              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+                <span class="badge-attribution" style="font-size: 0.65rem;">${p.attribution}</span>
+                <span class="badge-status ${p.statusClass}" style="font-size: 0.68rem;">${p.category}</span>
               </div>
             </div>
 
-            ${p.liveUrl ? `
-              <div style="margin-top: 0.25rem;">
-                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-live" onclick="event.stopPropagation()">
-                  <span>VIEW LIVE SITE</span>
-                  <span>↗</span>
-                </a>
+            <p style="font-size: 0.84rem; font-style: italic; color: #cbd5e1; line-height: 1.48;">${p.desc}</p>
+            ${p.credit ? `<p style="font-family: var(--font-mono); font-size: 0.72rem; color: #94a3b8;">${p.credit}</p>` : ''}
+
+            <div class="breakdown-grid" style="gap: 14px; width: 100%;">
+              <div class="breakdown-item item-problem" style="padding: 0.6rem 0.9rem;">
+                <span class="breakdown-label" style="font-size: 0.66rem;">The Problem</span>
+                <p class="breakdown-text" style="font-size: 0.8rem;">${p.problem}</p>
+              </div>
+              <div class="breakdown-item item-solution" style="padding: 0.6rem 0.9rem;">
+                <span class="breakdown-label" style="font-size: 0.66rem;">Implementation</span>
+                <p class="breakdown-text" style="font-size: 0.8rem;">${p.solution}</p>
+              </div>
+              <div class="breakdown-item item-impact" style="padding: 0.6rem 0.9rem;">
+                <span class="breakdown-label" style="font-size: 0.66rem;">Status &amp; Outcome</span>
+                <p class="breakdown-text" style="font-size: 0.8rem;">${p.impact}</p>
+              </div>
+            </div>
+
+            ${(p.liveUrl || p.githubUrl) ? `
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.2rem;">
+                ${p.liveUrl ? `
+                  <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-view-live" onclick="event.stopPropagation()">
+                    <span>VIEW LIVE SITE</span>
+                    <span>↗</span>
+                  </a>
+                ` : ''}
+                ${p.githubUrl ? `
+                  <a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-github-repo" onclick="event.stopPropagation()">
+                    <span>GITHUB REPO</span>
+                    <span>↗</span>
+                  </a>
+                ` : ''}
               </div>
             ` : ''}
-            
+
             <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
-              ${p.tech.map(t => `<span class="tech-tag" style="font-size: 0.7rem;">${t}</span>`).join('')}
+              ${p.tech.map(t => `<span class="tech-tag" style="font-size: 0.68rem;">${t}</span>`).join('')}
             </div>
           </div>
         `).join('')}
-
-        <!-- Earlier Work Entry -->
-        <div class="earlier-work-entry" style="padding: 1.25rem; background: rgba(255,255,255,0.02); border-radius: 8px;">
-          <h5 style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan); text-transform: uppercase; margin-bottom: 0.4rem;">Earlier Work · 12th Standard CBSE Capstone</h5>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">AI Student Feedback Chatbot — built a post-class conversational quiz tool to probe concept retention and give teachers immediate feedback on lesson clarity.</p>
-        </div>
       </div>
     `;
 
-    // Click & keyboard handler for modal items
     modalAllProjectsBody.querySelectorAll('[data-open-project]').forEach(card => {
       const openFromAllProjects = () => {
         if (window.ModalManager) {
@@ -626,37 +631,42 @@
     }
   }
 
-  // Event Listeners
-  tabButtons.forEach((btn, idx) => {
+  // Domain Filter Listeners
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyDomainFilter(btn.dataset.domainFilter || 'all');
+    });
+  });
+
+  // Specimen Tab Listeners & Arrow Key Navigation Across Visible Tabs
+  tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.projectId;
       updateFeaturedCard(id);
     });
 
     btn.addEventListener('keydown', (e) => {
+      const visible = getVisibleTabs();
+      const idx = visible.indexOf(btn);
+      if (idx === -1) return;
+
       let nextIdx = null;
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-        nextIdx = (idx + 1) % tabButtons.length;
+        nextIdx = (idx + 1) % visible.length;
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-        nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+        nextIdx = (idx - 1 + visible.length) % visible.length;
       } else if (e.key === 'Home') {
         nextIdx = 0;
       } else if (e.key === 'End') {
-        nextIdx = tabButtons.length - 1;
+        nextIdx = visible.length - 1;
       }
-      if (nextIdx !== null && tabButtons[nextIdx]) {
+      if (nextIdx !== null && visible[nextIdx]) {
         e.preventDefault();
-        tabButtons[nextIdx].focus();
-        updateFeaturedCard(tabButtons[nextIdx].dataset.projectId);
+        visible[nextIdx].focus();
+        updateFeaturedCard(visible[nextIdx].dataset.projectId);
       }
     });
   });
-
-  if (btnOpenDetails) {
-    btnOpenDetails.addEventListener('click', () => {
-      openProjectModal(currentActiveId, btnOpenDetails);
-    });
-  }
 
   if (modalProjectClose) {
     modalProjectClose.addEventListener('click', () => {
@@ -686,7 +696,6 @@
     });
   }
 
-  // Close modals on backdrop click
   [projectModal, allProjectsModal].forEach(modal => {
     if (modal) {
       modal.addEventListener('click', (e) => {
@@ -702,9 +711,16 @@
     }
   });
 
-  // Expose Lab project switcher for clickable Hero proof chips
-  window.selectLabProject = updateFeaturedCard;
+  // Expose Lab project switcher (resets domain filter if target project was hidden)
+  window.selectLabProject = function (projectId) {
+    if (!projectsData[projectId]) return;
+    if (currentDomainFilter !== 'all') {
+      applyDomainFilter('all');
+    }
+    updateFeaturedCard(projectId);
+  };
 
-  // Initial render
-  updateFeaturedCard('tio2');
+  // Initial render starts on 01 — Pictournic
+  applyDomainFilter('all');
+  updateFeaturedCard('pictournic');
 })();

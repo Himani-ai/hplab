@@ -1,6 +1,6 @@
 /* ==========================================================================
    HIMANI PRABHU PORTFOLIO — WORK EXHIBITION & PROJECT CONTROLLER
-   Manages the 7 approved projects, Exhibition Dock, Slide-Over Drawer & Index
+   Design Iteration 2: De-cluttered Initial HUD, Unobtrusive Top Index, 7 Layouts
    ========================================================================== */
 
 (function () {
@@ -102,22 +102,21 @@
   });
 
   /* ========================================================================
-     2. APPROVED 7-PROJECT EXHIBITION DATASET (VERIFIED FACTS ONLY)
+     2. APPROVED 7-PROJECT EXHIBITION DATASET (VERIFIED FACTS & OWNERSHIP)
      ======================================================================== */
   const projectsData = [
     {
       id: 'pictournic',
       number: '01',
       shortName: 'Pictournic',
-      title: 'Pictournic: Travel & Creative Portal',
-      role: 'Web Developer Intern · Live Client',
+      title: 'Pictournic',
+      role: 'Web Developer Intern · Live Production',
       duration: 'June 1 – July 31, 2026',
       domain: 'Web & Full-Stack',
-      attribution: '01 · Web Developer Intern · Jun–Jul 2026',
+      layout: 'orbital-center',
+      attribution: '01 / 07 · Web Developer Intern · Live Production',
       summary:
-        'Live custom travel portal featuring interactive India mapping, destination globe exploration, recommendation tools, and user inquiry workflows.',
-      outcomeLine:
-        'Shipped to production at pictournic.com using HTML, CSS, JavaScript & MERN-related web technologies.',
+        'Live custom travel portal built during my internship, connecting destination globe exploration with interactive regional India discovery.',
       tech: ['HTML5', 'CSS3', 'JavaScript', 'MERN-Related Tech', 'Interactive Maps'],
       metrics: [
         { label: 'ROLE', value: 'Web Dev Intern' },
@@ -139,23 +138,22 @@
       shortName: 'RuView',
       title: 'RuView',
       role: 'Individual Project',
-      duration: 'Individual Hardware & DSP',
+      duration: 'ESP32-S3 · Docker + Python',
       domain: 'IoT & Hardware',
-      attribution: '02 · Individual Project · Wi-Fi CSI Sensing',
+      layout: 'horizon-wide',
+      attribution: '02 / 07 · Individual Project · Wi-Fi CSI Sensing',
       summary:
-        'Wi-Fi Channel State Information (CSI) sensing system using an ESP32-S3 streaming real-time RF frames to a Docker-based Python sensing server.',
-      outcomeLine:
-        'ESP32-S3 CSI firmware flashed; live packet streaming, reception, and signal processing verified end-to-end.',
+        'ESP32-S3 Wi-Fi Channel State Information (CSI) sensing system streaming real-time RF frames into a Docker-based Python processing server.',
       tech: ['ESP32-S3', 'WiFi CSI', 'Docker', 'Python', 'Signal Processing'],
       metrics: [
         { label: 'MCU', value: 'ESP32-S3' },
-        { label: 'BACKEND', value: 'Docker + Python' },
+        { label: 'PIPELINE', value: 'Docker + Python' },
         { label: 'SCOPE', value: 'Individual Build' }
       ],
       problem:
         'Collecting sub-carrier Wi-Fi Channel State Information off embedded hardware requires customized firmware streaming into a reproducible sensing server capable of decoding incoming RF packets.',
       implementation:
-        'Configured and flashed ESP32-S3 CSI firmware individually, established live CSI streaming to a Docker-based sensing server, and implemented Python signal processing scripts to confirm live frame reception.',
+        'Configured and flashed ESP32-S3 CSI firmware individually, established live CSI streaming to a Docker-based sensing server, and implemented Python signal processing routines to verify live frame reception.',
       status:
         'Live CSI streaming and reception verified between ESP32-S3 hardware and Docker server (no public repository yet).',
       liveUrl: null,
@@ -167,13 +165,12 @@
       shortName: 'AeroFresh',
       title: 'AeroFresh',
       role: 'Group Project',
-      duration: 'Group IoT Hardware Build',
+      duration: 'ESP32 DevKit · MQTT',
       domain: 'IoT & Hardware',
-      attribution: '03 · Group Project · IoT Hardware & MQTT',
+      layout: 'workbench-asymmetric',
+      attribution: '03 / 07 · Group Project · IoT Hardware & MQTT',
       summary:
-        'IoT environmental monitoring prototype integrating ESP32 DevKit hardware with multi-sensor telemetry streaming over MQTT.',
-      outcomeLine:
-        'Physical hardware wiring (DHT22, MQ-135, LDR, LEDs, buzzer) and MQTT telemetry communication verified.',
+        'Group IoT hardware prototype integrating an ESP32 DevKit with DHT22, MQ-135 gas, LDR light sensors, LEDs, buzzer, and MQTT transport.',
       tech: ['ESP32 DevKit', 'DHT22', 'MQ-135', 'LDR', 'LEDs & Buzzer', 'MQTT'],
       metrics: [
         { label: 'MCU', value: 'ESP32 DevKit' },
@@ -185,7 +182,7 @@
       implementation:
         'Worked collaboratively as a group integrating physical hardware around an ESP32 DevKit—connecting DHT22, MQ-135, LDR, indicator LEDs, and a buzzer—while implementing ESP32 sensor monitoring and MQTT communication.',
       status:
-        'Hardware integration and MQTT communication working reliably across the group prototype; codebase published on GitHub.',
+        'Physical hardware integration and MQTT communication working in the group build; downstream Python analytics and SQLite storage remain incomplete.',
       liveUrl: null,
       githubUrl: 'https://github.com/Himani-ai/AeroFresh'
     },
@@ -195,13 +192,12 @@
       shortName: 'PathSnap',
       title: 'PathSnap',
       role: 'Group Project',
-      duration: 'Collaborative Hackathon-Style Build',
+      duration: 'Python · FastAPI · React · HMM/Viterbi',
       domain: 'Research & ML',
-      attribution: '04 · Group Project · HMM / Viterbi Matching',
+      layout: 'topographic-right',
+      attribution: '04 / 07 · Group Project · HMM / Viterbi Matching',
       summary:
-        'Machine-learning route reconstruction system transforming noisy GPS traces into snapped road paths using HMM & Viterbi decoding.',
-      outcomeLine:
-        'FastAPI backend, React/Vite evaluator UI, and two-laptop distributed deployment completed collaboratively.',
+        'Group machine-learning route reconstruction system transforming noisy GPS traces into snapped road paths using HMM & Viterbi decoding.',
       tech: ['Python', 'FastAPI', 'React', 'Vite', 'HMM / Viterbi'],
       metrics: [
         { label: 'ALGORITHM', value: 'HMM / Viterbi' },
@@ -211,9 +207,9 @@
       problem:
         'Urban GPS recordings frequently drift away from real streets, breaking downstream route replay and corridor analytics unless decoded back onto road topology.',
       implementation:
-        'Co-built in a fast-paced hackathon-style collaboration spanning FastAPI route-matching services, React/Vite evaluator UI, deployment across two laptops, end-to-end integration, and technical documentation.',
+        'Built collaboratively as a hackathon-style group project spanning a FastAPI backend, machine-learning HMM/Viterbi map matching, a React/Vite evaluator UI, cross-laptop deployment, and technical docs.',
       status:
-        'End-to-end HMM/Viterbi map-matching pipeline and interactive evaluator demonstrated successfully.',
+        'End-to-end HMM/Viterbi map-matching pipeline and interactive evaluator UI completed on GitHub.',
       liveUrl: null,
       githubUrl: 'https://github.com/Hemaksh-b/PATHSNAP_TEAM2'
     },
@@ -223,13 +219,12 @@
       shortName: 'Student Records',
       title: 'Student Record System',
       role: 'Group Project',
-      duration: 'Systems & Software Engineering',
+      duration: 'C / C++ · SRS & SADS',
       domain: 'Systems & DBMS',
-      attribution: '05 · Group Project · C/C++ + SRS/SADS Docs',
+      layout: 'exploded-vertical',
+      attribution: '05 / 07 · Group Project · C/C++ + SRS/SADS',
       summary:
-        'Structured C/C++ student record management application combining role-based authentication and CLI CRUD operations with formal SRS & SADS docs.',
-      outcomeLine:
-        'Delivered admin auth, role-based menus, record create/view/search workflows & full SRS/SADS specs.',
+        'Group C/C++ academic record management application pairing admin authentication and CLI record workflows with formal SRS & SADS docs.',
       tech: ['C', 'C++', 'File Persistence', 'SRS', 'SADS Architecture'],
       metrics: [
         { label: 'LANGUAGE', value: 'C / C++' },
@@ -237,11 +232,11 @@
         { label: 'SPECS', value: 'SRS & SADS' }
       ],
       problem:
-        'Building dependable low-level record tooling requires validated C/C++ file handling, role-gated commands, and rigorous software requirements and architecture specifications.',
+        'Managing structured student records reliably at the systems level requires input validation, role-gated access control, and formal software engineering specifications.',
       implementation:
-        'Contributed admin authentication, role-based menu flow, student record create/view/search workflows in C/C++, and formal SRS & SADS engineering documents covering system overview, UX, open issues, and appendices.',
+        'Group software engineering project implementing admin authentication, role-based CLI menu routing, and student record create/view/search workflows in C/C++, paired with structured SRS and SADS documentation.',
       status:
-        'Complete C/C++ implementation and engineering specification repository published on GitHub.',
+        'Complete C/C++ source code and engineering documentation hosted on GitHub.',
       liveUrl: null,
       githubUrl: 'https://github.com/Himani-PES2UG24CS194/Software-engineering-'
     },
@@ -251,13 +246,12 @@
       shortName: 'CampusTrade',
       title: 'CampusTrade',
       role: 'Two-Person Collaborative Project',
-      duration: 'Polyglot DBMS Full-Stack',
+      duration: 'Next.js · PostgreSQL · MongoDB',
       domain: 'Systems & DBMS',
-      attribution: '06 · Two-Person Collaborative Project · Polyglot DBMS',
+      layout: 'split-strata',
+      attribution: '06 / 07 · Two-Person Collaborative Project · Polyglot DBMS',
       summary:
-        'Full-stack campus marketplace jointly built with a teammate, pairing PostgreSQL relational integrity with MongoDB flexible item schemas.',
-      outcomeLine:
-        'Co-engineered Next.js + React + TypeScript storefront with dual PostgreSQL & MongoDB persistence.',
+        'Full-stack campus marketplace co-developed with a teammate, uniting PostgreSQL relational integrity with MongoDB flexible item schemas.',
       tech: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'MongoDB'],
       metrics: [
         { label: 'APP TIER', value: 'Next.js · TS' },
@@ -269,7 +263,7 @@
       implementation:
         'Jointly designed and built by a two-person team using Next.js, React, and TypeScript, routing transactional relational entities to PostgreSQL and flexible listing metadata and reviews to MongoDB.',
       status:
-        'Collaborative two-person polyglot marketplace source code and schemas live on GitHub.',
+        'Collaborative two-person polyglot marketplace source code and schemas hosted on GitHub.',
       liveUrl: null,
       githubUrl: 'https://github.com/Progamer24/CampusTrade-DBMS-Project'
     },
@@ -281,11 +275,10 @@
       role: 'Team Research · NCQTAM-2026',
       duration: 'Experimental Materials Research',
       domain: 'Research & ML',
-      attribution: '07 · Team Research · Presented at NCQTAM-2026',
+      layout: 'specimen-zen',
+      attribution: '07 / 07 · Team Research · Presented at NCQTAM-2026',
       summary:
-        'Green-synthesized Ag/PPy–TiO₂ nanocomposites (2–10 wt% loading with Tulsi extract) demonstrating reversible 13–97% RH sensing and S-band EMI shielding.',
-      outcomeLine:
-        '~18 nm Anatase TiO₂ verified via XRD/SEM/EDS/FTIR · Presented at NCQTAM-2026, REVA University.',
+        'Green-synthesized Ag/PPy–TiO₂ nanocomposites (2–10 wt% loading via Tulsi extract) demonstrating 13–97% RH sensing and S-band EMI shielding.',
       tech: ['TiO₂ (~18 nm)', 'Ag/PPy Matrix', 'Tulsi Green Route', 'XRD · SEM · EDS · FTIR', 'EMI S-Band'],
       metrics: [
         { label: 'CRYSTALLITE', value: '~18 nm Anatase' },
@@ -304,13 +297,14 @@
   ];
 
   /* ========================================================================
-     3. EXHIBITION STATE, DOCK SWITCHING & SLIDE-OVER DRAWER
+     3. EXHIBITION STATE, TOP NUMBERED INDEX & SLIDE-OVER DRAWER
      ======================================================================== */
   let activeIndex = 0;
   let activeModalFilter = 'All';
 
   const stageEl = document.getElementById('lab-specimen-stage');
-  const dockListEl = document.getElementById('lab-projects-list');
+  const navListEl = document.getElementById('lab-projects-list');
+  const activeLabelEl = document.getElementById('exhibit-active-label');
   const prevBtn = document.getElementById('btn-prev-project');
   const nextBtn = document.getElementById('btn-next-project');
   const viewAllBtn = document.getElementById('btn-view-all-projects');
@@ -318,9 +312,6 @@
   const attrEl = document.getElementById('featured-attribution-badge');
   const titleEl = document.getElementById('featured-title');
   const summaryEl = document.getElementById('featured-summary');
-  const outcomeEl = document.getElementById('featured-outcome');
-  const metricsEl = document.getElementById('featured-metrics-grid');
-  const techEl = document.getElementById('featured-tech-stack');
   const actionsEl = document.getElementById('featured-actions-container');
 
   function escapeHtml(str) {
@@ -331,59 +322,38 @@
       .replace(/"/g, '&quot;');
   }
 
-  function renderDock() {
-    if (!dockListEl) return;
-    dockListEl.innerHTML = '';
+  function renderTopIndex() {
+    if (!navListEl) return;
+    navListEl.innerHTML = '';
     projectsData.forEach((proj, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'exhibition-dock-btn' + (idx === activeIndex ? ' active' : '');
+      btn.className = 'exhibit-num-btn' + (idx === activeIndex ? ' active' : '');
       btn.dataset.projectId = proj.id;
       btn.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
       btn.setAttribute('aria-label', `Select project ${proj.number}: ${proj.title}`);
-      btn.innerHTML = `
-        <span class="dock-num">${escapeHtml(proj.number)}</span>
-        <span class="dock-label">${escapeHtml(proj.shortName)}</span>
-      `;
+      btn.setAttribute('title', `${proj.number} · ${proj.shortName}`);
+      btn.textContent = proj.number;
       btn.addEventListener('click', () => setActiveProject(idx));
-      dockListEl.appendChild(btn);
+      navListEl.appendChild(btn);
     });
   }
 
   function updateEditorialOverlay(project) {
+    if (activeLabelEl) {
+      activeLabelEl.textContent = `${project.number} / 07 · ${project.shortName}`;
+    }
     if (attrEl) attrEl.textContent = project.attribution;
     if (titleEl) titleEl.textContent = project.title;
     if (summaryEl) summaryEl.textContent = project.summary;
-    if (outcomeEl) outcomeEl.textContent = project.outcomeLine;
-
-    if (metricsEl) {
-      metricsEl.innerHTML = project.metrics
-        .map(
-          (m) => `
-          <div class="exhibit-metric-chip">
-            <span class="exhibit-metric-label">${escapeHtml(m.label)}</span>
-            <strong class="exhibit-metric-value">${escapeHtml(m.value)}</strong>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    if (techEl) {
-      techEl.innerHTML = project.tech
-        .map((t) => `<span class="tech-tag">${escapeHtml(t)}</span>`)
-        .join('');
-    }
 
     if (actionsEl) {
-      let html = '';
-      if (project.liveUrl) {
-        html += `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-exhibit-link">VISIT LIVE SITE ↗</a>`;
-      }
+      let html = `<button type="button" class="btn-exhibit-details" id="btn-explore-details">Explore Details →</button>`;
       if (project.githubUrl) {
-        html += `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-exhibit-link">GITHUB REPO ↗</a>`;
+        html += `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-exhibit-textlink">GitHub Repo ↗</a>`;
+      } else if (project.liveUrl && project.id !== 'pictournic') {
+        html += `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-exhibit-textlink">Visit Site ↗</a>`;
       }
-      html += `<button type="button" class="btn-exhibit-details" id="btn-explore-details">EXPLORE DETAILS →</button>`;
       actionsEl.innerHTML = html;
 
       const detailsBtn = document.getElementById('btn-explore-details');
@@ -394,20 +364,25 @@
   }
 
   function setActiveProject(indexOrId, opts) {
-    let nextIdx = typeof indexOrId === 'number'
-      ? indexOrId
-      : projectsData.findIndex((p) => p.id === indexOrId);
+    let nextIdx =
+      typeof indexOrId === 'number'
+        ? indexOrId
+        : projectsData.findIndex((p) => p.id === indexOrId);
 
     if (nextIdx < 0 || nextIdx >= projectsData.length) nextIdx = 0;
     activeIndex = nextIdx;
 
     const project = projectsData[activeIndex];
-    const shell = document.getElementById('exhibition-shell');
-    if (shell) shell.dataset.activeProject = project.id;
     const actSection = document.getElementById('act-03');
     if (actSection) actSection.dataset.projectTheme = project.id;
 
-    renderDock();
+    const shell = document.getElementById('exhibition-shell');
+    if (shell) {
+      shell.dataset.activeProject = project.id;
+      shell.dataset.layout = project.layout;
+    }
+
+    renderTopIndex();
     updateEditorialOverlay(project);
 
     if (window.LabVisuals && stageEl) {
@@ -415,7 +390,7 @@
     }
 
     if (opts && opts.focusDock) {
-      const activeBtn = dockListEl && dockListEl.querySelector('.exhibition-dock-btn.active');
+      const activeBtn = navListEl && navListEl.querySelector('.exhibit-num-btn.active');
       if (activeBtn) activeBtn.focus();
     }
   }
@@ -434,6 +409,7 @@
     const badge = document.getElementById('modal-project-badge');
     const title = document.getElementById('modal-project-title');
     const role = document.getElementById('modal-project-role');
+    const metricsWrap = document.getElementById('modal-metrics-row');
     const problem = document.getElementById('modal-problem');
     const impl = document.getElementById('modal-implementation');
     const outcome = document.getElementById('modal-outcome');
@@ -444,6 +420,20 @@
     if (badge) badge.textContent = `${project.number} · ${project.domain.toUpperCase()}`;
     if (title) title.textContent = project.title;
     if (role) role.textContent = `${project.role} · ${project.duration}`;
+
+    if (metricsWrap) {
+      metricsWrap.innerHTML = project.metrics
+        .map(
+          (m) => `
+          <div class="drawer-metric-chip">
+            <span>${escapeHtml(m.label)}</span>
+            <strong>${escapeHtml(m.value)}</strong>
+          </div>
+        `
+        )
+        .join('');
+    }
+
     if (problem) problem.textContent = project.problem;
     if (impl) impl.textContent = project.implementation;
     if (outcome) outcome.textContent = project.status;
@@ -625,31 +615,39 @@
   if (stageEl) {
     let touchStartX = null;
     let touchStartY = null;
-    stageEl.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }
-    }, { passive: true });
-
-    stageEl.addEventListener('touchend', (e) => {
-      if (touchStartX === null || !e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      touchStartX = null;
-      touchStartY = null;
-      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-        if (dx < 0) {
-          setActiveProject((activeIndex + 1) % projectsData.length);
-        } else {
-          setActiveProject((activeIndex - 1 + projectsData.length) % projectsData.length);
+    stageEl.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
         }
-      }
-    }, { passive: true });
+      },
+      { passive: true }
+    );
+
+    stageEl.addEventListener(
+      'touchend',
+      (e) => {
+        if (touchStartX === null || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          if (dx < 0) {
+            setActiveProject((activeIndex + 1) % projectsData.length);
+          } else {
+            setActiveProject((activeIndex - 1 + projectsData.length) % projectsData.length);
+          }
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Mount initial Exhibition stage (01 Pictournic) on load
-  if (stageEl && dockListEl) {
+  if (stageEl && navListEl) {
     setActiveProject(0);
   }
 })();

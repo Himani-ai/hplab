@@ -1255,20 +1255,20 @@ body {
 }
 
 /* ==========================================================================
-   03 — WORK EXHIBITION (Spacious 3D Interactive Project Worlds)
+   03 — WORK EXHIBITION (Design Iteration 2: Distinct Spatial Worlds)
    ========================================================================== */
 .act-lab {
   --lab-accent: #38bdf8;
   --lab-accent-2: #f472b6;
   --lab-accent-rgb: 56, 189, 248;
   position: relative;
-  padding: calc(var(--nav-height) + 1.25rem) clamp(1.25rem, 3.5vw, 3.5rem) 2.5rem;
+  padding: calc(var(--nav-height) + 1.15rem) clamp(1.25rem, 4vw, 4rem) 2rem;
   min-height: 100vh;
-  background: radial-gradient(circle at 72% 30%, rgba(var(--lab-accent-rgb), 0.08) 0%, #060913 58%, #04060d 100%);
+  background: radial-gradient(circle at 68% 36%, rgba(var(--lab-accent-rgb), 0.06) 0%, #050811 58%, #03050c 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 0.9rem;
 }
 
 .act-lab[data-project-theme="pictournic"] {
@@ -1313,70 +1313,121 @@ body {
   --lab-accent-rgb: 34, 211, 238;
 }
 
-.exhibition-top-bar {
+/* Unobtrusive Single Top Index Strip (Strictly Above 3D Canvas) */
+.exhibition-nav-strip {
   width: 100%;
-  max-width: 1380px;
+  max-width: 1420px;
   margin: 0 auto;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.exhibition-heading {
+.exhibit-nav-left {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.exhibit-active-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+}
+
+.exhibit-index-bar {
+  display: flex;
+  align-items: center;
   gap: 0.35rem;
 }
 
-.lab-headline {
-  font-family: var(--font-editorial);
-  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
-  font-weight: 500;
-  line-height: 1.05;
-  color: #f8fafc;
-  margin: 0;
+.exhibit-num-list {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
 }
 
-.btn-exhibit-index {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.62rem 1.15rem;
-  border-radius: 999px;
-  border: 1px solid rgba(var(--lab-accent-rgb), 0.35);
-  background: rgba(10, 15, 29, 0.78);
-  color: #e2e8f0;
+.exhibit-num-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: #64748b;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
+  padding: 0.38rem 0.5rem;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease;
 }
 
-.btn-exhibit-index:hover {
-  transform: translateY(-2px);
-  border-color: var(--lab-accent);
-  background: rgba(var(--lab-accent-rgb), 0.14);
+.exhibit-num-btn::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.12rem;
+  height: 1.5px;
+  background: var(--lab-accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+.exhibit-num-btn:hover {
+  color: #e2e8f0;
+}
+
+.exhibit-num-btn.active {
   color: #ffffff;
 }
 
-/* Main Spacious Exhibition Canvas Container */
+.exhibit-num-btn.active::after {
+  transform: scaleX(1);
+}
+
+.index-step-btn,
+.btn-exhibit-index {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.36rem 0.52rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.index-step-btn:hover,
+.btn-exhibit-index:hover {
+  color: var(--lab-accent);
+}
+
+.index-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 0 0.25rem;
+}
+
+/* Borderless Spatial Exhibition Stage */
 .exhibition-shell {
   position: relative;
   width: 100%;
-  max-width: 1380px;
+  max-width: 1420px;
   margin: 0 auto;
-  min-height: clamp(540px, 72vh, 720px);
-  border-radius: 24px;
+  min-height: clamp(600px, 78vh, 800px);
+  border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(var(--lab-accent-rgb), 0.22);
-  background: radial-gradient(circle at 70% 42%, rgba(var(--lab-accent-rgb), 0.12) 0%, rgba(9, 13, 25, 0.96) 56%, #050811 100%);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+  background: radial-gradient(circle at 64% 46%, rgba(var(--lab-accent-rgb), 0.10) 0%, rgba(7, 10, 20, 0.72) 56%, rgba(3, 5, 11, 0.94) 100%);
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 
 .lab-specimen-stage {
@@ -1391,144 +1442,133 @@ body {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background:
-    linear-gradient(96deg, rgba(5, 8, 17, 0.93) 0%, rgba(5, 8, 17, 0.76) 34%, rgba(5, 8, 17, 0.20) 62%, rgba(5, 8, 17, 0.04) 100%),
-    linear-gradient(to top, rgba(5, 8, 17, 0.85) 0%, rgba(5, 8, 17, 0) 24%);
+  transition: background 0.4s ease;
 }
 
-/* Floating Left Editorial Overlay */
+/* De-cluttered Editorial Overlay + Per-Project Distinct Spatial Compositions */
 .exhibition-editorial {
   position: relative;
-  z-index: 3;
-  max-width: 470px;
-  padding: 2.35rem 2rem 6.25rem 2.6rem;
+  z-index: 4;
+  max-width: 440px;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.7rem;
+  pointer-events: auto;
 }
 
-.exhibit-attr-pill {
-  align-self: flex-start;
+/* 01 Pictournic — Top-Left Editorial over Dark Space + Centered/Right Globe */
+.exhibition-shell[data-layout="orbital-center"] {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.exhibition-shell[data-layout="orbital-center"] .exhibition-scrim {
+  background: radial-gradient(ellipse at 16% 18%, rgba(4, 6, 14, 0.88) 0%, rgba(4, 6, 14, 0.42) 38%, rgba(4, 6, 14, 0) 70%);
+}
+
+.exhibition-shell[data-layout="orbital-center"] .exhibition-editorial {
+  padding: 2.35rem 2rem 1rem 2.5rem;
+}
+
+/* 02 RuView — Bottom-Left Editorial + Expansive Upper 3D Wavefield */
+.exhibition-shell[data-layout="horizon-wide"] {
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.exhibition-shell[data-layout="horizon-wide"] .exhibition-scrim {
+  background:
+    linear-gradient(to top, rgba(4, 6, 14, 0.92) 0%, rgba(4, 6, 14, 0.45) 32%, rgba(4, 6, 14, 0) 64%),
+    linear-gradient(to right, rgba(4, 6, 14, 0.68) 0%, rgba(4, 6, 14, 0) 48%);
+}
+
+.exhibition-shell[data-layout="horizon-wide"] .exhibition-editorial {
+  padding: 1.5rem 2rem 2.35rem 2.5rem;
+}
+
+/* Distinct Alignment Hooks for Projects 03–07 */
+.exhibition-shell[data-layout="workbench-asymmetric"],
+.exhibition-shell[data-layout="exploded-vertical"],
+.exhibition-shell[data-layout="specimen-zen"] {
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.exhibition-shell[data-layout="topographic-right"] {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.exhibition-shell[data-layout="split-strata"] {
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.exhibition-shell[data-layout="workbench-asymmetric"] .exhibition-scrim,
+.exhibition-shell[data-layout="topographic-right"] .exhibition-scrim,
+.exhibition-shell[data-layout="exploded-vertical"] .exhibition-scrim,
+.exhibition-shell[data-layout="split-strata"] .exhibition-scrim,
+.exhibition-shell[data-layout="specimen-zen"] .exhibition-scrim {
+  background: linear-gradient(96deg, rgba(4, 6, 14, 0.88) 0%, rgba(4, 6, 14, 0.56) 34%, rgba(4, 6, 14, 0) 64%);
+}
+
+.exhibition-shell[data-layout="workbench-asymmetric"] .exhibition-editorial,
+.exhibition-shell[data-layout="topographic-right"] .exhibition-editorial,
+.exhibition-shell[data-layout="exploded-vertical"] .exhibition-editorial,
+.exhibition-shell[data-layout="split-strata"] .exhibition-editorial,
+.exhibition-shell[data-layout="specimen-zen"] .exhibition-editorial {
+  padding: 2.35rem 2rem 2.35rem 2.5rem;
+}
+
+.exhibit-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--lab-accent);
-  background: rgba(var(--lab-accent-rgb), 0.12);
-  border: 1px solid rgba(var(--lab-accent-rgb), 0.3);
-  padding: 0.34rem 0.78rem;
-  border-radius: 999px;
 }
 
 .exhibit-title {
   font-family: var(--font-editorial);
-  font-size: clamp(1.9rem, 2.8vw, 2.55rem);
-  font-weight: 600;
-  line-height: 1.08;
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.02;
   color: #ffffff;
   margin: 0;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
 }
 
 .exhibit-summary {
   font-size: 0.96rem;
-  line-height: 1.55;
+  line-height: 1.56;
   color: #dbe4f0;
+  max-width: 400px;
   margin: 0;
-}
-
-.exhibit-outcome {
-  font-size: 0.84rem;
-  line-height: 1.48;
-  color: #9fb0c7;
-  margin: 0;
-  padding-left: 0.75rem;
-  border-left: 2px solid rgba(var(--lab-accent-rgb), 0.55);
-}
-
-.exhibit-metrics-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-top: 0.15rem;
-}
-
-.exhibit-metric-chip {
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 10px;
-  padding: 0.5rem 0.65rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.exhibit-metric-label {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  color: #94a3b8;
-}
-
-.exhibit-metric-value {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #f8fafc;
-}
-
-.exhibit-tech-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.42rem;
-}
-
-.tech-tag {
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  color: #cbd5e1;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 0.24rem 0.56rem;
-  border-radius: 6px;
 }
 
 .exhibit-actions-row {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 0.35rem;
+  gap: 1.1rem;
+  margin-top: 0.45rem;
 }
 
-.btn-exhibit-link,
 .btn-exhibit-details {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.64rem 1.1rem;
+  padding: 0.68rem 1.25rem;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-}
-
-.btn-exhibit-link {
-  background: rgba(var(--lab-accent-rgb), 0.16);
-  border: 1px solid var(--lab-accent);
-  color: #ffffff;
-}
-
-.btn-exhibit-link:hover {
-  transform: translateY(-2px);
-  background: rgba(var(--lab-accent-rgb), 0.28);
-}
-
-.btn-exhibit-details {
   background: #f8fafc;
   border: 1px solid #f8fafc;
-  color: #060913;
+  color: #050811;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-exhibit-details:hover {
@@ -1537,92 +1577,42 @@ body {
   border-color: var(--lab-accent);
 }
 
-/* Compact Floating Bottom Exhibition Dock */
-.exhibition-dock {
-  position: absolute;
-  left: 50%;
-  bottom: 1.15rem;
-  transform: translateX(-50%);
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  width: max-content;
-  max-width: calc(100% - 2.4rem);
-  padding: 0.42rem;
-  border-radius: 999px;
-  background: rgba(8, 12, 24, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-}
-
-.dock-step-btn {
-  flex: 0 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: #cbd5e1;
+.btn-exhibit-textlink {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  padding: 0.44rem 0.62rem;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--lab-accent-rgb), 0.45);
+  padding-bottom: 0.12rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.dock-step-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+.btn-exhibit-textlink:hover {
   color: #ffffff;
+  border-color: var(--lab-accent);
 }
 
-.exhibition-dock-list {
-  display: flex;
-  align-items: center;
-  gap: 0.2rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.exhibition-dock-list::-webkit-scrollbar {
-  display: none;
-}
-
-.exhibition-dock-btn {
+.btn-exhibit-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.42rem 0.52rem;
+  gap: 0.45rem;
+  padding: 0.62rem 1.05rem;
   border-radius: 999px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #94a3b8;
-  font-size: 0.71rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.exhibition-dock-btn .dock-num {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  opacity: 0.75;
-}
-
-.exhibition-dock-btn:hover {
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.exhibition-dock-btn.active {
-  background: rgba(var(--lab-accent-rgb), 0.18);
-  border-color: rgba(var(--lab-accent-rgb), 0.55);
+  background: rgba(var(--lab-accent-rgb), 0.14);
+  border: 1px solid rgba(var(--lab-accent-rgb), 0.55);
   color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.exhibition-dock-btn.active .dock-num {
-  color: var(--lab-accent);
-  opacity: 1;
+.btn-exhibit-link:hover {
+  transform: translateY(-2px);
+  background: rgba(var(--lab-accent-rgb), 0.25);
 }
 
 /* ==========================================================================
@@ -1655,23 +1645,214 @@ body {
   height: 100%;
 }
 
-.exhibit-overlay-hud {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.24rem 0.56rem;
+  border-radius: 6px;
 }
 
-.exhibit-hud-controls {
+/* 01 — Pictournic Three.js Globe Controls & Integrated Live Portal Plate */
+.pictournic-ui-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pictournic-controls-cluster {
+  position: absolute;
+  left: 2.5rem;
+  bottom: 2.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 540px;
+  pointer-events: auto;
+}
+
+.pictournic-dest-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+.dest-chip-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.06em;
+  padding: 0.22rem 0;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.dest-chip-btn:hover {
+  color: #f8fafc;
+}
+
+.dest-chip-btn.is-active {
+  color: #ffffff;
+  border-bottom-color: #38bdf8;
+}
+
+.globe-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.globe-zoom-btn {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(7, 11, 22, 0.72);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.globe-zoom-btn.is-text {
+  font-size: 0.66rem;
+  padding: 0 0.75rem;
+}
+
+.globe-zoom-btn:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.globe-drag-caption {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #94a3b8;
+  margin-left: 0.35rem;
+}
+
+.pictournic-portal-plate {
+  position: absolute;
+  right: 2.25rem;
+  bottom: 2rem;
+  width: min(370px, 34vw);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+  border-radius: 14px;
+  background: rgba(7, 12, 24, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  text-decoration: none;
+  pointer-events: auto;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.pictournic-portal-plate:hover {
+  transform: translateY(-3px);
+  border-color: #38bdf8;
+}
+
+.portal-plate-thumb {
+  flex: 0 0 108px;
+  height: 70px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.portal-plate-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portal-plate-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.portal-plate-top {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #38bdf8;
+}
+
+.portal-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+}
+
+.portal-ext-arrow {
+  margin-left: auto;
+  color: #cbd5e1;
+}
+
+.portal-plate-meta strong {
+  font-size: 0.86rem;
+  color: #ffffff;
+}
+
+.portal-plate-meta p {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* 02 — RuView Spatial Wavefield UI Layer */
+.ruview-ui-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ruview-top-bar {
   position: absolute;
   top: 1.5rem;
-  right: 1.75rem;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+.ruview-illustrative-note {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.ruview-mode-switch,
+.exhibit-hud-controls {
   display: inline-flex;
-  gap: 0.35rem;
-  padding: 0.28rem;
+  gap: 0.25rem;
+  padding: 0.24rem;
   border-radius: 999px;
-  background: rgba(8, 12, 24, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(7, 11, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   pointer-events: auto;
 }
 
@@ -1680,171 +1861,92 @@ body {
   background: transparent;
   color: #94a3b8;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 0.42rem 0.82rem;
+  font-size: 0.69rem;
+  padding: 0.38rem 0.78rem;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .stage-toggle-btn.is-active {
-  background: rgba(var(--lab-accent-rgb), 0.24);
+  background: rgba(var(--lab-accent-rgb), 0.22);
   color: #ffffff;
 }
 
-.exhibit-hint-bar {
-  position: absolute;
-  top: 1.6rem;
-  right: 1.75rem;
-  pointer-events: none;
-}
-
-.exhibit-overlay-hud .exhibit-hint-bar {
-  top: auto;
-  bottom: 5.5rem;
-  right: 1.75rem;
-}
-
-.exhibit-hint-chip {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  letter-spacing: 0.06em;
-  color: #cbd5e1;
-  background: rgba(7, 11, 22, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0.34rem 0.72rem;
-  border-radius: 999px;
-}
-
-/* 01 Pictournic Floating Glass Portal */
-.pictournic-glass-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.pictournic-portal-card {
-  position: absolute;
-  right: clamp(1.5rem, 5vw, 4.5rem);
-  top: 50%;
-  transform: perspective(1200px) translateY(-50%);
-  width: min(375px, 38vw);
-  border-radius: 16px;
-  background: rgba(11, 16, 31, 0.82);
-  border: 1px solid rgba(56, 189, 248, 0.34);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(12px);
-  overflow: hidden;
-  transition: transform 0.25s ease-out;
-  pointer-events: auto;
-}
-
-.pictournic-portal-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.55rem 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-}
-
-.portal-pill-live {
-  color: #38bdf8;
-}
-
-.portal-url-label {
-  color: #94a3b8;
-}
-
-.pictournic-shot-wrap {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.pictournic-shot-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.pictournic-shot-tint {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(6, 10, 20, 0.45), transparent);
-}
-
-.pictournic-portal-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0.55rem 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: #cbd5e1;
-}
-
-/* 02 RuView Pipeline Overlay */
-.ruview-pipeline-overlay[hidden],
+.ruview-inspector-dock[hidden],
 .tio2-synthesis-strip[hidden] {
   display: none !important;
 }
 
-.ruview-pipeline-overlay {
+.ruview-inspector-dock {
   position: absolute;
-  right: clamp(1.5rem, 4vw, 3.5rem);
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(560px, 50vw);
+  right: 2rem;
+  bottom: 2.15rem;
+  width: min(440px, 42vw);
+  background: rgba(6, 11, 22, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  border-radius: 14px;
+  padding: 0.9rem 1.05rem;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.55rem;
   pointer-events: auto;
 }
 
-.pipe-3d-node {
-  background: rgba(11, 17, 32, 0.88);
-  border: 1px solid rgba(34, 211, 238, 0.25);
-  border-radius: 14px;
-  padding: 0.9rem 1.1rem;
+.ruview-node-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
-.pipe-3d-node.is-accent {
-  border-color: rgba(167, 139, 250, 0.45);
-  background: rgba(19, 17, 39, 0.88);
+.node-tab-btn {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
-.pipe-tag {
+.node-tab-btn.is-active {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.14);
+  color: #ffffff;
+}
+
+.ruview-readout-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   letter-spacing: 0.1em;
   color: #22d3ee;
   margin-bottom: 0.2rem;
 }
 
-.pipe-3d-node strong {
-  display: block;
-  color: #ffffff;
-  font-size: 0.95rem;
-  margin-bottom: 0.2rem;
-}
-
-.pipe-3d-node p {
+.ruview-readout p {
   font-size: 0.8rem;
-  color: #94a3b8;
+  line-height: 1.48;
+  color: #cbd5e1;
   margin: 0;
 }
 
-.pipe-3d-link {
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: #67e8f9;
+/* Shared Overlay Controls for 03–07 */
+.exhibit-overlay-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.exhibit-overlay-hud .exhibit-hud-controls {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
 }
 
 /* 03 AeroFresh Spatial Hardware Constellation */
@@ -2209,6 +2311,35 @@ body {
 .tio2-stat-tile strong {
   font-size: 0.9rem;
   color: #ffffff;
+}
+
+/* Slide-Over Drawer Metrics Row */
+.drawer-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.drawer-metric-chip {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.drawer-metric-chip span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+}
+
+.drawer-metric-chip strong {
+  font-size: 0.8rem;
+  color: #f8fafc;
 }
 
 /* ==========================================================================
@@ -3588,20 +3719,26 @@ body {
     gap: 0.9rem;
   }
   
-  .lab-headline,
   .signal-line-1,
   .signal-line-2 {
     white-space: normal;
   }
 
+  .exhibition-nav-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
   .exhibition-shell {
     min-height: auto;
-    justify-content: flex-start;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
   }
 
   .lab-specimen-stage {
     position: relative;
-    height: 350px;
+    height: 390px;
   }
 
   .exhibition-scrim {
@@ -3610,22 +3747,36 @@ body {
 
   .exhibition-editorial {
     max-width: 100%;
-    padding: 1.45rem 1.5rem 1.15rem;
+    padding: 1.35rem 1.5rem 1.65rem !important;
   }
 
-  .exhibition-dock {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    width: auto;
-    max-width: 100%;
-    margin: 0 1rem 1rem;
-    border-radius: 16px;
+  .pictournic-controls-cluster {
+    left: 1rem;
+    bottom: 0.9rem;
+    max-width: calc(100% - 230px);
   }
 
-  .pictournic-portal-card,
-  .ruview-pipeline-overlay,
+  .pictournic-portal-plate {
+    right: 1rem;
+    bottom: 0.9rem;
+    width: 215px;
+  }
+
+  .portal-plate-thumb {
+    display: none;
+  }
+
+  .ruview-top-bar {
+    top: 0.9rem;
+    right: 1rem;
+  }
+
+  .ruview-inspector-dock {
+    right: 1rem;
+    bottom: 0.9rem;
+    width: min(400px, calc(100% - 2rem));
+  }
+
   .aerofresh-spatial-stage,
   .aero-inspector-card,
   .srs-3d-deck,
@@ -3836,24 +3987,62 @@ body {
   }
   
   .act-lab {
-    padding: calc(var(--nav-height) + 0.9rem) 0.85rem 2rem;
+    padding: calc(var(--nav-height) + 0.85rem) 0.85rem 2rem;
   }
 
   .lab-specimen-stage {
-    height: 290px;
+    height: 350px;
   }
 
-  .exhibit-metrics-row,
+  .exhibit-index-bar {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .pictournic-controls-cluster {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: none;
+  }
+
+  .pictournic-portal-plate {
+    top: 0.75rem;
+    right: 0.75rem;
+    bottom: auto;
+    width: 210px;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .globe-drag-caption {
+    display: none;
+  }
+
+  .ruview-top-bar {
+    top: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    gap: 0.35rem;
+  }
+
+  .ruview-illustrative-note {
+    font-size: 0.6rem;
+    text-align: right;
+  }
+
+  .ruview-inspector-dock {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+  }
+
+  .drawer-metrics-row,
   .campus-vault-row,
   .archive-projects-grid,
   .tio2-synthesis-strip {
     grid-template-columns: 1fr;
-  }
-
-  .pictournic-portal-card {
-    position: relative;
-    top: 50%;
-    width: min(300px, calc(100% - 1.5rem));
   }
 
   .aerofresh-spatial-stage {
@@ -3865,17 +4054,12 @@ body {
     padding: 0.45rem 0.58rem;
   }
 
-  .exhibit-hint-bar {
-    display: none;
-  }
-
-  .exhibit-hud-controls {
+  .exhibit-overlay-hud .exhibit-hud-controls {
     top: 0.75rem;
     right: 0.75rem;
     z-index: 4;
   }
 
-  .ruview-pipeline-overlay,
   .tio2-synthesis-strip {
     top: 3.35rem;
     bottom: 0.75rem;
@@ -3888,14 +4072,9 @@ body {
   }
 
   .exhibition-editorial {
-    padding: 1.15rem 1.1rem 1rem;
+    padding: 1.1rem 1rem 1.25rem !important;
   }
 
-  .exhibit-actions-row {
-    flex-direction: column;
-  }
-
-  .btn-exhibit-link,
   .btn-exhibit-details {
     justify-content: center;
     width: 100%;
@@ -3986,9 +4165,13 @@ body {
 .availability-pill:focus-visible,
 .btn-exhibit-index:focus-visible,
 .btn-exhibit-link:focus-visible,
+.btn-exhibit-textlink:focus-visible,
 .btn-exhibit-details:focus-visible,
-.dock-step-btn:focus-visible,
-.exhibition-dock-btn:focus-visible,
+.index-step-btn:focus-visible,
+.exhibit-num-btn:focus-visible,
+.dest-chip-btn:focus-visible,
+.globe-zoom-btn:focus-visible,
+.node-tab-btn:focus-visible,
 .stage-toggle-btn:focus-visible,
 .aero-hub-core:focus-visible,
 .aero-sat-node:focus-visible,

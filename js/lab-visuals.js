@@ -1,26 +1,27 @@
 /* ==========================================================================
    HIMANI PRABHU PORTFOLIO — SPATIAL 3D EXHIBITION ENGINE (ACT 03: WORK)
-   Distinct, factual 3D & interactive visual worlds for each of the 7 projects
+   Design Iteration 2 (Stage 1): Real Three.js 3D Environments for Pictournic & RuView
    ========================================================================== */
 
 (function () {
   'use strict';
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const SCRIPT_DIR =
+    document.currentScript && document.currentScript.src
+      ? new URL('.', document.currentScript.src).href
+      : new URL('./js/', window.location.href).href;
+  const LOCAL_THREE_URL = new URL('./vendor/three.module.min.js', SCRIPT_DIR).href;
+
   let threeModulePromise = null;
+  let activeUnmount = null;
 
   function loadThreeOnce() {
-    if (window.navigator.webdriver || prefersReducedMotion.matches || window.innerWidth <= 768) {
-      return Promise.resolve(null);
-    }
     if (!threeModulePromise) {
-      threeModulePromise = import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')
-        .catch(() => null);
+      threeModulePromise = import(LOCAL_THREE_URL).catch(() => null);
     }
     return threeModulePromise;
   }
-
-  let activeUnmount = null;
 
   function escapeHtml(str) {
     return String(str)
@@ -36,11 +37,15 @@
     let visible = true;
     const cleanups = [];
 
-    const io = typeof IntersectionObserver !== 'undefined'
-      ? new IntersectionObserver((entries) => {
-          visible = entries.some((e) => e.isIntersecting);
-        }, { threshold: 0.05 })
-      : null;
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              visible = entries.some((e) => e.isIntersecting);
+            },
+            { threshold: 0.04 }
+          )
+        : null;
 
     if (io && container) io.observe(container);
 
@@ -83,6 +88,29 @@
         }
       }
     };
+  }
+
+  function disposeThreeScene(scene, renderer) {
+    if (scene) {
+      scene.traverse((obj) => {
+        if (obj.geometry && typeof obj.geometry.dispose === 'function') {
+          obj.geometry.dispose();
+        }
+        const mats = Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : [];
+        mats.forEach((mat) => {
+          if (!mat) return;
+          ['map', 'bumpMap', 'roughnessMap', 'emissiveMap', 'alphaMap'].forEach((prop) => {
+            if (mat[prop] && typeof mat[prop].dispose === 'function') {
+              mat[prop].dispose();
+            }
+          });
+          if (typeof mat.dispose === 'function') mat.dispose();
+        });
+      });
+    }
+    if (renderer && typeof renderer.dispose === 'function') {
+      renderer.dispose();
+    }
   }
 
   function setupHiDpiCanvas(canvas, session, onResize) {
@@ -186,8 +214,8 @@
     const onMove = (e) => {
       if (window.innerWidth <= 768) return;
       const rect = stageEl.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) - 0.5;
-      const ny = ((e.clientY - rect.top) / Math.max(1, rect.height)) - 0.5;
+      const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
       targetEl.style.transform = `perspective(1200px) rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 8).toFixed(2)}deg)`;
     };
     const onLeave = () => {
@@ -223,390 +251,1116 @@
   }
 
   /* ========================================================================
-     01 — PICTOURNIC: Interactive 3D Rotating Earth Globe + Live Portal Stage
+     01 — PICTOURNIC: Interactive Three.js 3D Globe, Destination Markers & Zoom
      ======================================================================== */
+  function buildEarthTextures(THREE) {
+    const W = 1024;
+    const H = 512;
+
+    const diffCanvas = document.createElement('canvas');
+    diffCanvas.width = W;
+    diffCanvas.height = H;
+    const dCtx = diffCanvas.getContext('2d');
+
+    const bumpCanvas = document.createElement('canvas');
+    bumpCanvas.width = W;
+    bumpCanvas.height = H;
+    const bCtx = bumpCanvas.getContext('2d');
+
+    // Deep twilight ocean gradient
+    const oceanGrad = dCtx.createLinearGradient(0, 0, 0, H);
+    oceanGrad.addColorStop(0, '#071427');
+    oceanGrad.addColorStop(0.5, '#091b33');
+    oceanGrad.addColorStop(1, '#061121');
+    dCtx.fillStyle = oceanGrad;
+    dCtx.fillRect(0, 0, W, H);
+
+    bCtx.fillStyle = '#181818';
+    bCtx.fillRect(0, 0, W, H);
+
+    // Subtle equirectangular graticule lines
+    dCtx.strokeStyle = 'rgba(56, 189, 248, 0.11)';
+    dCtx.lineWidth = 1;
+    for (let lon = -150; lon <= 180; lon += 30) {
+      const x = ((lon + 180) / 360) * W;
+      dCtx.beginPath();
+      dCtx.moveTo(x, 0);
+      dCtx.lineTo(x, H);
+      dCtx.stroke();
+    }
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const y = ((90 - lat) / 180) * H;
+      dCtx.beginPath();
+      dCtx.moveTo(0, y);
+      dCtx.lineTo(W, y);
+      dCtx.stroke();
+    }
+
+    const lonLatToPx = (lon, lat) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
+
+    const continents = [
+      // North America
+      [[-166, 65], [-136, 70], [-95, 72], [-56, 52], [-66, 44], [-81, 25], [-96, 19], [-86, 11], [-105, 20], [-118, 32], [-125, 49], [-152, 60]],
+      // Greenland
+      [[-52, 60], [-42, 82], [-20, 81], [-22, 70], [-44, 60]],
+      // South America
+      [[-79, 10], [-62, 11], [-35, -6], [-40, -23], [-54, -36], [-68, -54], [-75, -45], [-81, -5]],
+      // Europe
+      [[-10, 37], [-9, 43], [-4, 49], [6, 54], [12, 63], [28, 71], [44, 68], [52, 55], [40, 44], [24, 38], [10, 44], [2, 41]],
+      // Africa
+      [[-17, 15], [-6, 36], [12, 37], [33, 31], [43, 12], [51, 11], [40, -10], [34, -26], [20, -35], [13, -18], [9, 4], [-8, 5]],
+      // Eurasia / Asia
+      [[42, 43], [52, 56], [70, 72], [115, 73], [168, 66], [162, 54], [142, 52], [131, 41], [122, 31], [108, 16], [103, 2], [96, 16], [89, 22], [79, 8], [72, 19], [66, 25], [56, 24], [48, 30], [35, 36]],
+      // Japan arc
+      [[130, 32], [137, 36], [142, 43], [145, 44], [140, 35]],
+      // Maritime Southeast Asia
+      [[96, 5], [105, -6], [118, -8], [117, 5], [104, 1]],
+      // Australia & NZ
+      [[114, -22], [131, -12], [142, -11], [153, -27], [147, -38], [132, -33], [115, -34]],
+      [[167, -46], [178, -37], [174, -41]]
+    ];
+
+    continents.forEach((poly) => {
+      dCtx.beginPath();
+      bCtx.beginPath();
+      poly.forEach(([lon, lat], idx) => {
+        const [x, y] = lonLatToPx(lon, lat);
+        if (idx === 0) {
+          dCtx.moveTo(x, y);
+          bCtx.moveTo(x, y);
+        } else {
+          dCtx.lineTo(x, y);
+          bCtx.lineTo(x, y);
+        }
+      });
+      dCtx.closePath();
+      bCtx.closePath();
+
+      dCtx.fillStyle = '#153252';
+      dCtx.fill();
+      dCtx.strokeStyle = 'rgba(56, 189, 248, 0.36)';
+      dCtx.lineWidth = 2;
+      dCtx.stroke();
+
+      bCtx.fillStyle = '#808080';
+      bCtx.fill();
+    });
+
+    // Subtle warm emphasis over India region
+    const indiaPoly = [[69, 23], [73, 33], [79, 34], [89, 27], [88, 22], [80, 14], [77, 8], [73, 18]];
+    dCtx.beginPath();
+    indiaPoly.forEach(([lon, lat], idx) => {
+      const [x, y] = lonLatToPx(lon, lat);
+      if (idx === 0) dCtx.moveTo(x, y);
+      else dCtx.lineTo(x, y);
+    });
+    dCtx.closePath();
+    dCtx.fillStyle = '#204b73';
+    dCtx.fill();
+    dCtx.strokeStyle = 'rgba(251, 113, 133, 0.55)';
+    dCtx.lineWidth = 2.4;
+    dCtx.stroke();
+
+    const mapTex = new THREE.CanvasTexture(diffCanvas);
+    mapTex.colorSpace = THREE.SRGBColorSpace;
+    mapTex.anisotropy = 4;
+
+    const bumpTex = new THREE.CanvasTexture(bumpCanvas);
+    return { mapTex, bumpTex };
+  }
+
   function mountPictournicVisual(container, project, session) {
+    const destinations = [
+      { id: 'india', label: 'India Hub', lat: 21.1, lon: 79.0, color: '#fb7185', note: 'Core India travel discovery & regional mapping.' },
+      { id: 'rajasthan', label: 'Rajasthan', lat: 26.9, lon: 73.8, color: '#38bdf8', note: 'Heritage circuit recommendations & desert trails.' },
+      { id: 'kerala', label: 'Kerala', lat: 10.2, lon: 76.5, color: '#22d3ee', note: 'Backwater stays & southern route exploration.' },
+      { id: 'himalayas', label: 'Himalayas', lat: 32.2, lon: 77.2, color: '#38bdf8', note: 'Alpine getaway itineraries & inquiry routing.' },
+      { id: 'tokyo', label: 'Tokyo', lat: 35.67, lon: 139.65, color: '#a78bfa', note: 'East Asia destination recommendations & visual cards.' },
+      { id: 'london', label: 'London', lat: 51.5, lon: -0.12, color: '#a78bfa', note: 'European cultural guide exploration.' },
+      { id: 'reykjavik', label: 'Reykjavik', lat: 64.14, lon: -21.94, color: '#38bdf8', note: 'Nordic ring-route inspiration & inquiry flow.' }
+    ];
+
     container.innerHTML = `
       <div class="exhibit-world exhibit-pictournic" data-world="pictournic">
-        <div class="exhibit-canvas-wrap">
-          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D destination globe for Pictournic"></canvas>
+        <div class="exhibit-canvas-wrap" id="pictournic-canvas-wrap">
+          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D Earth destination globe for Pictournic"></canvas>
         </div>
-        <div class="pictournic-glass-stage">
-          <div class="pictournic-portal-card" id="pictournic-tilt-card">
-            <div class="pictournic-portal-bar">
-              <span class="portal-pill-live">PRODUCTION · INTERNSHIP</span>
-              <span class="portal-url-label">pictournic.com</span>
+
+        <div class="pictournic-ui-layer">
+          <!-- Quiet Destination Marker Chips & Zoom Bar (Bottom Left) -->
+          <div class="pictournic-controls-cluster">
+            <div class="pictournic-dest-bar" role="group" aria-label="Destination markers on globe">
+              ${destinations
+                .map(
+                  (d, idx) => `
+                  <button type="button" class="dest-chip-btn ${idx === 0 ? 'is-active' : ''}" data-dest-id="${d.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+                    ${escapeHtml(d.label)}
+                  </button>
+                `
+                )
+                .join('')}
             </div>
-            <div class="pictournic-shot-wrap">
+
+            <div class="globe-zoom-controls" role="group" aria-label="Globe camera zoom controls">
+              <button type="button" class="globe-zoom-btn" id="globe-zoom-in" aria-label="Zoom in globe">+</button>
+              <button type="button" class="globe-zoom-btn" id="globe-zoom-out" aria-label="Zoom out globe">−</button>
+              <button type="button" class="globe-zoom-btn is-text" id="globe-zoom-reset" aria-label="Reset globe view">Reset</button>
+              <span class="globe-drag-caption">Drag to orbit · Ctrl + Scroll to zoom</span>
+            </div>
+          </div>
+
+          <!-- Integrated Bottom-Right Live Portal Plate -->
+          <a href="${escapeHtml(project.liveUrl || 'https://pictournic.com')}" target="_blank" rel="noopener noreferrer" class="pictournic-portal-plate" id="pictournic-portal-plate">
+            <div class="portal-plate-thumb">
               <img
                 src="${escapeHtml(project.screenshot || 'assets/pictournic-preview.jpg')}"
-                alt="Pictournic live travel and creative portal preview"
+                alt="Pictournic live travel portal interface"
                 loading="lazy"
               >
-              <div class="pictournic-shot-tint"></div>
             </div>
-            <div class="pictournic-portal-foot">
-              <span>Interactive India Map</span>
-              <span>Destination Globe</span>
-              <span>Live Inquiry Flow</span>
+            <div class="portal-plate-meta">
+              <div class="portal-plate-top">
+                <span class="portal-live-dot" aria-hidden="true"></span>
+                <span>pictournic.com</span>
+                <span class="portal-ext-arrow">↗</span>
+              </div>
+              <strong id="pictournic-active-dest">India Hub</strong>
+              <p id="pictournic-dest-note">${escapeHtml(destinations[0].note)}</p>
             </div>
-          </div>
-          <div class="exhibit-hint-bar">
-            <span class="exhibit-hint-chip">Drag globe to orbit · HTML · CSS · JS · MERN-related</span>
-          </div>
+          </a>
         </div>
       </div>
     `;
 
-    const wrap = container.querySelector('.exhibit-canvas-wrap');
-    const canvas = container.querySelector('.exhibit-3d-canvas');
-    const card = container.querySelector('#pictournic-tilt-card');
-    attachSpatialParallax(container, card, session);
+    const wrap = container.querySelector('#pictournic-canvas-wrap');
+    const destBtns = container.querySelectorAll('[data-dest-id]');
+    const activeDestTitle = container.querySelector('#pictournic-active-dest');
+    const activeDestNote = container.querySelector('#pictournic-dest-note');
+    const zoomInBtn = container.querySelector('#globe-zoom-in');
+    const zoomOutBtn = container.querySelector('#globe-zoom-out');
+    const zoomResetBtn = container.querySelector('#globe-zoom-reset');
 
-    const state = { rotX: 0.24, rotY: -1.15, px: 0, py: 0, dragging: false };
+    const RADIUS = 1.56;
 
-    const cities = [
-      { label: 'India Hub', lat: 20.6, lon: 78.9, color: '#fb7185', primary: true },
-      { label: 'Bengaluru', lat: 12.97, lon: 77.59, color: '#22d3ee', primary: true },
-      { label: 'Tokyo', lat: 35.67, lon: 139.65, color: '#a78bfa' },
-      { label: 'London', lat: 51.5, lon: -0.12, color: '#a78bfa' },
-      { label: 'Reykjavik', lat: 64.14, lon: -21.94, color: '#38bdf8' },
-      { label: 'Cape Town', lat: -33.92, lon: 18.42, color: '#a78bfa' },
-      { label: 'Sydney', lat: -33.86, lon: 151.2, color: '#22d3ee' }
-    ];
-
-    function latLonToVec(latDeg, lonDeg) {
-      const lat = (latDeg * Math.PI) / 180;
-      const lon = (lonDeg * Math.PI) / 180;
+    // Exact match to Three.js SphereGeometry equirectangular UV mapping
+    function sphereVec(latDeg, lonDeg, r) {
+      const phi = ((lonDeg + 180) / 180) * Math.PI;
+      const theta = ((90 - latDeg) / 180) * Math.PI;
       return {
-        x: Math.cos(lat) * Math.cos(lon),
-        y: -Math.sin(lat),
-        z: Math.cos(lat) * Math.sin(lon)
+        x: -r * Math.cos(phi) * Math.sin(theta),
+        y: r * Math.cos(theta),
+        z: r * Math.sin(phi) * Math.sin(theta)
       };
     }
 
-    const canvasCtrl = setupHiDpiCanvas(canvas, session);
+    function targetRotationFor(latDeg, lonDeg) {
+      const v = sphereVec(latDeg, lonDeg, 1);
+      return {
+        rotY: Math.atan2(-v.x, v.z),
+        rotX: Math.max(-0.78, Math.min(0.78, Math.asin(Math.max(-0.9, Math.min(0.9, v.y))) * 0.72))
+      };
+    }
 
-    function drawFrame(t) {
-      if (!canvasCtrl) return;
-      const { width, height, ctx } = canvasCtrl.getSize();
-      ctx.clearRect(0, 0, width, height);
+    const initialRot = targetRotationFor(destinations[0].lat, destinations[0].lon);
+    const camState = {
+      rotX: initialRot.rotX,
+      rotY: initialRot.rotY,
+      targetRotX: initialRot.rotX,
+      targetRotY: initialRot.rotY,
+      velX: 0,
+      velY: 0,
+      zoomDist: 5.15,
+      targetZoomDist: 5.15,
+      autoSpin: true,
+      dragging: false,
+      activeId: destinations[0].id
+    };
 
-      const cx = width > 780 ? width * 0.68 : width * 0.52;
-      const cy = height * 0.50;
-      const radius = Math.min(width, height) * (width > 780 ? 0.34 : 0.30);
+    function focusDestination(destId) {
+      const dest = destinations.find((d) => d.id === destId);
+      if (!dest) return;
+      camState.activeId = dest.id;
+      camState.autoSpin = false;
+      const trg = targetRotationFor(dest.lat, dest.lon);
+      // Shortest angular path on Y
+      let dy = (trg.rotY - camState.rotY) % (Math.PI * 2);
+      if (dy > Math.PI) dy -= Math.PI * 2;
+      if (dy < -Math.PI) dy += Math.PI * 2;
+      camState.targetRotY = camState.rotY + dy;
+      camState.targetRotX = trg.rotX;
+      camState.velX = 0;
+      camState.velY = 0;
 
-      // Subtle atmospheric aura
-      const aura = ctx.createRadialGradient(cx, cy, radius * 0.25, cx, cy, radius * 1.5);
-      aura.addColorStop(0, 'rgba(34, 211, 238, 0.14)');
-      aura.addColorStop(0.55, 'rgba(244, 114, 182, 0.08)');
-      aura.addColorStop(1, 'rgba(7, 10, 18, 0)');
-      ctx.fillStyle = aura;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Core dark glass sphere
-      const sphereGrad = ctx.createRadialGradient(cx - radius * 0.35, cy - radius * 0.35, radius * 0.1, cx, cy, radius);
-      sphereGrad.addColorStop(0, 'rgba(26, 38, 66, 0.92)');
-      sphereGrad.addColorStop(0.7, 'rgba(11, 17, 32, 0.94)');
-      sphereGrad.addColorStop(1, 'rgba(6, 9, 17, 0.98)');
-      ctx.fillStyle = sphereGrad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.34)';
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-
-      // Latitude rings
-      for (let lat = -60; lat <= 60; lat += 30) {
-        ctx.beginPath();
-        let started = false;
-        for (let lon = -180; lon <= 180; lon += 10) {
-          const v = latLonToVec(lat, lon);
-          const p = project3D(v.x, v.y, v.z, state.rotX, state.rotY, cx, cy, radius, 5.2);
-          if (p.z > -0.15) {
-            if (!started) {
-              ctx.moveTo(p.x, p.y);
-              started = true;
-            } else {
-              ctx.lineTo(p.x, p.y);
-            }
-          } else {
-            started = false;
-          }
-        }
-        ctx.strokeStyle = lat === 0 ? 'rgba(34, 211, 238, 0.28)' : 'rgba(148, 163, 184, 0.14)';
-        ctx.lineWidth = lat === 0 ? 1.2 : 0.8;
-        ctx.stroke();
-      }
-
-      // Longitude meridians
-      for (let lon = 0; lon < 360; lon += 30) {
-        ctx.beginPath();
-        let started = false;
-        for (let lat = -85; lat <= 85; lat += 8) {
-          const v = latLonToVec(lat, lon);
-          const p = project3D(v.x, v.y, v.z, state.rotX, state.rotY, cx, cy, radius, 5.2);
-          if (p.z > -0.1) {
-            if (!started) {
-              ctx.moveTo(p.x, p.y);
-              started = true;
-            } else {
-              ctx.lineTo(p.x, p.y);
-            }
-          } else {
-            started = false;
-          }
-        }
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.13)';
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-      }
-
-      // Orbital tilted halo ring
-      ctx.beginPath();
-      for (let i = 0; i <= 72; i++) {
-        const ang = (i / 72) * Math.PI * 2;
-        const p = project3D(Math.cos(ang) * 1.24, Math.sin(ang) * 0.22, Math.sin(ang) * 1.24, state.rotX + 0.3, state.rotY * 0.4, cx, cy, radius, 5.2);
-        if (i === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      }
-      ctx.strokeStyle = 'rgba(244, 114, 182, 0.28)';
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-
-      // Travel route arcs radiating from India hub
-      const hubVec = latLonToVec(cities[0].lat, cities[0].lon);
-      const hubP = project3D(hubVec.x, hubVec.y, hubVec.z, state.rotX, state.rotY, cx, cy, radius, 5.2);
-
-      cities.slice(1).forEach((dest, idx) => {
-        const dVec = latLonToVec(dest.lat, dest.lon);
-        const mid = {
-          x: (hubVec.x + dVec.x) * 0.72,
-          y: (hubVec.y + dVec.y) * 0.72,
-          z: (hubVec.z + dVec.z) * 0.72
-        };
-        const dP = project3D(dVec.x, dVec.y, dVec.z, state.rotX, state.rotY, cx, cy, radius, 5.2);
-        const mP = project3D(mid.x, mid.y, mid.z, state.rotX, state.rotY, cx, cy, radius, 5.2);
-        if (hubP.z > -0.2 || dP.z > -0.2) {
-          ctx.beginPath();
-          ctx.moveTo(hubP.x, hubP.y);
-          ctx.quadraticCurveTo(mP.x, mP.y, dP.x, dP.y);
-          ctx.strokeStyle = idx % 2 === 0 ? 'rgba(34, 211, 238, 0.42)' : 'rgba(251, 113, 133, 0.36)';
-          ctx.lineWidth = 1.3;
-          ctx.setLineDash([4, 4]);
-          ctx.lineDashOffset = -(t * 16 + idx * 9);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
+      destBtns.forEach((b) => {
+        const active = b.dataset.destId === dest.id;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      if (activeDestTitle) activeDestTitle.textContent = dest.label;
+      if (activeDestNote) activeDestNote.textContent = dest.note;
+    }
 
-      // Render front-facing destination beacons
-      cities.forEach((city, idx) => {
-        const v = latLonToVec(city.lat, city.lon);
-        const p = project3D(v.x, v.y, v.z, state.rotX, state.rotY, cx, cy, radius, 5.2);
-        if (p.z < -0.05) return;
+    destBtns.forEach((btn) => {
+      btn.addEventListener('click', () => focusDestination(btn.dataset.destId));
+    });
 
-        const pulse = 1 + 0.25 * Math.sin(t * 2.8 + idx);
-        ctx.fillStyle = city.primary ? 'rgba(251, 113, 133, 0.28)' : 'rgba(34, 211, 238, 0.24)';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, (city.primary ? 9 : 6) * pulse, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = city.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, city.primary ? 4 : 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (p.z > 0.25) {
-          ctx.font = '600 10px "Space Grotesk", sans-serif';
-          ctx.fillStyle = '#e2e8f0';
-          ctx.fillText(city.label, p.x + 8, p.y + 3);
-        }
+    if (zoomInBtn) {
+      zoomInBtn.addEventListener('click', () => {
+        camState.targetZoomDist = Math.max(3.35, camState.targetZoomDist - 0.55);
+      });
+    }
+    if (zoomOutBtn) {
+      zoomOutBtn.addEventListener('click', () => {
+        camState.targetZoomDist = Math.min(7.2, camState.targetZoomDist + 0.55);
+      });
+    }
+    if (zoomResetBtn) {
+      zoomResetBtn.addEventListener('click', () => {
+        camState.targetZoomDist = 5.15;
+        focusDestination('india');
+        camState.autoSpin = true;
       });
     }
 
-    attachDragOrbit(wrap, session, state, () => drawFrame(0));
-    session.startLoop((dt, t) => {
-      if (!state.dragging) {
-        state.rotY += dt * 0.22;
+    loadThreeOnce().then((THREE) => {
+      if (!THREE || session.isDisposed() || !wrap.isConnected) return;
+
+      let renderer;
+      let scene;
+      try {
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(300, rect.width);
+        const h = Math.max(260, rect.height);
+
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.domElement.className = 'exhibit-3d-canvas';
+        renderer.domElement.dataset.renderer = 'three';
+        renderer.domElement.setAttribute('aria-label', 'Interactive 3D Earth destination globe for Pictournic');
+
+        wrap.innerHTML = '';
+        wrap.appendChild(renderer.domElement);
+
+        scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+        camera.position.set(0, 0.1, camState.zoomDist);
+
+        // Lighting
+        scene.add(new THREE.AmbientLight(0x8fa8c8, 0.95));
+        const sun = new THREE.DirectionalLight(0xe0f2fe, 2.2);
+        sun.position.set(5, 3.5, 5);
+        scene.add(sun);
+        const rim = new THREE.DirectionalLight(0xfb7185, 0.9);
+        rim.position.set(-5, -2, -3);
+        scene.add(rim);
+
+        const worldPivot = new THREE.Group();
+        worldPivot.position.set(w > 960 ? 0.52 : 0, w > 960 ? 0.06 : 0.14, 0);
+        scene.add(worldPivot);
+
+        const globeGroup = new THREE.Group();
+        globeGroup.rotation.order = 'XYZ';
+        globeGroup.rotation.set(camState.rotX, camState.rotY, 0);
+        worldPivot.add(globeGroup);
+
+        // Textured PBR Earth sphere
+        const { mapTex, bumpTex } = buildEarthTextures(THREE);
+        const earthMat = new THREE.MeshStandardMaterial({
+          map: mapTex,
+          bumpMap: bumpTex,
+          bumpScale: 0.035,
+          roughness: 0.62,
+          metalness: 0.16
+        });
+        const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(RADIUS, 64, 64), earthMat);
+        globeGroup.add(earthMesh);
+
+        // Atmospheric Fresnel Glow Shell
+        const atmoMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          side: THREE.BackSide,
+          blending: THREE.AdditiveBlending,
+          uniforms: { glowColor: { value: new THREE.Color(0x38bdf8) } },
+          vertexShader: `
+            varying vec3 vNormal;
+            void main() {
+              vNormal = normalize(normalMatrix * normal);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            varying vec3 vNormal;
+            uniform vec3 glowColor;
+            void main() {
+              float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
+              gl_FragColor = vec4(glowColor, max(0.0, intensity) * 0.62);
+            }
+          `
+        });
+        globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(RADIUS * 1.08, 48, 48), atmoMat));
+
+        // Tilted orbital ring
+        const orbitRing = new THREE.Mesh(
+          new THREE.TorusGeometry(RADIUS * 1.28, 0.008, 12, 128),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.24 })
+        );
+        orbitRing.rotation.x = Math.PI * 0.43;
+        orbitRing.rotation.y = 0.22;
+        worldPivot.add(orbitRing);
+
+        // Sparse ambient dust points
+        const starCount = 160;
+        const starPos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          const r = 2.6 + Math.random() * 2.8;
+          const th = Math.random() * Math.PI * 2;
+          const ph = Math.acos(2 * Math.random() - 1);
+          starPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+          starPos[i * 3 + 1] = r * Math.cos(ph);
+          starPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const stars = new THREE.Points(
+          starGeo,
+          new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.024, transparent: true, opacity: 0.55 })
+        );
+        worldPivot.add(stars);
+
+        // Destination Marker Beacons & Elevated Route Arcs
+        const markerMeshes = [];
+        const arcPulses = [];
+        const hubPos = sphereVec(destinations[0].lat, destinations[0].lon, RADIUS + 0.02);
+        const hubV3 = new THREE.Vector3(hubPos.x, hubPos.y, hubPos.z);
+
+        destinations.forEach((dest, idx) => {
+          const pos = sphereVec(dest.lat, dest.lon, RADIUS + 0.025);
+          const v3 = new THREE.Vector3(pos.x, pos.y, pos.z);
+          const col = new THREE.Color(dest.color);
+
+          // Stem + glowing beacon sphere
+          const beaconGroup = new THREE.Group();
+          beaconGroup.position.copy(v3);
+          beaconGroup.lookAt(v3.clone().multiplyScalar(2));
+
+          const head = new THREE.Mesh(
+            new THREE.SphereGeometry(dest.id === 'india' ? 0.055 : 0.042, 16, 16),
+            new THREE.MeshBasicMaterial({ color: col })
+          );
+          head.position.z = 0.035;
+          head.userData = { destId: dest.id };
+          beaconGroup.add(head);
+
+          const halo = new THREE.Mesh(
+            new THREE.RingGeometry(0.052, 0.075, 24),
+            new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+          );
+          halo.position.z = 0.015;
+          halo.userData = { destId: dest.id };
+          beaconGroup.add(halo);
+
+          // Invisible wider pick sphere for clean tapping/clicking
+          const hitMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.14, 12, 12),
+            new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+          );
+          hitMesh.userData = { destId: dest.id };
+          beaconGroup.add(hitMesh);
+
+          globeGroup.add(beaconGroup);
+          markerMeshes.push({ head, halo, hitMesh, destId: dest.id, baseScale: 1 });
+
+          if (idx > 0) {
+            const mid = hubV3.clone().add(v3).multiplyScalar(0.5).normalize().multiplyScalar(RADIUS * 1.32);
+            const curve = new THREE.QuadraticBezierCurve3(hubV3, mid, v3);
+            const arcTube = new THREE.Mesh(
+              new THREE.TubeGeometry(curve, 36, 0.006, 6, false),
+              new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.42 })
+            );
+            globeGroup.add(arcTube);
+
+            const pulseOrb = new THREE.Mesh(
+              new THREE.SphereGeometry(0.026, 10, 10),
+              new THREE.MeshBasicMaterial({ color: 0xffffff })
+            );
+            globeGroup.add(pulseOrb);
+            arcPulses.push({ curve, mesh: pulseOrb, speed: 0.24 + idx * 0.04, offset: idx * 0.17 });
+          }
+        });
+
+        // Raycaster + Inertial Drag Orbit + Non-intrusive Ctrl+Wheel Zoom
+        const raycaster = new THREE.Raycaster();
+        const pointerNdc = new THREE.Vector2();
+        const hitTargets = markerMeshes.map((m) => m.hitMesh);
+        let hoveredDest = null;
+
+        let isDragging = false;
+        let movedDist = 0;
+        let lastX = 0;
+        let lastY = 0;
+
+        const updateNdc = (e) => {
+          const r = renderer.domElement.getBoundingClientRect();
+          pointerNdc.x = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+          pointerNdc.y = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
+        };
+
+        const onPointerDown = (e) => {
+          isDragging = true;
+          camState.dragging = true;
+          camState.autoSpin = false;
+          movedDist = 0;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          wrap.classList.add('is-dragging');
+          if (typeof renderer.domElement.setPointerCapture === 'function') {
+            try {
+              renderer.domElement.setPointerCapture(e.pointerId);
+            } catch (_) {}
+          }
+        };
+
+        const onPointerMove = (e) => {
+          updateNdc(e);
+          if (isDragging) {
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            movedDist += Math.hypot(dx, dy);
+            lastX = e.clientX;
+            lastY = e.clientY;
+            camState.targetRotY += dx * 0.0075;
+            camState.targetRotX = Math.max(-0.95, Math.min(0.95, camState.targetRotX + dy * 0.0055));
+            camState.velY = dx * 0.003;
+            camState.velX = dy * 0.002;
+            return;
+          }
+
+          raycaster.setFromCamera(pointerNdc, camera);
+          const hits = raycaster.intersectObjects(hitTargets, false);
+          hoveredDest = hits.length ? hits[0].object.userData.destId : null;
+          renderer.domElement.style.cursor = hoveredDest ? 'pointer' : 'grab';
+        };
+
+        const onPointerUp = (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          camState.dragging = false;
+          wrap.classList.remove('is-dragging');
+          if (typeof renderer.domElement.releasePointerCapture === 'function') {
+            try {
+              renderer.domElement.releasePointerCapture(e.pointerId);
+            } catch (_) {}
+          }
+
+          if (movedDist < 6) {
+            updateNdc(e);
+            raycaster.setFromCamera(pointerNdc, camera);
+            const hits = raycaster.intersectObjects(hitTargets, false);
+            if (hits.length) {
+              focusDestination(hits[0].object.userData.destId);
+            }
+          }
+        };
+
+        const onWheel = (e) => {
+          if (!e.ctrlKey && !e.metaKey) return;
+          e.preventDefault();
+          camState.targetZoomDist = Math.max(3.35, Math.min(7.2, camState.targetZoomDist + e.deltaY * 0.0035));
+        };
+
+        const onResize = () => {
+          if (session.isDisposed() || !wrap.isConnected) return;
+          const r2 = wrap.getBoundingClientRect();
+          const nw = Math.max(300, r2.width);
+          const nh = Math.max(260, r2.height);
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+          worldPivot.position.set(nw > 960 ? 0.52 : 0, nw > 960 ? 0.06 : 0.14, 0);
+        };
+
+        renderer.domElement.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+        renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
+        window.addEventListener('resize', onResize);
+
+        session.onCleanup(() => {
+          renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+          renderer.domElement.removeEventListener('wheel', onWheel);
+          window.removeEventListener('resize', onResize);
+          disposeThreeScene(scene, renderer);
+        });
+
+        session.startLoop((dt, t) => {
+          if (camState.autoSpin && !camState.dragging) {
+            camState.targetRotY += dt * 0.16;
+          } else if (!camState.dragging) {
+            camState.targetRotY += camState.velY;
+            camState.targetRotX = Math.max(-0.95, Math.min(0.95, camState.targetRotX + camState.velX));
+            camState.velY *= 0.92;
+            camState.velX *= 0.92;
+          }
+
+          camState.rotY += (camState.targetRotY - camState.rotY) * Math.min(1, dt * 7);
+          camState.rotX += (camState.targetRotX - camState.rotX) * Math.min(1, dt * 7);
+          camState.zoomDist += (camState.targetZoomDist - camState.zoomDist) * Math.min(1, dt * 8);
+
+          globeGroup.rotation.set(camState.rotX, camState.rotY, 0);
+          camera.position.z = camState.zoomDist;
+          stars.rotation.y += dt * 0.025;
+          orbitRing.rotation.z += dt * 0.04;
+
+          markerMeshes.forEach((m, idx) => {
+            const isSelected = m.destId === camState.activeId;
+            const isHover = m.destId === hoveredDest;
+            const targetS = isSelected ? 1.35 : isHover ? 1.25 : 1.0;
+            m.baseScale += (targetS - m.baseScale) * Math.min(1, dt * 10);
+            const pulse = 1 + 0.18 * Math.sin(t * 2.8 + idx);
+            m.head.scale.setScalar(m.baseScale);
+            m.halo.scale.setScalar(m.baseScale * pulse);
+          });
+
+          arcPulses.forEach((p) => {
+            const u = (t * p.speed + p.offset) % 1;
+            p.mesh.position.copy(p.curve.getPointAt(u));
+          });
+
+          renderer.render(scene, camera);
+        });
+      } catch (_) {
+        // Fallback minimal Canvas2D render only if WebGL context cannot be created
+        const fallbackCanvas = document.createElement('canvas');
+        fallbackCanvas.className = 'exhibit-3d-canvas';
+        wrap.innerHTML = '';
+        wrap.appendChild(fallbackCanvas);
+        const ctrl = setupHiDpiCanvas(fallbackCanvas, session);
+        attachDragOrbit(wrap, session, camState);
+        session.startLoop((dt) => {
+          if (!ctrl) return;
+          if (!camState.dragging) camState.rotY += dt * 0.2;
+          const { width, height, ctx } = ctrl.getSize();
+          ctx.clearRect(0, 0, width, height);
+          const cx = width * 0.56;
+          const cy = height * 0.48;
+          const radius = Math.min(width, height) * 0.34;
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.stroke();
+          destinations.forEach((d) => {
+            const v = sphereVec(d.lat, d.lon, 1);
+            const p = project3D(v.x, v.y, v.z, camState.rotX, camState.rotY, cx, cy, radius, 4.8);
+            if (p.z > 0) {
+              ctx.fillStyle = d.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+        });
       }
-      drawFrame(t);
     });
   }
 
   /* ========================================================================
-     02 — RUVIEW: Interactive 3D Wi-Fi CSI Wavefield Propagation Chamber
+     02 — RUVIEW: Interactive Three.js Spatial Wi-Fi CSI Wavefield Chamber
      ======================================================================== */
   function mountRuViewVisual(container, project, session) {
-    let mode = 'field';
+    const pipelineStages = {
+      overview: {
+        label: 'FULL CSI SENSING ARCHITECTURE',
+        summary: 'Illustrative Wi-Fi propagation across subcarriers between the ESP32-S3 emitter and Docker-based sensing server.'
+      },
+      tx: {
+        label: 'STAGE 01 · ESP32-S3 CSI FIRMWARE',
+        summary: 'Flashed ESP32-S3 hardware extracting multi-subcarrier amplitude and phase frames over local Wi-Fi.'
+      },
+      field: {
+        label: 'STAGE 02 · SUBCARRIER WAVEFIELD',
+        summary: 'Illustrative RF multipath perturbation model demonstrating how spatial disturbances alter subcarrier amplitude.'
+      },
+      rx: {
+        label: 'STAGE 03 · DOCKER SENSING SERVER & PYTHON DSP',
+        summary: 'Verified live CSI frame ingestion into a Docker container with Python signal processing confirmation.'
+      }
+    };
+
+    let currentView = 'wavefield';
+    let currentFocus = 'overview';
+
     container.innerHTML = `
       <div class="exhibit-world exhibit-ruview" data-world="ruview">
-        <div class="exhibit-canvas-wrap">
-          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D Wi-Fi CSI wavefield chamber"></canvas>
+        <div class="exhibit-canvas-wrap" id="ruview-canvas-wrap">
+          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D spatial Wi-Fi CSI wavefield chamber"></canvas>
         </div>
-        <div class="exhibit-overlay-hud">
-          <div class="exhibit-hud-controls" role="group" aria-label="RuView visualization view">
-            <button type="button" class="stage-toggle-btn is-active" data-ruview-mode="field" aria-pressed="true">3D CSI Field</button>
-            <button type="button" class="stage-toggle-btn" data-ruview-mode="pipeline" aria-pressed="false">Firmware → Docker Pipeline</button>
-          </div>
-          <div class="ruview-pipeline-overlay" hidden>
-            <div class="pipe-3d-node">
-              <span class="pipe-tag">TX / RX FIRMWARE</span>
-              <strong>ESP32-S3 CSI</strong>
-              <p>Flashed custom CSI extraction firmware streaming live frame bursts</p>
-            </div>
-            <div class="pipe-3d-link">→ UDP / CSI STREAM →</div>
-            <div class="pipe-3d-node is-accent">
-              <span class="pipe-tag">CONTAINERIZED SERVER</span>
-              <strong>Docker Sensing Engine</strong>
-              <p>Verified live packet reception into containerized Python DSP pipeline</p>
-            </div>
-            <div class="pipe-3d-link">→ SUBCARRIER DSP →</div>
-            <div class="pipe-3d-node">
-              <span class="pipe-tag">SIGNAL ANALYSIS</span>
-              <strong>Python Processing</strong>
-              <p>Amplitude &amp; phase extraction across multi-subcarrier Wi-Fi frames</p>
+
+        <div class="ruview-ui-layer">
+          <div class="ruview-top-bar">
+            <span class="ruview-illustrative-note">Illustrative 3D RF propagation · Not connected to live sensor feed</span>
+            <div class="ruview-mode-switch" role="group" aria-label="RuView spatial inspection mode">
+              <button type="button" class="stage-toggle-btn is-active" data-ruview-view="wavefield" aria-pressed="true">3D Wavefield</button>
+              <button type="button" class="stage-toggle-btn" data-ruview-view="pipeline" aria-pressed="false">Inspect Pipeline</button>
             </div>
           </div>
-          <div class="exhibit-hint-bar">
-            <span class="exhibit-hint-chip">Illustrative 3D CSI wavefield · Move cursor to perturb subcarriers</span>
+
+          <div class="ruview-inspector-dock" id="ruview-inspector-dock" hidden>
+            <div class="ruview-node-tabs" role="group" aria-label="Pipeline stage selection">
+              <button type="button" class="node-tab-btn is-active" data-ruview-focus="tx">ESP32-S3 TX</button>
+              <button type="button" class="node-tab-btn" data-ruview-focus="field">CSI Subcarriers</button>
+              <button type="button" class="node-tab-btn" data-ruview-focus="rx">Docker + Python Server</button>
+            </div>
+            <div class="ruview-readout">
+              <span class="ruview-readout-label" id="ruview-readout-label">${escapeHtml(pipelineStages.tx.label)}</span>
+              <p id="ruview-readout-summary">${escapeHtml(pipelineStages.tx.summary)}</p>
+            </div>
           </div>
         </div>
       </div>
     `;
 
-    const wrap = container.querySelector('.exhibit-canvas-wrap');
-    const canvas = container.querySelector('.exhibit-3d-canvas');
-    const pipeOverlay = container.querySelector('.ruview-pipeline-overlay');
-    const modeButtons = container.querySelectorAll('[data-ruview-mode]');
+    const wrap = container.querySelector('#ruview-canvas-wrap');
+    const viewButtons = container.querySelectorAll('[data-ruview-view]');
+    const focusButtons = container.querySelectorAll('[data-ruview-focus]');
+    const inspectorDock = container.querySelector('#ruview-inspector-dock');
+    const readoutLabel = container.querySelector('#ruview-readout-label');
+    const readoutSummary = container.querySelector('#ruview-readout-summary');
 
-    const pointer = { x: 0.25, y: 0, energy: 0.45 };
-    const onMove = (e) => {
-      const rect = container.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-      pointer.y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
-      pointer.energy = 1.0;
+    const interaction = {
+      hitX: 0,
+      hitZ: 0,
+      energy: 0.45,
+      camTargetX: 0.15,
+      camTargetY: 2.35,
+      camTargetZ: 6.2,
+      lookTargetX: 0.0,
+      yawOffset: 0
     };
-    container.addEventListener('pointermove', onMove);
-    session.onCleanup(() => container.removeEventListener('pointermove', onMove));
 
-    const canvasCtrl = setupHiDpiCanvas(canvas, session);
-
-    function drawWavefield(t) {
-      if (!canvasCtrl) return;
-      const { width, height, ctx } = canvasCtrl.getSize();
-      ctx.clearRect(0, 0, width, height);
-
-      const cols = 28;
-      const rows = 18;
-      const cx = width > 780 ? width * 0.62 : width * 0.5;
-      const cy = height * 0.56;
-      const scale = Math.min(width, height) * 0.36;
-      const rotX = 0.62 + pointer.y * 0.08;
-      const rotY = -0.42 + pointer.x * 0.14;
-
-      // Emitter beacon in background
-      ctx.fillStyle = 'rgba(34, 211, 238, 0.08)';
-      ctx.beginPath();
-      ctx.arc(cx, cy - height * 0.08, scale * 1.05, 0, Math.PI * 2);
-      ctx.fill();
-
-      const grid = [];
-      for (let r = 0; r < rows; r++) {
-        const rowPts = [];
-        for (let c = 0; c < cols; c++) {
-          const nx = (c / (cols - 1)) * 2.2 - 1.1;
-          const nz = (r / (rows - 1)) * 1.8 - 0.9;
-          const distCursor = Math.hypot(nx - pointer.x * 0.7, nz - pointer.y * 0.6);
-          const wave =
-            Math.sin(nx * 4.2 - t * 2.2) * 0.09 +
-            Math.cos(nz * 3.8 + t * 1.6) * 0.07 +
-            Math.exp(-distCursor * 2.4) * Math.sin(distCursor * 9.0 - t * 5.0) * 0.14 * pointer.energy;
-
-          const p = project3D(nx, wave, nz, rotX, rotY, cx, cy, scale, 4.8);
-          p.amp = wave;
-          rowPts.push(p);
-        }
-        grid.push(rowPts);
-      }
-
-      // Draw transverse subcarrier ribbons
-      for (let r = 0; r < rows; r++) {
-        ctx.beginPath();
-        for (let c = 0; c < cols; c++) {
-          const p = grid[r][c];
-          if (c === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        }
-        const alpha = 0.18 + (r / rows) * 0.34;
-        ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(2)})`;
-        ctx.lineWidth = r % 3 === 0 ? 1.45 : 0.85;
-        ctx.stroke();
-      }
-
-      // Draw longitudinal wireframe lines & bright nodes
-      for (let c = 0; c < cols; c += 2) {
-        ctx.beginPath();
-        for (let r = 0; r < rows; r++) {
-          const p = grid[r][c];
-          if (r === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        }
-        ctx.strokeStyle = 'rgba(139, 92, 246, 0.22)';
-        ctx.lineWidth = 0.85;
-        ctx.stroke();
-      }
-
-      // ESP32-S3 TX node & Docker RX node projected into 3D space
-      const tx = project3D(-1.05, -0.22, -0.65, rotX, rotY, cx, cy, scale, 4.8);
-      const rx = project3D(1.05, -0.22, 0.65, rotX, rotY, cx, cy, scale, 4.8);
-
-      [
-        { pt: tx, label: 'ESP32-S3 TX', color: '#22d3ee' },
-        { pt: rx, label: 'DOCKER SERVER RX', color: '#a78bfa' }
-      ].forEach((node) => {
-        ctx.fillStyle = node.color;
-        ctx.beginPath();
-        ctx.arc(node.pt.x, node.pt.y, 5, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = node.color;
-        ctx.beginPath();
-        ctx.arc(node.pt.x, node.pt.y, 11 + Math.sin(t * 3) * 2, 0, Math.PI * 2);
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.font = '700 10px "Space Grotesk", sans-serif';
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillText(node.label, node.pt.x + 12, node.pt.y + 4);
+    function setFocusStage(stageKey) {
+      currentFocus = stageKey;
+      const stage = pipelineStages[stageKey] || pipelineStages.overview;
+      if (readoutLabel) readoutLabel.textContent = stage.label;
+      if (readoutSummary) readoutSummary.textContent = stage.summary;
+      focusButtons.forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.ruviewFocus === stageKey);
       });
+
+      if (stageKey === 'tx') {
+        interaction.camTargetX = -2.0;
+        interaction.camTargetY = 2.05;
+        interaction.camTargetZ = 5.0;
+        interaction.lookTargetX = -2.35;
+      } else if (stageKey === 'rx') {
+        interaction.camTargetX = 2.1;
+        interaction.camTargetY = 2.15;
+        interaction.camTargetZ = 5.1;
+        interaction.lookTargetX = 2.35;
+      } else {
+        interaction.camTargetX = 0.15;
+        interaction.camTargetY = 2.35;
+        interaction.camTargetZ = 6.2;
+        interaction.lookTargetX = 0.0;
+      }
     }
 
-    modeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        mode = btn.dataset.ruviewMode;
-        modeButtons.forEach((b) => {
-          const active = b.dataset.ruviewMode === mode;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        pipeOverlay.hidden = mode !== 'pipeline';
-        wrap.classList.toggle('is-dimmed', mode === 'pipeline');
+    function setViewMode(mode) {
+      currentView = mode;
+      viewButtons.forEach((b) => {
+        const active = b.dataset.ruviewView === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      if (inspectorDock) inspectorDock.hidden = mode !== 'pipeline';
+      if (mode === 'pipeline') {
+        setFocusStage(currentFocus === 'overview' ? 'tx' : currentFocus);
+      } else {
+        setFocusStage('overview');
+      }
+    }
+
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setViewMode(btn.dataset.ruviewView));
     });
 
-    session.startLoop((dt, t) => {
-      pointer.energy = Math.max(0.45, pointer.energy - dt * 0.15);
-      drawWavefield(t);
+    focusButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setFocusStage(btn.dataset.ruviewFocus));
+    });
+
+    loadThreeOnce().then((THREE) => {
+      if (!THREE || session.isDisposed() || !wrap.isConnected) return;
+
+      let renderer;
+      let scene;
+      try {
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(300, rect.width);
+        const h = Math.max(260, rect.height);
+
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.domElement.className = 'exhibit-3d-canvas';
+        renderer.domElement.dataset.renderer = 'three';
+        renderer.domElement.setAttribute('aria-label', 'Interactive 3D spatial Wi-Fi CSI wavefield chamber');
+
+        wrap.innerHTML = '';
+        wrap.appendChild(renderer.domElement);
+
+        scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        camera.position.set(0.15, 2.35, 6.2);
+        const lookVec = new THREE.Vector3(0, 0.12, 0);
+        camera.lookAt(lookVec);
+
+        scene.add(new THREE.AmbientLight(0x94a3b8, 0.85));
+        const keyLight = new THREE.DirectionalLight(0x22d3ee, 1.9);
+        keyLight.position.set(-4, 5, 4);
+        scene.add(keyLight);
+        const violetLight = new THREE.DirectionalLight(0xa78bfa, 1.4);
+        violetLight.position.set(4, 4, -2);
+        scene.add(violetLight);
+
+        // 1. Deformable CSI Wavefield Grid (Plane rotated horizontal)
+        const SEGS_X = 70;
+        const SEGS_Z = 38;
+        const waveGeo = new THREE.PlaneGeometry(7.8, 4.2, SEGS_X, SEGS_Z);
+        waveGeo.rotateX(-Math.PI / 2);
+
+        const posAttr = waveGeo.attributes.position;
+        const baseX = new Float32Array(posAttr.count);
+        const baseZ = new Float32Array(posAttr.count);
+        const colors = new Float32Array(posAttr.count * 3);
+        for (let i = 0; i < posAttr.count; i++) {
+          baseX[i] = posAttr.getX(i);
+          baseZ[i] = posAttr.getZ(i);
+          colors[i * 3] = 0.06;
+          colors[i * 3 + 1] = 0.35;
+          colors[i * 3 + 2] = 0.55;
+        }
+        waveGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const waveSurface = new THREE.Mesh(
+          waveGeo,
+          new THREE.MeshStandardMaterial({
+            vertexColors: true,
+            roughness: 0.4,
+            metalness: 0.3,
+            transparent: true,
+            opacity: 0.38,
+            side: THREE.DoubleSide
+          })
+        );
+        waveSurface.position.y = 0.15;
+        scene.add(waveSurface);
+
+        const waveWire = new THREE.Mesh(
+          waveGeo,
+          new THREE.MeshBasicMaterial({
+            vertexColors: true,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.82
+          })
+        );
+        waveWire.position.y = 0.155;
+        scene.add(waveWire);
+
+        // Luminous floating phase dust particles
+        const partCount = 120;
+        const partPos = new Float32Array(partCount * 3);
+        for (let i = 0; i < partCount; i++) {
+          partPos[i * 3] = (Math.random() - 0.5) * 7.2;
+          partPos[i * 3 + 1] = 0.35 + Math.random() * 0.9;
+          partPos[i * 3 + 2] = (Math.random() - 0.5) * 3.8;
+        }
+        const partGeo = new THREE.BufferGeometry();
+        partGeo.setAttribute('position', new THREE.BufferAttribute(partPos, 3));
+        const phasePoints = new THREE.Points(
+          partGeo,
+          new THREE.PointsMaterial({ color: 0x67e8f9, size: 0.045, transparent: true, opacity: 0.7 })
+        );
+        scene.add(phasePoints);
+
+        // 2. Modeled 3D ESP32-S3 TX Node (Left Depth)
+        const txGroup = new THREE.Group();
+        txGroup.position.set(-3.15, 0.52, 0);
+        scene.add(txGroup);
+
+        const pcb = new THREE.Mesh(
+          new THREE.BoxGeometry(0.68, 0.08, 0.96),
+          new THREE.MeshStandardMaterial({ color: 0x0f1f30, roughness: 0.45, metalness: 0.4 })
+        );
+        txGroup.add(pcb);
+
+        const shield = new THREE.Mesh(
+          new THREE.BoxGeometry(0.36, 0.1, 0.42),
+          new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.88 })
+        );
+        shield.position.set(0, 0.08, 0.04);
+        txGroup.add(shield);
+
+        const txLed = new THREE.Mesh(
+          new THREE.SphereGeometry(0.045, 14, 14),
+          new THREE.MeshBasicMaterial({ color: 0x22d3ee })
+        );
+        txLed.position.set(0.18, 0.08, -0.34);
+        txGroup.add(txLed);
+
+        const txHit = new THREE.Mesh(
+          new THREE.BoxGeometry(1.05, 0.95, 1.25),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+        );
+        txHit.userData = { focus: 'tx' };
+        txGroup.add(txHit);
+
+        const txRings = [];
+        for (let i = 0; i < 3; i++) {
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.28 + i * 0.22, 0.012, 8, 40),
+            new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.45 })
+          );
+          ring.rotation.y = Math.PI / 2;
+          ring.position.set(0.38, 0.16, 0);
+          txGroup.add(ring);
+          txRings.push(ring);
+        }
+
+        // 3. Modeled 3D Docker Sensing Server + Python DSP Monolith (Right Depth)
+        const rxGroup = new THREE.Group();
+        rxGroup.position.set(3.15, 0.65, 0);
+        scene.add(rxGroup);
+
+        const containerBox = new THREE.BoxGeometry(0.86, 1.08, 0.86);
+        const rxGlass = new THREE.Mesh(
+          containerBox,
+          new THREE.MeshStandardMaterial({
+            color: 0x1e1b4b,
+            roughness: 0.2,
+            metalness: 0.2,
+            transparent: true,
+            opacity: 0.42
+          })
+        );
+        rxGroup.add(rxGlass);
+
+        const rxWire = new THREE.LineSegments(
+          new THREE.EdgesGeometry(containerBox),
+          new THREE.LineBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.8 })
+        );
+        rxGroup.add(rxWire);
+
+        const rxSlices = [];
+        for (let i = 0; i < 3; i++) {
+          const slice = new THREE.Mesh(
+            new THREE.BoxGeometry(0.62, 0.09, 0.62),
+            new THREE.MeshBasicMaterial({
+              color: i === 2 ? 0x22d3ee : 0xa78bfa,
+              transparent: true,
+              opacity: 0.72
+            })
+          );
+          slice.position.y = -0.28 + i * 0.28;
+          rxGroup.add(slice);
+          rxSlices.push(slice);
+        }
+
+        const rxHit = new THREE.Mesh(
+          new THREE.BoxGeometry(1.15, 1.35, 1.15),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+        );
+        rxHit.userData = { focus: 'rx' };
+        rxGroup.add(rxHit);
+
+        // 4. CSI Packet Stream Orbs TX -> RX
+        const packetCurve = new THREE.QuadraticBezierCurve3(
+          new THREE.Vector3(-2.75, 0.68, 0),
+          new THREE.Vector3(0, 1.35, 0),
+          new THREE.Vector3(2.75, 0.72, 0)
+        );
+        const packets = [];
+        for (let i = 0; i < 6; i++) {
+          const orb = new THREE.Mesh(
+            new THREE.SphereGeometry(0.042, 10, 10),
+            new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x67e8f9 : 0xc084fc })
+          );
+          scene.add(orb);
+          packets.push({ mesh: orb, offset: i / 6 });
+        }
+
+        // Raycaster onto invisible horizontal field + TX/RX clickable nodes
+        const raycaster = new THREE.Raycaster();
+        const pointerNdc = new THREE.Vector2();
+        const fieldPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.15);
+        const hitVec = new THREE.Vector3();
+        const nodeTargets = [txHit, rxHit];
+
+        let dragLook = false;
+        let dragStartX = 0;
+        let movedDist = 0;
+
+        const updateNdc = (e) => {
+          const r = renderer.domElement.getBoundingClientRect();
+          pointerNdc.x = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+          pointerNdc.y = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
+        };
+
+        const onPointerMove = (e) => {
+          updateNdc(e);
+          if (dragLook) {
+            const dx = e.clientX - dragStartX;
+            movedDist += Math.abs(dx);
+            dragStartX = e.clientX;
+            interaction.yawOffset = Math.max(-0.85, Math.min(0.85, interaction.yawOffset + dx * 0.0045));
+            return;
+          }
+          raycaster.setFromCamera(pointerNdc, camera);
+          if (raycaster.ray.intersectPlane(fieldPlane, hitVec)) {
+            interaction.hitX = Math.max(-3.6, Math.min(3.6, hitVec.x));
+            interaction.hitZ = Math.max(-2.0, Math.min(2.0, hitVec.z));
+            interaction.energy = 1.15;
+          }
+          const nodeHits = raycaster.intersectObjects(nodeTargets, false);
+          renderer.domElement.style.cursor = nodeHits.length ? 'pointer' : 'crosshair';
+        };
+
+        const onPointerDown = (e) => {
+          dragLook = true;
+          dragStartX = e.clientX;
+          movedDist = 0;
+        };
+
+        const onPointerUp = (e) => {
+          if (!dragLook) return;
+          dragLook = false;
+          if (movedDist < 6) {
+            updateNdc(e);
+            raycaster.setFromCamera(pointerNdc, camera);
+            const nodeHits = raycaster.intersectObjects(nodeTargets, false);
+            if (nodeHits.length) {
+              setViewMode('pipeline');
+              setFocusStage(nodeHits[0].object.userData.focus);
+            }
+          }
+        };
+
+        const onResize = () => {
+          if (session.isDisposed() || !wrap.isConnected) return;
+          const r2 = wrap.getBoundingClientRect();
+          const nw = Math.max(300, r2.width);
+          const nh = Math.max(260, r2.height);
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+        };
+
+        renderer.domElement.addEventListener('pointermove', onPointerMove);
+        renderer.domElement.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('resize', onResize);
+
+        session.onCleanup(() => {
+          renderer.domElement.removeEventListener('pointermove', onPointerMove);
+          renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('resize', onResize);
+          disposeThreeScene(scene, renderer);
+        });
+
+        session.startLoop((dt, t) => {
+          interaction.energy = Math.max(0.45, interaction.energy - dt * 0.25);
+
+          // Update wavefield vertex heights & colors
+          const colAttr = waveGeo.attributes.color;
+          for (let i = 0; i < posAttr.count; i++) {
+            const x = baseX[i];
+            const z = baseZ[i];
+            const d = Math.hypot(x - interaction.hitX, z - interaction.hitZ);
+            const y =
+              Math.sin(x * 1.45 - t * 2.2) * 0.16 +
+              Math.cos(z * 1.9 + t * 1.65) * 0.12 +
+              Math.exp(-d * 0.72) * Math.sin(d * 4.4 - t * 6.0) * 0.24 * interaction.energy;
+
+            posAttr.setY(i, y);
+
+            const norm = Math.max(0, Math.min(1, (y + 0.35) / 0.75));
+            colAttr.setXYZ(
+              i,
+              0.08 + norm * 0.45,
+              0.24 + norm * 0.62,
+              0.48 + norm * 0.46
+            );
+          }
+          posAttr.needsUpdate = true;
+          colAttr.needsUpdate = true;
+          waveGeo.computeVertexNormals();
+
+          // Float phase particles gently
+          const pArr = partGeo.attributes.position.array;
+          for (let i = 0; i < partCount; i++) {
+            pArr[i * 3 + 1] += Math.sin(t * 1.8 + i) * 0.0014;
+          }
+          partGeo.attributes.position.needsUpdate = true;
+
+          // Animate TX rings, RX DSP slices, and packet stream
+          txRings.forEach((ring, idx) => {
+            const s = 0.8 + ((t * 0.75 + idx * 0.33) % 1) * 0.75;
+            ring.scale.setScalar(s);
+          });
+          rxGroup.rotation.y = Math.sin(t * 0.5) * 0.18;
+          rxSlices.forEach((s, idx) => {
+            s.scale.x = 0.88 + 0.12 * Math.sin(t * 3 + idx);
+          });
+
+          packets.forEach((pk) => {
+            const u = (t * 0.32 + pk.offset) % 1;
+            pk.mesh.position.copy(packetCurve.getPointAt(u));
+          });
+
+          // Smooth camera orbit/focus interpolation
+          const targetCamX = interaction.camTargetX + Math.sin(interaction.yawOffset) * 2.4;
+          const targetCamZ = interaction.camTargetZ * Math.cos(interaction.yawOffset * 0.5);
+          camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 4.5);
+          camera.position.y += (interaction.camTargetY - camera.position.y) * Math.min(1, dt * 4.5);
+          camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 4.5);
+          lookVec.x += (interaction.lookTargetX - lookVec.x) * Math.min(1, dt * 5);
+          camera.lookAt(lookVec);
+
+          renderer.render(scene, camera);
+        });
+      } catch (_) {
+        wrap.innerHTML = '<canvas class="exhibit-3d-canvas" aria-label="Illustrative Wi-Fi CSI wavefield"></canvas>';
+        const c = wrap.querySelector('canvas');
+        const ctrl = setupHiDpiCanvas(c, session);
+        session.startLoop((_, t) => {
+          if (!ctrl) return;
+          const { width, height, ctx } = ctrl.getSize();
+          ctx.clearRect(0, 0, width, height);
+          for (let r = 0; r < 14; r++) {
+            ctx.beginPath();
+            for (let col = 0; col <= 40; col++) {
+              const nx = (col / 40) * width;
+              const ny = height * 0.45 + r * 14 + Math.sin(col * 0.3 - t * 2.2 + r * 0.4) * 14;
+              if (col === 0) ctx.moveTo(nx, ny);
+              else ctx.lineTo(nx, ny);
+            }
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.36)';
+            ctx.stroke();
+          }
+        });
+      }
     });
   }
 
   /* ========================================================================
-     03 — AEROFRESH: Spatial 3D Hardware Constellation + MQTT Telemetry Bus
+     03–07 RETAINED INTERACTIVE VISUALS (PENDING USER REVIEW BEFORE STAGE 2)
      ======================================================================== */
   function mountAeroFreshVisual(container, project, session) {
     const hardwareNodes = {
@@ -683,10 +1437,6 @@
           <h4 id="aero-insp-title">${hardwareNodes.mqtt.title}</h4>
           <p id="aero-insp-detail">${hardwareNodes.mqtt.detail}</p>
         </div>
-
-        <div class="exhibit-hint-bar">
-          <span class="exhibit-hint-chip">Select any hardware module to inspect ESP32 + MQTT integration</span>
-        </div>
       </div>
     `;
 
@@ -715,9 +1465,6 @@
     });
   }
 
-  /* ========================================================================
-     04 — PATHSNAP: Elevated 3D Road Grid + Raw GPS -> HMM/Viterbi Snap
-     ======================================================================== */
   function mountPathSnapVisual(container, project, session) {
     let viewMode = 'hmm';
 
@@ -730,9 +1477,6 @@
           <div class="exhibit-hud-controls" role="group" aria-label="PathSnap route decoding mode">
             <button type="button" class="stage-toggle-btn is-active" data-path-mode="hmm" aria-pressed="true">HMM Matched Path</button>
             <button type="button" class="stage-toggle-btn" data-path-mode="raw" aria-pressed="false">Raw Noisy GPS</button>
-          </div>
-          <div class="exhibit-hint-bar">
-            <span class="exhibit-hint-chip">Toggle Raw GPS vs. Viterbi Decoded Road Network · Move cursor to tilt terrain</span>
           </div>
         </div>
       </div>
@@ -752,7 +1496,6 @@
 
     const canvasCtrl = setupHiDpiCanvas(canvas, session);
 
-    // Normalized road segments in X/Z plane [-1, 1]
     const roads = [
       [[-1.0, -0.75], [1.0, -0.75]],
       [[-1.0, -0.20], [1.0, -0.20]],
@@ -795,7 +1538,6 @@
       const rotX = 0.76 + tilt.py * 0.08;
       const rotY = -0.45 + tilt.px * 0.15;
 
-      // Ground plane road grid
       roads.forEach((seg) => {
         const p1 = project3D(seg[0][0], 0.06, seg[0][1], rotX, rotY, cx, cy, scale, 5.0);
         const p2 = project3D(seg[1][0], 0.06, seg[1][1], rotX, rotY, cx, cy, scale, 5.0);
@@ -812,7 +1554,6 @@
         project3D(pt[0] + noisyOffsets[i][0], -0.28, pt[1] + noisyOffsets[i][1], rotX, rotY, cx, cy, scale, 5.0)
       );
 
-      // Vertical projection drop lines from elevated noisy GPS to road plane
       matchedRoute.forEach((_, i) => {
         ctx.beginPath();
         ctx.moveTo(rawPts[i].x, rawPts[i].y);
@@ -824,7 +1565,6 @@
         ctx.setLineDash([]);
       });
 
-      // Raw noisy polyline
       ctx.beginPath();
       rawPts.forEach((p, idx) => {
         if (idx === 0) ctx.moveTo(p.x, p.y);
@@ -842,7 +1582,6 @@
       });
 
       if (viewMode === 'hmm') {
-        // Illuminated Viterbi matched trajectory along road edges
         ctx.beginPath();
         snappedPts.forEach((p, idx) => {
           if (idx === 0) ctx.moveTo(p.x, p.y);
@@ -866,7 +1605,6 @@
           ctx.stroke();
         });
 
-        // Traveling Viterbi solver token
         const progress = (t * 0.28) % (snappedPts.length - 1);
         const segIdx = Math.floor(progress);
         const frac = progress - segIdx;
@@ -897,9 +1635,6 @@
     session.startLoop((_, t) => drawMap(t));
   }
 
-  /* ========================================================================
-     05 — STUDENT RECORD SYSTEM: Layered 3D C/C++ Terminal + Index Stack
-     ======================================================================== */
   function mountStudentRecordsVisual(container, project, session) {
     const layers = {
       auth: {
@@ -934,7 +1669,7 @@
         title: 'Indexed Search Lookup',
         lines: [
           '[SCAN] Scanning indexed student record key...',
-          '[HIT]  Exact record matched in O(log n) sorted pass',
+          '[HIT]  Exact record matched in indexed pass',
           '[OUT]  Student academic summary loaded cleanly'
         ]
       },
@@ -972,9 +1707,6 @@
           <div class="srs-depth-card-back" aria-hidden="true"></div>
           <div class="srs-depth-card-mid" aria-hidden="true"></div>
         </div>
-        <div class="exhibit-hint-bar">
-          <span class="exhibit-hint-chip">Select module layers to inspect C/C++ records &amp; SRS/SADS docs</span>
-        </div>
       </div>
     `;
 
@@ -1003,28 +1735,25 @@
     });
   }
 
-  /* ========================================================================
-     06 — CAMPUSTRADE: Spatial Dual-DBMS Polyglot Marketplace Architecture
-     ======================================================================== */
   function mountCampusTradeVisual(container, project, session) {
     const dbFocus = {
-      all: 'Joint Next.js + React + TypeScript storefront routing transactional integrity to PostgreSQL and rich listing catalogs to MongoDB.',
-      postgres: 'PostgreSQL Vault: Normalized users, verified campus listings, order state machines, and ACID-safe marketplace transactions.',
-      mongo: 'MongoDB Vault: Flexible schema documents for rich item attributes, multi-image metadata, category tags, and peer seller reviews.'
+      all: 'Collaborative Next.js + React + TypeScript storefront pairing PostgreSQL relational integrity with MongoDB flexible listing documents.',
+      postgres: 'PostgreSQL Vault: Normalized users, verified campus listings, order states, and transactional consistency.',
+      mongo: 'MongoDB Vault: Flexible schema documents for rich item attributes, category tags, media metadata, and peer reviews.'
     };
 
     container.innerHTML = `
       <div class="exhibit-world exhibit-campustrade" data-world="campustrade">
         <div class="campus-3d-architecture" id="campus-arch-3d">
           <div class="campus-app-layer">
-            <span class="campus-tier-label">COLLABORATIVE FRONTEND &amp; API TIER</span>
+            <span class="campus-tier-label">TWO-PERSON COLLABORATIVE APPLICATION TIER</span>
             <strong>Next.js · React · TypeScript</strong>
-            <p>Campus marketplace interface co-built by a two-person team</p>
+            <p>Campus marketplace co-built jointly with a teammate</p>
           </div>
 
           <div class="campus-bridges" aria-hidden="true">
-            <span class="campus-bridge-line left">ACID SQL QUERIES</span>
-            <span class="campus-bridge-line right">FLEXIBLE DOCS</span>
+            <span class="campus-bridge-line left">RELATIONAL SQL</span>
+            <span class="campus-bridge-line right">FLEXIBLE DOCUMENTS</span>
           </div>
 
           <div class="campus-vault-row">
@@ -1034,7 +1763,7 @@
               <ul>
                 <li>Users &amp; Campus Auth</li>
                 <li>Listings Core Index</li>
-                <li>Transactional Ledgers</li>
+                <li>Transactions</li>
               </ul>
             </button>
 
@@ -1044,7 +1773,7 @@
               <ul>
                 <li>Flexible Item Specs</li>
                 <li>Seller Reviews &amp; Tags</li>
-                <li>Rich Media Metadata</li>
+                <li>Media Metadata</li>
               </ul>
             </button>
           </div>
@@ -1052,9 +1781,6 @@
           <div class="campus-focus-caption" id="campus-focus-caption">
             ${escapeHtml(dbFocus.all)}
           </div>
-        </div>
-        <div class="exhibit-hint-bar">
-          <span class="exhibit-hint-chip">Click PostgreSQL or MongoDB vault to inspect dual-DBMS split</span>
         </div>
       </div>
     `;
@@ -1080,9 +1806,6 @@
     });
   }
 
-  /* ========================================================================
-     07 — TiO₂ NANOPARTICLE RESEARCH: Interactive 3D Anatase Crystal Chamber
-     ======================================================================== */
   function mountTiO2Visual(container, project, session) {
     let layerFocus = 'lattice';
 
@@ -1106,21 +1829,15 @@
             <div class="tio2-stat-tile"><span>LOADING MATRIX</span><strong>2–10 wt% in Ag/PPy</strong></div>
             <div class="tio2-stat-tile"><span>PRESENTATION</span><strong>NCQTAM-2026 · REVA Univ.</strong></div>
           </div>
-
-          <div class="exhibit-hint-bar">
-            <span class="exhibit-hint-chip">Drag 3D TiO₂ + Ag/PPy lattice to orbit · NCQTAM-2026</span>
-          </div>
         </div>
       </div>
     `;
 
     const wrap = container.querySelector('#tio2-canvas-wrap');
-    const canvas = container.querySelector('.exhibit-3d-canvas');
     const strip = container.querySelector('#tio2-synthesis-strip');
     const modeBtns = container.querySelectorAll('[data-tio2-mode]');
     const state = { rotX: 0.34, rotY: 0.48, px: 0, py: 0, dragging: false };
 
-    // Anatase + Ag/PPy unit structure atoms
     const atoms = [
       { x: 0, y: 0, z: 0, r: 11, color: '#22d3ee', label: 'Ti⁴⁺' },
       { x: -0.75, y: -0.45, z: 0.45, r: 8, color: '#38bdf8', label: 'O²⁻' },
@@ -1141,107 +1858,27 @@
       [1, 7], [2, 8], [5, 9], [6, 10]
     ];
 
-    const canvasCtrl = setupHiDpiCanvas(canvas, session);
-    let usingWebGL = false;
+    attachDragOrbit(wrap, session, state);
 
-    function drawCanvasLattice(t) {
-      if (usingWebGL || !canvasCtrl) return;
-      const { width, height, ctx } = canvasCtrl.getSize();
-      ctx.clearRect(0, 0, width, height);
-
-      const cx = width > 780 ? width * 0.65 : width * 0.50;
-      const cy = height * 0.50;
-      const scale = Math.min(width, height) * 0.30;
-
-      // Clean orbital glow
-      const glow = ctx.createRadialGradient(cx, cy, scale * 0.1, cx, cy, scale * 1.45);
-      glow.addColorStop(0, 'rgba(34, 211, 238, 0.16)');
-      glow.addColorStop(0.55, 'rgba(139, 92, 246, 0.09)');
-      glow.addColorStop(1, 'rgba(7, 10, 18, 0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, scale * 1.45, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Polymer matrix rings
-      ctx.beginPath();
-      for (let i = 0; i <= 72; i++) {
-        const ang = (i / 72) * Math.PI * 2;
-        const p = project3D(Math.cos(ang) * 1.38, Math.sin(ang) * 0.15, Math.sin(ang) * 1.38, state.rotX + 0.25, state.rotY, cx, cy, scale, 4.8);
-        if (i === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      }
-      ctx.strokeStyle = 'rgba(167, 139, 250, 0.28)';
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-
-      const projected = atoms.map((a, idx) => {
-        const p = project3D(a.x, a.y, a.z, state.rotX, state.rotY, cx, cy, scale, 4.6);
-        return { ...p, ...a, idx };
-      });
-
-      // Bonds first
-      bonds.forEach(([i, j]) => {
-        const a = projected[i];
-        const b = projected[j];
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.34)';
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-      });
-
-      // Depth-sorted spheres
-      projected.sort((a, b) => a.z - b.z).forEach((a) => {
-        const rad = a.r * a.scale;
-        const grad = ctx.createRadialGradient(a.x - rad * 0.3, a.y - rad * 0.3, rad * 0.12, a.x, a.y, rad);
-        grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(0.35, a.color);
-        grad.addColorStop(1, '#0b1120');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, rad, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (a.z > -0.25) {
-          ctx.font = '600 10px "Space Grotesk", sans-serif';
-          ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
-          ctx.fillText(a.label, a.x + rad + 5, a.y + 3);
-        }
-      });
-
-      // Subtle floating characterization ring badge
-      ctx.font = '600 10px "Space Grotesk", sans-serif';
-      ctx.fillStyle = 'rgba(34, 211, 238, 0.72)';
-      ctx.fillText('Ag/PPy–TiO₂ ANATASE UNIT · 18nm', cx - 88, cy + scale * 1.24 + Math.sin(t * 1.4) * 2);
-    }
-
-    attachDragOrbit(wrap, session, state, () => drawCanvasLattice(0));
-    session.startLoop((dt, t) => {
-      if (!state.dragging) state.rotY += dt * 0.28;
-      drawCanvasLattice(t);
-    });
-
-    // Optional Three.js WebGL upgrade on real desktop hardware
     loadThreeOnce().then((THREE) => {
-      if (!THREE || session.isDisposed()) return;
+      if (!THREE || session.isDisposed() || !wrap.isConnected) return;
       try {
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(300, rect.width);
+        const h = Math.max(260, rect.height);
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        const rect = wrap.getBoundingClientRect();
-        renderer.setSize(Math.max(300, rect.width), Math.max(260, rect.height));
+        renderer.setSize(w, h);
         renderer.domElement.className = 'exhibit-3d-canvas';
-        renderer.domElement.setAttribute('aria-label', 'Interactive 3D Three.js Anatase TiO2 lattice');
+        renderer.domElement.dataset.renderer = 'three';
+        renderer.domElement.setAttribute('aria-label', 'Interactive 3D Anatase TiO2 crystal lattice');
 
-        if (canvasCtrl) canvasCtrl.detach();
         wrap.innerHTML = '';
         wrap.appendChild(renderer.domElement);
-        usingWebGL = true;
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(42, Math.max(300, rect.width) / Math.max(260, rect.height), 0.1, 100);
-        camera.position.set(rect.width > 780 ? -0.9 : 0, 0.2, 5.1);
+        const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+        camera.position.set(w > 780 ? -0.9 : 0, 0.2, 5.1);
 
         const group = new THREE.Group();
         scene.add(group);
@@ -1253,7 +1890,6 @@
         rimLight.position.set(-3, -2, 2);
         scene.add(rimLight);
 
-        const atomMeshes = [];
         atoms.forEach((a) => {
           const mat = new THREE.MeshStandardMaterial({
             color: a.color,
@@ -1265,7 +1901,6 @@
           const mesh = new THREE.Mesh(new THREE.SphereGeometry(a.r * 0.017, 24, 24), mat);
           mesh.position.set(a.x, a.y, a.z);
           group.add(mesh);
-          atomMeshes.push(mesh);
         });
 
         const bondMat = new THREE.MeshBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.45 });
@@ -1273,8 +1908,7 @@
           const pA = new THREE.Vector3(atoms[i].x, atoms[i].y, atoms[i].z);
           const pB = new THREE.Vector3(atoms[j].x, atoms[j].y, atoms[j].z);
           const dir = new THREE.Vector3().subVectors(pB, pA);
-          const len = dir.length();
-          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, len, 10), bondMat);
+          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, dir.length(), 10), bondMat);
           cyl.position.copy(pA).add(dir.multiplyScalar(0.5));
           cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3().subVectors(pB, pA).normalize());
           group.add(cyl);
@@ -1290,27 +1924,26 @@
         const onGlResize = () => {
           if (session.isDisposed() || !wrap.isConnected) return;
           const r2 = wrap.getBoundingClientRect();
-          const w = Math.max(300, r2.width);
-          const h = Math.max(260, r2.height);
-          camera.aspect = w / h;
-          camera.position.x = w > 780 ? -0.9 : 0;
+          const nw = Math.max(300, r2.width);
+          const nh = Math.max(260, r2.height);
+          camera.aspect = nw / nh;
+          camera.position.x = nw > 780 ? -0.9 : 0;
           camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
+          renderer.setSize(nw, nh);
         };
         window.addEventListener('resize', onGlResize);
         session.onCleanup(() => {
           window.removeEventListener('resize', onGlResize);
-          renderer.dispose();
+          disposeThreeScene(scene, renderer);
         });
 
-        session.startLoop(() => {
+        session.startLoop((dt) => {
+          if (!state.dragging) state.rotY += dt * 0.25;
           group.rotation.x = state.rotX;
           group.rotation.y = state.rotY;
           renderer.render(scene, camera);
         });
-      } catch (_) {
-        usingWebGL = false;
-      }
+      } catch (_) {}
     });
 
     modeBtns.forEach((btn) => {
@@ -1374,11 +2007,11 @@
       `,
       pathsnap: `
         <div class="drawer-spec-diagram">
-          <div class="drawer-spec-pill">COLLABORATIVE HACKATHON BUILD</div>
+          <div class="drawer-spec-pill">COLLABORATIVE GROUP BUILD</div>
           <h4>Noisy GPS → HMM / Viterbi Road Matching</h4>
           <ul>
-            <li>Backend FastAPI + Python pipeline snapping raw GPS sequences onto connected road networks using ML &amp; Viterbi decoding.</li>
-            <li>Evaluated across a two-laptop deployment setup with an interactive React/Vite inspection interface and docs.</li>
+            <li>Group machine-learning pipeline snapping noisy GPS traces onto connected road networks using HMM &amp; Viterbi decoding.</li>
+            <li>Evaluated across FastAPI services, a React/Vite evaluator interface, and a two-laptop deployment setup.</li>
           </ul>
         </div>
       `,
@@ -1387,8 +2020,8 @@
           <div class="drawer-spec-pill">C/C++ &amp; SOFTWARE ENGINEERING</div>
           <h4>Role-Based Record Operations &amp; Specs</h4>
           <ul>
-            <li>Contributed admin authentication, role-based menu routing, and student record create/view/search workflows.</li>
-            <li>Authored structured SRS &amp; SADS documentation covering system overview, UX design, open issues, and appendices.</li>
+            <li>Group software engineering application supporting admin authentication, role-based menu routing, and student record create/view/search workflows.</li>
+            <li>Paired with structured SRS &amp; SADS documentation covering system overview, UX design, open issues, and appendices.</li>
           </ul>
         </div>
       `,

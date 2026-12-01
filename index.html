@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" href="favicon.png?v=2">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=5.3">
+  <link rel="stylesheet" href="css/style.css?v=6.0">
 </head>
 <body class="theme-space">
   <a href="#scroll-container" class="skip-link">Skip to main content</a>
@@ -360,46 +360,37 @@
     <!-- SELECTED WORK — 3D EXHIBITION GALLERY     -->
     <!-- ========================================== -->
     <section class="act-section act-lab" id="act-03" data-act="3" data-project-theme="pictournic">
-      <div class="exhibition-top-bar">
-        <div class="exhibition-heading">
-          <span class="act-tag tag-cyan">03 · WORK EXHIBITION</span>
-          <h2 class="lab-headline">
-            Selected <span class="text-gradient-cyan-purple">Engineering</span> &amp; Research.
-          </h2>
+      <!-- Unobtrusive Top Index Navigation Strip (Strictly Above 3D Stage) -->
+      <header class="exhibition-nav-strip">
+        <div class="exhibit-nav-left">
+          <span class="act-tag tag-cyan">03 · SELECTED WORK</span>
+          <span class="exhibit-active-label" id="exhibit-active-label">01 / 07 · Pictournic</span>
         </div>
-        <button type="button" class="btn-exhibit-index" id="btn-view-all-projects">
-          <span>ALL 7 PROJECTS</span>
-          <span aria-hidden="true">⊞</span>
-        </button>
-      </div>
 
-      <div class="exhibition-shell" id="exhibition-shell" data-active-project="pictournic">
-        <!-- Interactive Project-Specific 3D Stage -->
+        <nav class="exhibit-index-bar" aria-label="Work project navigation">
+          <button type="button" class="index-step-btn" id="btn-prev-project" aria-label="Previous project">←</button>
+          <div class="exhibit-num-list" id="lab-projects-list" role="navigation" aria-label="Select project number"></div>
+          <button type="button" class="index-step-btn" id="btn-next-project" aria-label="Next project">→</button>
+          <span class="index-divider" aria-hidden="true"></span>
+          <button type="button" class="btn-exhibit-index" id="btn-view-all-projects">All 7 ⊞</button>
+        </nav>
+      </header>
+
+      <!-- Borderless Spatial Exhibition Stage -->
+      <div class="exhibition-shell" id="exhibition-shell" data-active-project="pictournic" data-layout="orbital-center">
         <div class="lab-specimen-stage" id="lab-specimen-stage" aria-label="Interactive 3D project stage"></div>
 
-        <!-- Subtle Editorial Readability Scrim -->
+        <!-- Layout-Aware Subtle Scrim -->
         <div class="exhibition-scrim" aria-hidden="true"></div>
 
-        <!-- Minimal Floating Editorial Overlay -->
+        <!-- De-Cluttered Initial Editorial Overlay -->
         <div class="exhibition-editorial" aria-live="polite">
-          <span class="exhibit-attr-pill" id="featured-attribution-badge">01 · Web Developer Intern · Jun–Jul 2026</span>
-          <h3 class="exhibit-title" id="featured-title">Pictournic: Travel &amp; Creative Portal</h3>
+          <span class="exhibit-eyebrow" id="featured-attribution-badge">01 / 07 · Web Developer Intern · Live Production</span>
+          <h2 class="exhibit-title" id="featured-title">Pictournic</h2>
           <p class="exhibit-summary" id="featured-summary">
-            Live custom travel portal featuring interactive India mapping, destination globe exploration, recommendation tools, and user inquiry workflows.
+            Live custom travel portal built during my internship, connecting destination globe exploration with interactive regional India discovery.
           </p>
-          <p class="exhibit-outcome" id="featured-outcome">
-            Shipped to production at pictournic.com using HTML, CSS, JavaScript &amp; MERN-related web technologies.
-          </p>
-          <div class="exhibit-metrics-row" id="featured-metrics-grid"></div>
-          <div class="exhibit-tech-row" id="featured-tech-stack"></div>
           <div class="exhibit-actions-row" id="featured-actions-container"></div>
-        </div>
-
-        <!-- Compact Bottom Floating Exhibition Dock -->
-        <div class="exhibition-dock">
-          <button type="button" class="dock-step-btn" id="btn-prev-project" aria-label="Previous project">← Prev</button>
-          <div class="exhibition-dock-list" id="lab-projects-list" role="navigation" aria-label="Select featured project"></div>
-          <button type="button" class="dock-step-btn" id="btn-next-project" aria-label="Next project">Next →</button>
         </div>
       </div>
     </section>
@@ -851,6 +842,7 @@
       </div>
 
       <div class="modal-body drawer-body" id="modal-project-body">
+        <div class="drawer-metrics-row" id="modal-metrics-row"></div>
         <div id="modal-visual-wrap"></div>
         <div class="drawer-detail-block">
           <h4>THE CHALLENGE</h4>
@@ -976,7 +968,7 @@
                 <strong>PathSnap — GPS Trajectory &amp; Map-Matching Engine (Group Project)</strong>
                 <span class="resume-entry-date">Python · FastAPI · React · HMM/Viterbi</span>
               </div>
-              <p>Collaborated on reconstructing noisy GPS routes onto road networks using ML and HMM/Viterbi decoding across FastAPI endpoints, a React/Vite evaluator UI, two-laptop deployment, and technical docs.</p>
+              <p>Group machine-learning project reconstructing noisy GPS traces onto road networks using HMM/Viterbi decoding across FastAPI endpoints, a React/Vite evaluator UI, two-laptop deployment, and technical docs.</p>
             </div>
             <div class="resume-entry">
               <div class="resume-entry-header">
@@ -990,7 +982,7 @@
                 <strong>Student Record System (Group Project)</strong>
                 <span class="resume-entry-date">C / C++ · SRS &amp; SADS</span>
               </div>
-              <p>Contributed admin authentication, role-based CLI menu navigation, record create/view/search workflows in C/C++, and complete SRS &amp; SADS software engineering specifications.</p>
+              <p>Group software engineering project implementing admin authentication, role-based CLI navigation, record create/view/search workflows in C/C++, and SRS &amp; SADS software specifications.</p>
             </div>
           </div>
 
@@ -1060,8 +1052,8 @@
   <!-- Scripts -->
   <script src="js/space-canvas.js?v=3.5"></script>
   <script src="js/audio.js?v=3.3"></script>
-  <script src="js/lab-visuals.js?v=2.0"></script>
-  <script src="js/projects.js?v=5.1"></script>
+  <script src="js/lab-visuals.js?v=3.0"></script>
+  <script src="js/projects.js?v=6.0"></script>
   <script src="js/collage.js?v=3.3"></script>
   <script src="js/main.js?v=3.4"></script>
 </body>

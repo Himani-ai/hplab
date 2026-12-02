@@ -3171,228 +3171,1167 @@
     });
   }
 
+  /* ========================================================================
+     06 — CAMPUSTRADE: Three.js 3D Digital Campus Marketplace Atrium
+     ======================================================================== */
+  function buildCampusCardTexture(THREE, item) {
+    const c = document.createElement('canvas');
+    c.width = 384;
+    c.height = 480;
+    const ctx = c.getContext('2d');
+
+    // Deep charcoal storefront card base
+    const grad = ctx.createLinearGradient(0, 0, 0, 480);
+    grad.addColorStop(0, '#161527');
+    grad.addColorStop(1, '#0c0b16');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 384, 480);
+
+    // Subtle border frame
+    ctx.strokeStyle = 'rgba(129, 140, 248, 0.34)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(10, 10, 364, 460);
+
+    // Upper product preview bay
+    ctx.fillStyle = item.bayBg;
+    ctx.fillRect(26, 26, 332, 206);
+
+    // Category pill
+    ctx.fillStyle = 'rgba(12, 11, 22, 0.78)';
+    ctx.fillRect(40, 40, 138, 32);
+    ctx.font = '600 15px monospace';
+    ctx.fillStyle = item.accentHex;
+    ctx.fillText(item.category.toUpperCase(), 52, 61);
+
+    // Condition badge
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.18)';
+    ctx.fillRect(244, 40, 100, 32);
+    ctx.font = '600 14px monospace';
+    ctx.fillStyle = '#fcd34d';
+    ctx.fillText(item.condition.toUpperCase(), 255, 61);
+
+    // Clean geometric product emblem in center of preview bay
+    ctx.save();
+    ctx.translate(192, 144);
+    ctx.strokeStyle = item.accentHex;
+    ctx.fillStyle = item.accentHex;
+    ctx.lineWidth = 5;
+    if (item.icon === 'book') {
+      ctx.strokeRect(-44, -32, 42, 64);
+      ctx.strokeRect(2, -32, 42, 64);
+      ctx.beginPath();
+      ctx.moveTo(-28, -12);
+      ctx.lineTo(-14, -12);
+      ctx.moveTo(14, -12);
+      ctx.lineTo(28, -12);
+      ctx.stroke();
+    } else if (item.icon === 'calc') {
+      ctx.strokeRect(-34, -42, 68, 84);
+      ctx.fillRect(-22, -30, 44, 18);
+      for (let r = 0; r < 2; r++) {
+        for (let col = 0; col < 3; col++) {
+          ctx.fillRect(-22 + col * 17, -2 + r * 17, 10, 10);
+        }
+      }
+    } else if (item.icon === 'bag') {
+      ctx.strokeRect(-34, -26, 68, 66);
+      ctx.beginPath();
+      ctx.arc(0, -26, 16, Math.PI, 0);
+      ctx.stroke();
+      ctx.strokeRect(-20, 4, 40, 22);
+    } else if (item.icon === 'audio') {
+      ctx.beginPath();
+      ctx.arc(0, -4, 36, Math.PI, 0);
+      ctx.stroke();
+      ctx.fillRect(-42, -6, 14, 34);
+      ctx.fillRect(28, -6, 14, 34);
+    } else if (item.icon === 'notes') {
+      ctx.strokeRect(-32, -38, 64, 76);
+      ctx.beginPath();
+      ctx.moveTo(-18, -16);
+      ctx.lineTo(18, -16);
+      ctx.moveTo(-18, 2);
+      ctx.lineTo(18, 2);
+      ctx.moveTo(-18, 20);
+      ctx.lineTo(8, 20);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(-26, -12);
+      ctx.lineTo(26, -12);
+      ctx.lineTo(14, -36);
+      ctx.lineTo(-14, -36);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -12);
+      ctx.lineTo(0, 32);
+      ctx.moveTo(-24, 32);
+      ctx.lineTo(24, 32);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Title (2 lines)
+    ctx.font = '600 24px sans-serif';
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillText(item.shortLine1, 28, 280);
+    if (item.shortLine2) {
+      ctx.fillText(item.shortLine2, 28, 312);
+    }
+
+    // Price & Seller footer
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(28, 368);
+    ctx.lineTo(356, 368);
+    ctx.stroke();
+
+    ctx.font = '700 30px monospace';
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText(`Rs.${item.price}`, 28, 418);
+
+    ctx.font = '500 16px monospace';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText(`#${item.id} · ${item.seller}`, 225, 416);
+
+    ctx.font = '500 13px monospace';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('PG ITEM + MONGO DOC', 28, 450);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  function buildCampusVaultTexture(THREE, title, sub, accent) {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#0f1021';
+    ctx.fillRect(0, 0, 512, 256);
+
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(12, 12, 488, 232);
+
+    ctx.font = '700 24px monospace';
+    ctx.fillStyle = accent;
+    ctx.fillText(title, 34, 88);
+
+    ctx.font = '500 19px monospace';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillText(sub, 34, 144);
+
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.24)';
+    ctx.fillRect(34, 182, 320, 10);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
   function mountCampusTradeVisual(container, project, session) {
-    const dbFocus = {
-      all: 'Collaborative Next.js + React + TypeScript storefront pairing PostgreSQL relational integrity with MongoDB flexible listing documents.',
-      postgres: 'PostgreSQL Vault: Normalized users, verified campus listings, order states, and transactional consistency.',
-      mongo: 'MongoDB Vault: Flexible schema documents for rich item attributes, category tags, media metadata, and peer reviews.'
-    };
+    // Grounded in Progamer24/CampusTrade-DBMS-Project sample listings & hybrid schema
+    const catalog = [
+      {
+        id: 1,
+        title: 'Engineering Mathematics Textbook',
+        shortLine1: 'Engineering Math',
+        shortLine2: 'Textbook',
+        category: 'Books',
+        condition: 'Good',
+        price: '450',
+        seller: 'Aarav',
+        icon: 'book',
+        bayBg: 'rgba(99, 102, 241, 0.16)',
+        accentHex: '#a5b4fc',
+        pgRow: 'items.id=1 · price=450.00 · status="Active"',
+        mongoDoc: 'postgresItemId: 1 · subject/edition tags + peer notes'
+      },
+      {
+        id: 2,
+        title: 'Scientific Calculator',
+        shortLine1: 'Scientific',
+        shortLine2: 'Calculator',
+        category: 'Electronics',
+        condition: 'Like New',
+        price: '650',
+        seller: 'Riya',
+        icon: 'calc',
+        bayBg: 'rgba(129, 140, 248, 0.18)',
+        accentHex: '#c7d2fe',
+        pgRow: 'items.id=2 · price=650.00 · status="Active"',
+        mongoDoc: 'postgresItemId: 2 · model specs, case included, reviews'
+      },
+      {
+        id: 3,
+        title: 'Canvas Backpack',
+        shortLine1: 'Canvas Campus',
+        shortLine2: 'Backpack',
+        category: 'Accessories',
+        condition: 'Good',
+        price: '800',
+        seller: 'Meera',
+        icon: 'bag',
+        bayBg: 'rgba(245, 158, 11, 0.15)',
+        accentHex: '#fcd34d',
+        pgRow: 'items.id=3 · price=800.00 · status="Active"',
+        mongoDoc: 'postgresItemId: 3 · sleeve dimensions, fabric care, rating'
+      },
+      {
+        id: 4,
+        title: 'Wireless Headphones',
+        shortLine1: 'Wireless',
+        shortLine2: 'Headphones',
+        category: 'Electronics',
+        condition: 'Good',
+        price: '1,200',
+        seller: 'Kabir',
+        icon: 'audio',
+        bayBg: 'rgba(99, 102, 241, 0.18)',
+        accentHex: '#a5b4fc',
+        pgRow: 'items.id=4 · price=1200.00 · status="Active"',
+        mongoDoc: 'postgresItemId: 4 · battery/cable metadata & buyer feedback'
+      },
+      {
+        id: 5,
+        title: 'Field Notes Journal Set',
+        shortLine1: 'Field Notes',
+        shortLine2: 'Journal Set',
+        category: 'Books',
+        condition: 'Like New',
+        price: '250',
+        seller: 'Anaya',
+        icon: 'notes',
+        bayBg: 'rgba(245, 158, 11, 0.14)',
+        accentHex: '#fde68a',
+        pgRow: 'items.id=5 · price=250.00 · order_items unique lock',
+        mongoDoc: 'postgresItemId: 5 · pack count, paper grid specs, review'
+      },
+      {
+        id: 6,
+        title: 'Desk Lamp',
+        shortLine1: 'Adjustable Study',
+        shortLine2: 'Desk Lamp',
+        category: 'Accessories',
+        condition: 'Fair',
+        price: '550',
+        seller: 'Vihaan',
+        icon: 'lamp',
+        bayBg: 'rgba(129, 140, 248, 0.15)',
+        accentHex: '#c7d2fe',
+        pgRow: 'items.id=6 · price=550.00 · status="Active"',
+        mongoDoc: 'postgresItemId: 6 · warm-light bulb & neck specs'
+      }
+    ];
+
+    let activeCat = 'All';
+    let selectedId = 1;
 
     container.innerHTML = `
       <div class="exhibit-world exhibit-campustrade" data-world="campustrade">
-        <div class="campus-3d-architecture" id="campus-arch-3d">
-          <div class="campus-app-layer">
-            <span class="campus-tier-label">TWO-PERSON COLLABORATIVE APPLICATION TIER</span>
-            <strong>Next.js · React · TypeScript</strong>
-            <p>Campus marketplace co-built jointly with a teammate</p>
+        <div class="exhibit-canvas-wrap" id="campustrade-canvas-wrap">
+          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D CampusTrade digital marketplace showcase"></canvas>
+        </div>
+
+        <div class="campus-ui-layer">
+          <!-- Top-Left Category & Storefront Filter Bar -->
+          <div class="campus-discovery-bar">
+            <span class="campus-collab-tag">2-PERSON COLLABORATIVE PROJECT · HYBRID POSTGRESQL + MONGODB</span>
+            <div class="campus-cat-pills" role="group" aria-label="Filter campus marketplace categories">
+              <button type="button" class="campus-cat-btn is-active" data-campus-cat="All" aria-pressed="true">All Items (6)</button>
+              <button type="button" class="campus-cat-btn" data-campus-cat="Books" aria-pressed="false">Books</button>
+              <button type="button" class="campus-cat-btn" data-campus-cat="Electronics" aria-pressed="false">Electronics</button>
+              <button type="button" class="campus-cat-btn" data-campus-cat="Accessories" aria-pressed="false">Accessories</button>
+            </div>
           </div>
 
-          <div class="campus-bridges" aria-hidden="true">
-            <span class="campus-bridge-line left">RELATIONAL SQL</span>
-            <span class="campus-bridge-line right">FLEXIBLE DOCUMENTS</span>
-          </div>
+          <!-- Right-Side Listing Preview & Polyglot Data Split Inspector -->
+          <aside class="campus-inspector-panel" aria-label="CampusTrade listing and hybrid database inspector">
+            <div class="campus-panel-head">
+              <span class="campus-panel-eyebrow">CAMPUS STOREFRONT INSPECTOR</span>
+              <span class="campus-preview-badge">SAMPLE REPO LISTINGS</span>
+            </div>
 
-          <div class="campus-vault-row">
-            <button type="button" class="campus-vault-card pg-vault" data-campus-db="postgres" aria-pressed="false">
-              <span class="campus-db-pill">RELATIONAL ENGINE</span>
-              <strong>PostgreSQL</strong>
-              <ul>
-                <li>Users &amp; Campus Auth</li>
-                <li>Listings Core Index</li>
-                <li>Transactions</li>
-              </ul>
-            </button>
+            <div class="campus-item-selector" role="group" aria-label="Select sample campus listing">
+              ${catalog
+                .map(
+                  (it) => `
+                  <button type="button" class="campus-slot-btn ${it.id === 1 ? 'is-active' : ''}" data-campus-item="${it.id}" aria-pressed="${it.id === 1 ? 'true' : 'false'}">
+                    #0${it.id}
+                  </button>
+                `
+                )
+                .join('')}
+            </div>
 
-            <button type="button" class="campus-vault-card mongo-vault" data-campus-db="mongo" aria-pressed="false">
-              <span class="campus-db-pill">DOCUMENT ENGINE</span>
-              <strong>MongoDB</strong>
-              <ul>
-                <li>Flexible Item Specs</li>
-                <li>Seller Reviews &amp; Tags</li>
-                <li>Media Metadata</li>
-              </ul>
-            </button>
-          </div>
+            <div class="campus-selected-card">
+              <div class="campus-sel-meta">
+                <span class="campus-sel-cat" id="campus-sel-cat">Books · Good</span>
+                <strong class="campus-sel-price" id="campus-sel-price">₹450</strong>
+              </div>
+              <h4 class="campus-sel-title" id="campus-sel-title">Engineering Mathematics Textbook</h4>
+              <span class="campus-sel-seller" id="campus-sel-seller">Listed by Aarav · Campus Community</span>
+            </div>
 
-          <div class="campus-focus-caption" id="campus-focus-caption">
-            ${escapeHtml(dbFocus.all)}
-          </div>
+            <div class="campus-db-split">
+              <div class="campus-db-box is-pg">
+                <span class="db-box-tag">POSTGRESQL · AUTHORITATIVE SQL</span>
+                <code id="campus-pg-code">items.id=1 · price=450.00 · status="Active"</code>
+              </div>
+              <div class="campus-db-box is-mongo">
+                <span class="db-box-tag">MONGODB · FLEXIBLE COMPANION</span>
+                <code id="campus-mongo-code">postgresItemId: 1 · subject/edition tags + peer notes</code>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     `;
 
-    const arch = container.querySelector('#campus-arch-3d');
-    attachSpatialParallax(container, arch, session);
+    const wrap = container.querySelector('#campustrade-canvas-wrap');
+    const catBtns = container.querySelectorAll('[data-campus-cat]');
+    const slotBtns = container.querySelectorAll('[data-campus-item]');
+    const selCatEl = container.querySelector('#campus-sel-cat');
+    const selPriceEl = container.querySelector('#campus-sel-price');
+    const selTitleEl = container.querySelector('#campus-sel-title');
+    const selSellerEl = container.querySelector('#campus-sel-seller');
+    const pgCodeEl = container.querySelector('#campus-pg-code');
+    const mongoCodeEl = container.querySelector('#campus-mongo-code');
 
-    const vaultBtns = container.querySelectorAll('[data-campus-db]');
-    const captionEl = container.querySelector('#campus-focus-caption');
-    let selected = 'all';
+    function syncInspectorUI() {
+      const item = catalog.find((c) => c.id === selectedId) || catalog[0];
+      if (selCatEl) selCatEl.textContent = `${item.category} · ${item.condition}`;
+      if (selPriceEl) selPriceEl.textContent = `₹${item.price}`;
+      if (selTitleEl) selTitleEl.textContent = item.title;
+      if (selSellerEl) selSellerEl.textContent = `Listed by ${item.seller} · Campus Exchange`;
+      if (pgCodeEl) pgCodeEl.textContent = item.pgRow;
+      if (mongoCodeEl) mongoCodeEl.textContent = item.mongoDoc;
 
-    vaultBtns.forEach((btn) => {
+      slotBtns.forEach((b) => {
+        const idNum = Number(b.dataset.campusItem);
+        const rec = catalog.find((c) => c.id === idNum);
+        const inFilter = activeCat === 'All' || (rec && rec.category === activeCat);
+        const active = idNum === selectedId;
+        b.classList.toggle('is-active', active);
+        b.classList.toggle('is-muted', !inFilter);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    catBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const target = btn.dataset.campusDb;
-        selected = selected === target ? 'all' : target;
-        vaultBtns.forEach((b) => {
-          const active = b.dataset.campusDb === selected;
-          b.classList.toggle('is-selected', active);
+        activeCat = btn.dataset.campusCat;
+        catBtns.forEach((b) => {
+          const active = b.dataset.campusCat === activeCat;
+          b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-        captionEl.textContent = dbFocus[selected];
+        const matching = activeCat === 'All' ? catalog : catalog.filter((c) => c.category === activeCat);
+        if (matching.length && !matching.some((c) => c.id === selectedId)) {
+          selectedId = matching[0].id;
+        }
+        syncInspectorUI();
       });
+    });
+
+    slotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedId = Number(btn.dataset.campusItem);
+        syncInspectorUI();
+      });
+    });
+
+    syncInspectorUI();
+
+    loadThreeOnce().then((THREE) => {
+      if (!THREE || session.isDisposed() || !wrap.isConnected) return;
+
+      let renderer;
+      let scene;
+      try {
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(300, rect.width);
+        const h = Math.max(250, rect.height);
+
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.domElement.className = 'exhibit-3d-canvas';
+        renderer.domElement.dataset.renderer = 'three';
+        renderer.domElement.setAttribute('aria-label', '3D CampusTrade marketplace atrium and hybrid database vaults');
+
+        wrap.innerHTML = '';
+        wrap.appendChild(renderer.domElement);
+
+        scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(37, w / h, 0.1, 100);
+
+        scene.add(new THREE.AmbientLight(0xdbeafe, 0.98));
+        const warmKey = new THREE.DirectionalLight(0xfef3c7, 1.75);
+        warmKey.position.set(3.5, 5.5, 4.5);
+        scene.add(warmKey);
+        const indigoRim = new THREE.DirectionalLight(0x818cf8, 1.35);
+        indigoRim.position.set(-4.5, 3.0, -3.0);
+        scene.add(indigoRim);
+
+        const stagePivot = new THREE.Group();
+        scene.add(stagePivot);
+
+        const atriumGroup = new THREE.Group();
+        stagePivot.add(atriumGroup);
+
+        // 1. Brushed Charcoal Atrium Platform + Subtle Rings
+        const baseDisc = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.35, 2.48, 0.08, 64),
+          new THREE.MeshStandardMaterial({ color: 0x0d0d1a, roughness: 0.55, metalness: 0.35 })
+        );
+        baseDisc.position.y = -1.08;
+        atriumGroup.add(baseDisc);
+
+        const outerHalo = new THREE.Mesh(
+          new THREE.RingGeometry(2.28, 2.33, 64),
+          new THREE.MeshBasicMaterial({ color: 0x818cf8, side: THREE.DoubleSide, transparent: true, opacity: 0.34 })
+        );
+        outerHalo.rotation.x = -Math.PI / 2;
+        outerHalo.position.y = -1.035;
+        atriumGroup.add(outerHalo);
+
+        const innerHalo = new THREE.Mesh(
+          new THREE.RingGeometry(1.42, 1.45, 64),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide, transparent: true, opacity: 0.28 })
+        );
+        innerHalo.rotation.x = -Math.PI / 2;
+        innerHalo.position.y = -1.034;
+        atriumGroup.add(innerHalo);
+
+        // 2. Dual Database Plinths (PostgreSQL Left, MongoDB Right)
+        const vaultSideMat = new THREE.MeshStandardMaterial({ color: 0x131326, roughness: 0.38, metalness: 0.45 });
+
+        const pgTex = buildCampusVaultTexture(THREE, 'POSTGRESQL VAULT', 'users · items · orders', '#818cf8');
+        const pgGeo = new THREE.BoxGeometry(1.42, 0.2, 0.86);
+        const pgTopMat = new THREE.MeshStandardMaterial({ map: pgTex, roughness: 0.38, metalness: 0.22 });
+        const pgMesh = new THREE.Mesh(pgGeo, [vaultSideMat, vaultSideMat, pgTopMat, vaultSideMat, vaultSideMat, vaultSideMat]);
+        pgMesh.position.set(-0.88, -0.92, 0.26);
+        atriumGroup.add(pgMesh);
+        const pgEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(pgGeo),
+          new THREE.LineBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.68 })
+        );
+        pgMesh.add(pgEdges);
+
+        const mgTex = buildCampusVaultTexture(THREE, 'MONGODB COMPANION', 'postgresItemId · reviews', '#f59e0b');
+        const mgGeo = new THREE.BoxGeometry(1.42, 0.2, 0.86);
+        const mgTopMat = new THREE.MeshStandardMaterial({ map: mgTex, roughness: 0.38, metalness: 0.22 });
+        const mgMesh = new THREE.Mesh(mgGeo, [vaultSideMat, vaultSideMat, mgTopMat, vaultSideMat, vaultSideMat, vaultSideMat]);
+        mgMesh.position.set(0.88, -0.92, 0.26);
+        atriumGroup.add(mgMesh);
+        const mgEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(mgGeo),
+          new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.68 })
+        );
+        mgMesh.add(mgEdges);
+
+        // 3. Floating 3D Storefront Product Display Cards in Spatial Arc
+        const cardsArcGroup = new THREE.Group();
+        atriumGroup.add(cardsArcGroup);
+
+        const cardNodes = [];
+        const hitMeshes = [];
+        const arcAngles = [-1.18, -0.71, -0.24, 0.24, 0.71, 1.18];
+        const arcRadius = 1.95;
+
+        catalog.forEach((item, idx) => {
+          const holder = new THREE.Group();
+          const ang = arcAngles[idx];
+          const bx = Math.sin(ang) * arcRadius;
+          const bz = -Math.cos(ang) * 0.95 + 0.15;
+          const by = 0.28 + (idx % 2 === 0 ? 0.08 : -0.05);
+          holder.position.set(bx, by, bz);
+          holder.rotation.y = -ang * 0.52;
+          cardsArcGroup.add(holder);
+
+          const frontTex = buildCampusCardTexture(THREE, item);
+          const bodyMat = new THREE.MeshStandardMaterial({
+            color: 0x151426,
+            roughness: 0.32,
+            metalness: 0.42,
+            transparent: true,
+            opacity: 0.96
+          });
+          const faceMat = new THREE.MeshStandardMaterial({
+            map: frontTex,
+            roughness: 0.34,
+            metalness: 0.15,
+            transparent: true,
+            opacity: 0.98
+          });
+
+          const cardGeo = new THREE.BoxGeometry(0.82, 1.04, 0.055);
+          const cardMesh = new THREE.Mesh(cardGeo, [bodyMat, bodyMat, bodyMat, bodyMat, faceMat, bodyMat]);
+          cardMesh.userData = { itemId: item.id };
+          holder.add(cardMesh);
+          hitMeshes.push(cardMesh);
+
+          const trimEdges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(cardGeo),
+            new THREE.LineBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.52 })
+          );
+          holder.add(trimEdges);
+
+          cardNodes.push({
+            id: item.id,
+            category: item.category,
+            holder,
+            basePos: new THREE.Vector3(bx, by, bz),
+            faceMat,
+            bodyMat,
+            trimEdges
+          });
+        });
+
+        // 4. Dual Data Stream Conduits from Active Product Tile to PostgreSQL & MongoDB Vaults
+        let activeBridgeId = -1;
+        let pgTube = null;
+        let mgTube = null;
+        let pgCurve = null;
+        let mgCurve = null;
+
+        const pgPulse = new THREE.Mesh(
+          new THREE.SphereGeometry(0.042, 14, 14),
+          new THREE.MeshBasicMaterial({ color: 0xa5b4fc })
+        );
+        const mgPulse = new THREE.Mesh(
+          new THREE.SphereGeometry(0.042, 14, 14),
+          new THREE.MeshBasicMaterial({ color: 0xfcd34d })
+        );
+        atriumGroup.add(pgPulse);
+        atriumGroup.add(mgPulse);
+
+        function rebuildDataBridges(itemId) {
+          const targetNode = cardNodes.find((n) => n.id === itemId) || cardNodes[0];
+          if (!targetNode) return;
+          activeBridgeId = targetNode.id;
+
+          if (pgTube) {
+            atriumGroup.remove(pgTube);
+            pgTube.geometry.dispose();
+            pgTube.material.dispose();
+          }
+          if (mgTube) {
+            atriumGroup.remove(mgTube);
+            mgTube.geometry.dispose();
+            mgTube.material.dispose();
+          }
+
+          const startPt = targetNode.basePos.clone().add(new THREE.Vector3(0, -0.48, 0.05));
+          const pgEnd = new THREE.Vector3(-0.88, -0.8, 0.26);
+          const mgEnd = new THREE.Vector3(0.88, -0.8, 0.26);
+
+          pgCurve = new THREE.CatmullRomCurve3([
+            startPt,
+            new THREE.Vector3((startPt.x - 0.88) * 0.5, -0.42, 0.32),
+            pgEnd
+          ]);
+          mgCurve = new THREE.CatmullRomCurve3([
+            startPt,
+            new THREE.Vector3((startPt.x + 0.88) * 0.5, -0.42, 0.32),
+            mgEnd
+          ]);
+
+          pgTube = new THREE.Mesh(
+            new THREE.TubeGeometry(pgCurve, 24, 0.016, 8, false),
+            new THREE.MeshBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.65 })
+          );
+          mgTube = new THREE.Mesh(
+            new THREE.TubeGeometry(mgCurve, 24, 0.016, 8, false),
+            new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65 })
+          );
+          atriumGroup.add(pgTube);
+          atriumGroup.add(mgTube);
+        }
+
+        rebuildDataBridges(selectedId);
+
+        function frameAtrium(width, height) {
+          const wide = width > 980;
+          camera.aspect = width / height;
+          camera.position.set(0, wide ? 0.65 : 0.78, wide ? 5.65 : 5.85);
+          camera.lookAt(0, -0.15, 0);
+          camera.updateProjectionMatrix();
+          // Frame between left editorial/bar and right inspector
+          stagePivot.position.set(wide ? 0.06 : 0, wide ? 0.36 : 0.04, 0);
+        }
+        frameAtrium(w, h);
+
+        const raycaster = new THREE.Raycaster();
+        const pointerNdc = new THREE.Vector2();
+        let dragging = false;
+        let dragDist = 0;
+        let lastX = 0;
+        let targetYaw = 0.08;
+        let curYaw = 0.08;
+
+        const onPointerDown = (e) => {
+          dragging = true;
+          dragDist = 0;
+          lastX = e.clientX;
+          wrap.classList.add('is-dragging');
+        };
+
+        const onPointerMove = (e) => {
+          const r = renderer.domElement.getBoundingClientRect();
+          pointerNdc.x = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+          pointerNdc.y = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
+
+          if (dragging) {
+            const dx = e.clientX - lastX;
+            dragDist += Math.abs(dx);
+            lastX = e.clientX;
+            targetYaw = Math.max(-0.58, Math.min(0.58, targetYaw + dx * 0.006));
+            return;
+          }
+
+          raycaster.setFromCamera(pointerNdc, camera);
+          const hits = raycaster.intersectObjects(hitMeshes, false);
+          renderer.domElement.style.cursor = hits.length ? 'pointer' : 'grab';
+        };
+
+        const onPointerUp = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          wrap.classList.remove('is-dragging');
+          if (dragDist < 6) {
+            const r = renderer.domElement.getBoundingClientRect();
+            pointerNdc.x = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+            pointerNdc.y = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
+            raycaster.setFromCamera(pointerNdc, camera);
+            const hits = raycaster.intersectObjects(hitMeshes, false);
+            if (hits.length && hits[0].object.userData.itemId) {
+              selectedId = hits[0].object.userData.itemId;
+              syncInspectorUI();
+            }
+          }
+        };
+
+        const onResize = () => {
+          if (session.isDisposed() || !wrap.isConnected) return;
+          const r2 = wrap.getBoundingClientRect();
+          const nw = Math.max(300, r2.width);
+          const nh = Math.max(250, r2.height);
+          renderer.setSize(nw, nh);
+          frameAtrium(nw, nh);
+        };
+
+        renderer.domElement.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+        window.addEventListener('resize', onResize);
+
+        session.onCleanup(() => {
+          renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+          window.removeEventListener('resize', onResize);
+          disposeThreeScene(scene, renderer);
+        });
+
+        session.startLoop((dt, t) => {
+          if (activeBridgeId !== selectedId) {
+            rebuildDataBridges(selectedId);
+          }
+
+          curYaw += (targetYaw - curYaw) * Math.min(1, dt * 6);
+          atriumGroup.rotation.y = curYaw;
+
+          cardNodes.forEach((cn, idx) => {
+            const isSel = cn.id === selectedId;
+            const inCat = activeCat === 'All' || cn.category === activeCat;
+            const targetZ = cn.basePos.z + (isSel ? 0.28 : 0);
+            const targetY = cn.basePos.y + (isSel ? 0.1 : Math.sin(t * 1.4 + idx) * 0.025);
+            const targetScale = isSel ? 1.08 : inCat ? 0.96 : 0.84;
+
+            cn.holder.position.z += (targetZ - cn.holder.position.z) * Math.min(1, dt * 7);
+            cn.holder.position.y += (targetY - cn.holder.position.y) * Math.min(1, dt * 7);
+            const s = cn.holder.scale.x + (targetScale - cn.holder.scale.x) * Math.min(1, dt * 7);
+            cn.holder.scale.setScalar(s);
+
+            cn.faceMat.opacity = inCat ? 0.98 : 0.28;
+            cn.bodyMat.opacity = inCat ? 0.95 : 0.25;
+            cn.trimEdges.material.color.setHex(isSel ? 0xfbbf24 : 0x818cf8);
+            cn.trimEdges.material.opacity = isSel ? 0.98 : inCat ? 0.45 : 0.14;
+          });
+
+          if (pgCurve && mgCurve) {
+            const u1 = (t * 0.42) % 1;
+            const u2 = (t * 0.42 + 0.5) % 1;
+            pgPulse.position.copy(pgCurve.getPointAt(u1));
+            mgPulse.position.copy(mgCurve.getPointAt(u2));
+          }
+
+          renderer.render(scene, camera);
+        });
+      } catch (_) {
+        if (renderer) disposeThreeScene(scene, renderer);
+        wrap.innerHTML = '<canvas class="exhibit-3d-canvas" aria-hidden="true"></canvas>';
+      }
     });
   }
 
+  /* ========================================================================
+     07 — Ag/PPy–TiO₂ NANOCOMPOSITE RESEARCH: Scientific Materials Lab
+     ======================================================================== */
   function mountTiO2Visual(container, project, session) {
-    let layerFocus = 'lattice';
+    const modeDetails = {
+      morphology: {
+        code: 'MODE 01 · NANOCOMPOSITE MORPHOLOGY (XRD · SEM/EDS · FTIR)',
+        desc: 'Anatase TiO₂ nanocrystallites (~18 nm, 2–10 wt% loading via Tulsi leaf green combustion) dispersed across a silver-decorated polypyrrole (Ag/PPy) conducting matrix.'
+      },
+      humidity: {
+        code: 'MODE 02 · RESISTIVE HUMIDITY SENSING (13–97% RH)',
+        desc: 'Illustrative moisture-interaction view: water-vapor species adsorb along Ag/PPy–TiO₂ interfaces across the investigated 13–97% relative humidity range.'
+      },
+      emi: {
+        code: 'MODE 03 · S-BAND EMI SHIELDING INVESTIGATION (2–3 GHz)',
+        desc: 'Illustrative microwave-band view: incident 2–3 GHz S-band electromagnetic wave interacting across the conductive Ag/PPy–TiO₂ composite network.'
+      }
+    };
+
+    let activeMode = 'morphology';
 
     container.innerHTML = `
       <div class="exhibit-world exhibit-tio2" data-world="tio2">
         <div class="exhibit-canvas-wrap" id="tio2-canvas-wrap">
-          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D Anatase TiO2 crystal lattice chamber"></canvas>
+          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D Ag/PPy-TiO2 nanocomposite scientific visualization"></canvas>
         </div>
 
-        <div class="exhibit-overlay-hud">
-          <div class="exhibit-hud-controls" role="group" aria-label="TiO2 research focus">
-            <button type="button" class="stage-toggle-btn is-active" data-tio2-mode="lattice" aria-pressed="true">3D Anatase Lattice</button>
-            <button type="button" class="stage-toggle-btn" data-tio2-mode="synthesis" aria-pressed="false">Synthesis &amp; Metrics</button>
+        <div class="tio2-ui-layer">
+          <!-- Bottom-Left Characterization & Specimen Controls -->
+          <div class="tio2-specimen-dock">
+            <div class="tio2-char-badges" aria-label="Material characterization techniques">
+              <span class="tio2-char-chip"><strong>XRD</strong> Phase</span>
+              <span class="tio2-char-chip"><strong>SEM/EDS</strong> Morphology</span>
+              <span class="tio2-char-chip"><strong>FTIR</strong> Bonding</span>
+              <span class="tio2-char-chip"><strong>Tulsi</strong> Green Route</span>
+            </div>
+            <div class="tio2-stage-caption">
+              <span>DRAG SPECIMEN TO INSPECT · 3D Ag/PPy–TiO₂ (~18 nm)</span>
+              <div class="tio2-zoom-pair" role="group" aria-label="Specimen zoom controls">
+                <button type="button" class="tio2-zoom-btn" data-tio2-zoom="in" aria-label="Zoom in specimen">+</button>
+                <button type="button" class="tio2-zoom-btn" data-tio2-zoom="out" aria-label="Zoom out specimen">&minus;</button>
+              </div>
+            </div>
           </div>
 
-          <div class="tio2-synthesis-strip" id="tio2-synthesis-strip" hidden>
-            <div class="tio2-stat-tile"><span>SYNTHESIS ROUTE</span><strong>Tulsi Leaf Green Combustion</strong></div>
-            <div class="tio2-stat-tile"><span>CRYSTALLITE SIZE</span><strong>~18 nm Anatase TiO₂</strong></div>
-            <div class="tio2-stat-tile"><span>HUMIDITY SENSING</span><strong>13–97% RH Reversible</strong></div>
-            <div class="tio2-stat-tile"><span>EMI ATTENUATION</span><strong>S-Band · 2–3 GHz</strong></div>
-            <div class="tio2-stat-tile"><span>LOADING MATRIX</span><strong>2–10 wt% in Ag/PPy</strong></div>
-            <div class="tio2-stat-tile"><span>PRESENTATION</span><strong>NCQTAM-2026 · REVA Univ.</strong></div>
-          </div>
+          <!-- Right-Side Scientific Instrumentation Readout Panel -->
+          <aside class="tio2-instrument-panel" aria-label="Nanocomposite research instrumentation readout">
+            <div class="tio2-inst-header">
+              <span class="tio2-inst-title">MATERIALS RESEARCH INSTRUMENTATION</span>
+              <span class="tio2-inst-note">ILLUSTRATIVE 3D MODEL</span>
+            </div>
+
+            <div class="tio2-mode-tabs" role="group" aria-label="Select experimental investigation view">
+              <button type="button" class="tio2-mode-btn is-active" data-tio2-mode="morphology" aria-pressed="true">Nanostructure</button>
+              <button type="button" class="tio2-mode-btn" data-tio2-mode="humidity" aria-pressed="false">13–97% RH</button>
+              <button type="button" class="tio2-mode-btn" data-tio2-mode="emi" aria-pressed="false">2–3 GHz EMI</button>
+            </div>
+
+            <div class="tio2-readout-box">
+              <span class="tio2-readout-code" id="tio2-readout-code">${escapeHtml(modeDetails.morphology.code)}</span>
+              <p id="tio2-readout-desc">${escapeHtml(modeDetails.morphology.desc)}</p>
+            </div>
+
+            <div class="tio2-param-grid">
+              <div class="tio2-param-cell">
+                <span>TiO₂ LOADING</span>
+                <strong>2–10 wt% in Ag/PPy</strong>
+              </div>
+              <div class="tio2-param-cell">
+                <span>GREEN SYNTHESIS</span>
+                <strong>Tulsi Leaf Extract</strong>
+              </div>
+              <div class="tio2-param-cell">
+                <span>HUMIDITY RANGE</span>
+                <strong>13–97% RH</strong>
+              </div>
+              <div class="tio2-param-cell">
+                <span>EMI S-BAND</span>
+                <strong>2–3 GHz</strong>
+              </div>
+            </div>
+
+            <div class="tio2-conf-footer">
+              <span>PRESENTED · NCQTAM-2026 · REVA UNIVERSITY</span>
+              <button type="button" class="tio2-deepdive-btn" id="tio2-panel-deepdive">6-Part Research Brief →</button>
+            </div>
+          </aside>
         </div>
       </div>
     `;
 
     const wrap = container.querySelector('#tio2-canvas-wrap');
-    const strip = container.querySelector('#tio2-synthesis-strip');
     const modeBtns = container.querySelectorAll('[data-tio2-mode]');
-    const state = { rotX: 0.34, rotY: 0.48, px: 0, py: 0, dragging: false };
+    const zoomBtns = container.querySelectorAll('[data-tio2-zoom]');
+    const codeEl = container.querySelector('#tio2-readout-code');
+    const descEl = container.querySelector('#tio2-readout-desc');
+    const deepDiveTrigger = container.querySelector('#tio2-panel-deepdive');
 
-    const atoms = [
-      { x: 0, y: 0, z: 0, r: 11, color: '#22d3ee', label: 'Ti⁴⁺' },
-      { x: -0.75, y: -0.45, z: 0.45, r: 8, color: '#38bdf8', label: 'O²⁻' },
-      { x: 0.75, y: -0.45, z: -0.45, r: 8, color: '#38bdf8', label: 'O²⁻' },
-      { x: -0.45, y: 0.65, z: -0.55, r: 8, color: '#38bdf8', label: 'O²⁻' },
-      { x: 0.45, y: 0.65, z: 0.55, r: 8, color: '#38bdf8', label: 'O²⁻' },
-      { x: 0, y: -0.92, z: 0, r: 10, color: '#22d3ee', label: 'Ti⁴⁺' },
-      { x: 0, y: 0.92, z: 0, r: 10, color: '#22d3ee', label: 'Ti⁴⁺' },
-      { x: -1.05, y: 0.08, z: -0.65, r: 12, color: '#e2e8f0', label: 'Ag' },
-      { x: 1.05, y: -0.12, z: 0.65, r: 12, color: '#e2e8f0', label: 'Ag' },
-      { x: -0.55, y: -0.95, z: -0.75, r: 7, color: '#a78bfa', label: 'PPy' },
-      { x: 0.55, y: 0.95, z: 0.75, r: 7, color: '#a78bfa', label: 'PPy' }
-    ];
+    if (deepDiveTrigger) {
+      deepDiveTrigger.addEventListener('click', () => {
+        const mainDetailsBtn = document.getElementById('btn-explore-details');
+        if (mainDetailsBtn) mainDetailsBtn.click();
+      });
+    }
 
-    const bonds = [
-      [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6],
-      [1, 5], [2, 5], [3, 6], [4, 6],
-      [1, 7], [2, 8], [5, 9], [6, 10]
-    ];
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.tio2Mode;
+        if (!modeDetails[nextMode]) return;
+        activeMode = nextMode;
+        modeBtns.forEach((b) => {
+          const active = b.dataset.tio2Mode === activeMode;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (codeEl) codeEl.textContent = modeDetails[activeMode].code;
+        if (descEl) descEl.textContent = modeDetails[activeMode].desc;
+      });
+    });
 
-    attachDragOrbit(wrap, session, state);
+    const viewState = {
+      rotX: 0.24,
+      rotY: 0.42,
+      targetRotX: 0.24,
+      targetRotY: 0.42,
+      zoom: 5.05,
+      targetZoom: 5.05,
+      dragging: false
+    };
+
+    zoomBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = btn.dataset.tio2Zoom === 'in' ? -0.55 : 0.55;
+        viewState.targetZoom = Math.max(3.6, Math.min(6.4, viewState.targetZoom + delta));
+      });
+    });
 
     loadThreeOnce().then((THREE) => {
       if (!THREE || session.isDisposed() || !wrap.isConnected) return;
+
+      let renderer;
+      let scene;
       try {
         const rect = wrap.getBoundingClientRect();
         const w = Math.max(300, rect.width);
-        const h = Math.max(260, rect.height);
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        const h = Math.max(250, rect.height);
+
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(w, h);
         renderer.domElement.className = 'exhibit-3d-canvas';
         renderer.domElement.dataset.renderer = 'three';
-        renderer.domElement.setAttribute('aria-label', 'Interactive 3D Anatase TiO2 crystal lattice');
+        renderer.domElement.setAttribute('aria-label', '3D Ag/PPy-TiO2 nanocomposite research structure');
 
         wrap.innerHTML = '';
         wrap.appendChild(renderer.domElement);
 
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-        camera.position.set(w > 780 ? -0.9 : 0, 0.2, 5.1);
+        scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
 
-        const group = new THREE.Group();
-        scene.add(group);
-        scene.add(new THREE.AmbientLight(0xcbd5e1, 0.85));
-        const keyLight = new THREE.DirectionalLight(0x22d3ee, 1.8);
-        keyLight.position.set(3, 4, 4);
-        scene.add(keyLight);
-        const rimLight = new THREE.DirectionalLight(0xa78bfa, 1.3);
-        rimLight.position.set(-3, -2, 2);
-        scene.add(rimLight);
+        scene.add(new THREE.AmbientLight(0xcbd5e1, 0.92));
+        const coolKey = new THREE.DirectionalLight(0xe0f2fe, 2.05);
+        coolKey.position.set(4, 5, 5);
+        scene.add(coolKey);
+        const silverRim = new THREE.DirectionalLight(0x94a3b8, 1.35);
+        silverRim.position.set(-4, -2, 3);
+        scene.add(silverRim);
+        const cyanFill = new THREE.PointLight(0x38bdf8, 1.15, 9);
+        cyanFill.position.set(0, 1.6, 2.2);
+        scene.add(cyanFill);
 
-        atoms.forEach((a) => {
-          const mat = new THREE.MeshStandardMaterial({
-            color: a.color,
-            roughness: 0.25,
-            metalness: 0.55,
-            emissive: a.color,
-            emissiveIntensity: 0.18
-          });
-          const mesh = new THREE.Mesh(new THREE.SphereGeometry(a.r * 0.017, 24, 24), mat);
-          mesh.position.set(a.x, a.y, a.z);
-          group.add(mesh);
-        });
+        const chamberPivot = new THREE.Group();
+        scene.add(chamberPivot);
 
-        const bondMat = new THREE.MeshBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.45 });
-        bonds.forEach(([i, j]) => {
-          const pA = new THREE.Vector3(atoms[i].x, atoms[i].y, atoms[i].z);
-          const pB = new THREE.Vector3(atoms[j].x, atoms[j].y, atoms[j].z);
-          const dir = new THREE.Vector3().subVectors(pB, pA);
-          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, dir.length(), 10), bondMat);
-          cyl.position.copy(pA).add(dir.multiplyScalar(0.5));
-          cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3().subVectors(pB, pA).normalize());
-          group.add(cyl);
-        });
-
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(1.42, 0.014, 12, 80),
-          new THREE.MeshBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.35 })
+        // Calibrated Laboratory Goniometer Rings
+        const goniometerOuter = new THREE.Mesh(
+          new THREE.TorusGeometry(1.62, 0.011, 12, 96),
+          new THREE.MeshBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.42 })
         );
-        ring.rotation.x = Math.PI * 0.42;
-        group.add(ring);
+        goniometerOuter.rotation.x = Math.PI * 0.44;
+        chamberPivot.add(goniometerOuter);
 
-        const onGlResize = () => {
+        const goniometerInner = new THREE.Mesh(
+          new THREE.TorusGeometry(1.34, 0.008, 10, 84),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25 })
+        );
+        goniometerInner.rotation.y = Math.PI * 0.28;
+        chamberPivot.add(goniometerInner);
+
+        const specimenGroup = new THREE.Group();
+        chamberPivot.add(specimenGroup);
+
+        // 1. Polypyrrole (PPy) Conducting Polymer Matrix Fibrils
+        const ppyChains = [
+          [[-1.05, -0.35, -0.4], [-0.42, -0.1, 0.25], [0.22, 0.18, -0.15], [0.98, 0.42, 0.32]],
+          [[-0.88, 0.52, 0.35], [-0.25, 0.22, -0.32], [0.38, -0.15, 0.28], [0.95, -0.48, -0.25]],
+          [[-0.55, -0.78, 0.28], [-0.12, -0.22, -0.18], [0.18, 0.35, 0.22], [0.62, 0.82, -0.18]],
+          [[-0.72, 0.12, -0.68], [-0.08, -0.05, -0.12], [0.45, 0.08, 0.52], [0.85, -0.12, 0.72]]
+        ];
+
+        const ppyMat = new THREE.MeshStandardMaterial({
+          color: 0x1e293b,
+          emissive: 0x0f172a,
+          emissiveIntensity: 0.35,
+          roughness: 0.48,
+          metalness: 0.38,
+          transparent: true,
+          opacity: 0.92
+        });
+
+        ppyChains.forEach((pts) => {
+          const curve = new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+          const fibril = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.048, 10, false), ppyMat);
+          specimenGroup.add(fibril);
+        });
+
+        // 2. Anatase TiO2 Faceted Nanocrystallites (~18 nm scale representation, 2-10 wt%)
+        const tio2Coords = [
+          [0.0, 0.04, 0.06],
+          [-0.52, -0.16, 0.26],
+          [0.48, 0.24, -0.18],
+          [-0.28, 0.38, -0.32],
+          [0.36, -0.28, 0.32],
+          [-0.74, 0.26, 0.18],
+          [0.72, -0.18, -0.22],
+          [-0.14, -0.52, 0.12],
+          [0.22, 0.58, 0.16],
+          [0.52, 0.08, 0.48]
+        ];
+
+        const tio2Mat = new THREE.MeshStandardMaterial({
+          color: 0x38bdf8,
+          emissive: 0x0284c7,
+          emissiveIntensity: 0.28,
+          roughness: 0.22,
+          metalness: 0.48
+        });
+
+        const tio2Crystals = [];
+        const octGeo = new THREE.OctahedronGeometry(0.145, 0);
+        octGeo.scale(1, 1.32, 1); // Tetragonal anatase bipyramidal habit
+
+        tio2Coords.forEach(([x, y, z], idx) => {
+          const crystalHolder = new THREE.Group();
+          crystalHolder.position.set(x, y, z);
+          crystalHolder.rotation.set(idx * 0.5, idx * 0.8, idx * 0.3);
+          specimenGroup.add(crystalHolder);
+
+          const mesh = new THREE.Mesh(octGeo, tio2Mat);
+          crystalHolder.add(mesh);
+
+          const edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(octGeo),
+            new THREE.LineBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.72 })
+          );
+          crystalHolder.add(edges);
+          tio2Crystals.push({ holder: crystalHolder, edges });
+        });
+
+        // 3. Silver (Ag) Nanoparticle Decoration along PPy-TiO2 Interfaces
+        const agCoords = [
+          [-0.22, -0.02, 0.14], [0.18, 0.12, -0.08], [-0.62, -0.24, 0.02],
+          [0.64, 0.32, 0.08], [-0.38, 0.28, -0.12], [0.28, -0.18, 0.16],
+          [-0.12, 0.42, 0.18], [0.12, -0.36, -0.14], [-0.52, 0.14, -0.45],
+          [0.42, -0.04, 0.36], [-0.82, -0.28, -0.22], [0.78, 0.22, 0.24],
+          [-0.32, -0.58, 0.22], [0.46, 0.62, -0.08]
+        ];
+
+        const agMat = new THREE.MeshStandardMaterial({
+          color: 0xf1f5f9,
+          emissive: 0x64748b,
+          emissiveIntensity: 0.12,
+          roughness: 0.14,
+          metalness: 0.92
+        });
+        const agGeo = new THREE.SphereGeometry(0.062, 20, 20);
+        agCoords.forEach(([x, y, z]) => {
+          const ag = new THREE.Mesh(agGeo, agMat);
+          ag.position.set(x, y, z);
+          specimenGroup.add(ag);
+        });
+
+        // 4. Mode 2 Overlay: Humidity Sensing (13-97% RH) Adsorbing H2O Micro-Droplets & Conduction Paths
+        const humidityGroup = new THREE.Group();
+        specimenGroup.add(humidityGroup);
+
+        const h2oDrops = [];
+        const dropGeo = new THREE.SphereGeometry(0.034, 12, 12);
+        const dropMat = new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.85 });
+        for (let i = 0; i < 18; i++) {
+          const d = new THREE.Mesh(dropGeo, dropMat);
+          const angle = (i / 18) * Math.PI * 2;
+          const elev = ((i % 5) - 2) * 0.28;
+          humidityGroup.add(d);
+          h2oDrops.push({ mesh: d, angle, elev, phase: i * 0.37 });
+        }
+
+        const condLineGeo = new THREE.BufferGeometry().setFromPoints(
+          tio2Coords.map(([x, y, z]) => new THREE.Vector3(x, y, z))
+        );
+        const condLine = new THREE.Line(
+          condLineGeo,
+          new THREE.LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.72 })
+        );
+        humidityGroup.add(condLine);
+
+        // 5. Mode 3 Overlay: S-Band EMI Shielding (2-3 GHz) Incident -> Attenuated Wavefront
+        const emiGroup = new THREE.Group();
+        chamberPivot.add(emiGroup);
+
+        const waveLines = [];
+        const waveCount = 7;
+        for (let wIdx = 0; wIdx < waveCount; wIdx++) {
+          const zOff = (wIdx - (waveCount - 1) * 0.5) * 0.24;
+          const pts = [];
+          for (let s = 0; s <= 64; s++) {
+            const x = -2.15 + (s / 64) * 4.3;
+            pts.push(new THREE.Vector3(x, 0, zOff));
+          }
+          const geo = new THREE.BufferGeometry().setFromPoints(pts);
+          const mat = new THREE.LineBasicMaterial({
+            color: wIdx === 3 ? 0x38bdf8 : 0x94a3b8,
+            transparent: true,
+            opacity: wIdx === 3 ? 0.88 : 0.45
+          });
+          const line = new THREE.Line(geo, mat);
+          emiGroup.add(line);
+          waveLines.push({ line, geo, zOff, idx: wIdx });
+        }
+
+        const shieldPlane = new THREE.Mesh(
+          new THREE.RingGeometry(0.2, 1.28, 48),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.14 })
+        );
+        shieldPlane.rotation.y = Math.PI / 2;
+        emiGroup.add(shieldPlane);
+
+        function frameChamber(width, height) {
+          const wide = width > 980;
+          camera.aspect = width / height;
+          camera.position.set(0, 0.12, viewState.zoom);
+          camera.lookAt(0, 0, 0);
+          camera.updateProjectionMatrix();
+          chamberPivot.position.set(wide ? -0.22 : 0, wide ? 0.04 : 0.02, 0);
+        }
+        frameChamber(w, h);
+
+        let dragging = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        const onPointerDown = (e) => {
+          dragging = true;
+          viewState.dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          wrap.classList.add('is-dragging');
+        };
+
+        const onPointerMove = (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          viewState.targetRotY += dx * 0.007;
+          viewState.targetRotX = Math.max(-0.75, Math.min(0.75, viewState.targetRotX + dy * 0.006));
+        };
+
+        const onPointerUp = () => {
+          dragging = false;
+          viewState.dragging = false;
+          wrap.classList.remove('is-dragging');
+        };
+
+        const onResize = () => {
           if (session.isDisposed() || !wrap.isConnected) return;
           const r2 = wrap.getBoundingClientRect();
           const nw = Math.max(300, r2.width);
-          const nh = Math.max(260, r2.height);
-          camera.aspect = nw / nh;
-          camera.position.x = nw > 780 ? -0.9 : 0;
-          camera.updateProjectionMatrix();
+          const nh = Math.max(250, r2.height);
           renderer.setSize(nw, nh);
+          frameChamber(nw, nh);
         };
-        window.addEventListener('resize', onGlResize);
+
+        renderer.domElement.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+        window.addEventListener('resize', onResize);
+
         session.onCleanup(() => {
-          window.removeEventListener('resize', onGlResize);
+          renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+          window.removeEventListener('resize', onResize);
           disposeThreeScene(scene, renderer);
         });
 
-        session.startLoop((dt) => {
-          if (!state.dragging) state.rotY += dt * 0.25;
-          group.rotation.x = state.rotX;
-          group.rotation.y = state.rotY;
+        session.startLoop((dt, t) => {
+          if (!viewState.dragging) {
+            viewState.targetRotY += dt * 0.16;
+          }
+          viewState.rotX += (viewState.targetRotX - viewState.rotX) * Math.min(1, dt * 6);
+          viewState.rotY += (viewState.targetRotY - viewState.rotY) * Math.min(1, dt * 6);
+          viewState.zoom += (viewState.targetZoom - viewState.zoom) * Math.min(1, dt * 6);
+
+          camera.position.z = viewState.zoom;
+          specimenGroup.rotation.set(viewState.rotX, viewState.rotY, 0);
+
+          humidityGroup.visible = activeMode === 'humidity';
+          emiGroup.visible = activeMode === 'emi';
+
+          tio2Mat.emissiveIntensity = activeMode === 'humidity' ? 0.52 : 0.26;
+          ppyMat.emissiveIntensity = activeMode === 'emi' ? 0.6 : 0.32;
+
+          if (activeMode === 'humidity') {
+            h2oDrops.forEach((d) => {
+              const prog = (t * 0.42 + d.phase) % 1;
+              const rad = 1.48 - prog * 1.15;
+              d.mesh.position.set(
+                Math.cos(d.angle + prog * 0.6) * rad,
+                d.elev * (1 - prog * 0.45),
+                Math.sin(d.angle + prog * 0.6) * rad
+              );
+            });
+          }
+
+          if (activeMode === 'emi') {
+            waveLines.forEach(({ geo, idx }) => {
+              const pos = geo.attributes.position;
+              for (let s = 0; s <= 64; s++) {
+                const x = -2.15 + (s / 64) * 4.3;
+                // Incident wave (x < -0.35) full amplitude; inside composite (-0.35..0.35) damped; transmitted (x > 0.35) strongly attenuated
+                const atten = x < -0.35 ? 1.0 : x > 0.35 ? 0.16 : 1.0 - ((x + 0.35) / 0.7) * 0.84;
+                const y = Math.sin(x * 5.8 - t * 4.6 + idx * 0.35) * 0.32 * atten;
+                pos.setY(s, y);
+              }
+              pos.needsUpdate = true;
+            });
+          }
+
           renderer.render(scene, camera);
         });
-      } catch (_) {}
-    });
-
-    modeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        layerFocus = btn.dataset.tio2Mode;
-        modeBtns.forEach((b) => {
-          const active = b.dataset.tio2Mode === layerFocus;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        strip.hidden = layerFocus !== 'synthesis';
-        wrap.classList.toggle('is-dimmed', layerFocus === 'synthesis');
-      });
+      } catch (_) {
+        if (renderer) disposeThreeScene(scene, renderer);
+        wrap.innerHTML = '<canvas class="exhibit-3d-canvas" aria-hidden="true"></canvas>';
+      }
     });
   }
 
@@ -3447,12 +4386,12 @@
       `,
       pathsnap: `
         <div class="drawer-spec-diagram">
-          <div class="drawer-spec-pill">TWO-LAPTOP DISTRIBUTED PIPELINE · TEAM 2</div>
+          <div class="drawer-spec-pill">COLLABORATIVE TEAM 2 PIPELINE</div>
           <h4>GPS Observations → Candidate Generation → ML Classifier → HMM / Viterbi</h4>
           <div class="aero-pinout-grid">
             <div class="aero-pin-chip"><span>LAPTOP 1 · API</span><strong>FastAPI + Model &amp; Viterbi Bridge</strong></div>
             <div class="aero-pin-chip"><span>LAPTOP 2 · UI</span><strong>React/Vite Evaluator Interface</strong></div>
-            <div class="aero-pin-chip"><span>NETWORK</span><strong>Cross-Laptop LAN Deployment</strong></div>
+            <div class="aero-pin-chip"><span>TEAMWORK</span><strong>Shared Team 2 Implementation</strong></div>
           </div>
           <figure class="detail-repo-figure">
             <img src="assets/pathsnap-trip-00000077.png" alt="PathSnap repository evaluation map comparing GPS observations, classifier-only route, and HMM predicted route on Trip 00000077" loading="lazy">
@@ -3462,36 +4401,41 @@
       `,
       'student-records': `
         <div class="drawer-spec-diagram">
-          <div class="drawer-spec-pill">LAYERED ARCHITECTURE &amp; DATA STORES · TEAM 11 SADS</div>
-          <h4>User Interface → Application Services &amp; RBAC → Data Management → Persistent Storage</h4>
+          <div class="drawer-spec-pill">STANDALONE C/C++ &amp; SQLITE SECURITY · TEAM 11</div>
+          <h4>Sprint 1 Authentication &amp; Traceability → Sprint 2 Security Controls &amp; Audit Logging</h4>
           <div class="aero-pinout-grid">
-            <div class="aero-pin-chip"><span>STORE 01</span><strong>Student Records</strong></div>
-            <div class="aero-pin-chip"><span>STORE 02</span><strong>Subject Records</strong></div>
-            <div class="aero-pin-chip"><span>STORE 03</span><strong>Grade Records</strong></div>
-            <div class="aero-pin-chip"><span>STORE 04</span><strong>Attendance Records</strong></div>
-            <div class="aero-pin-chip"><span>STORE 05</span><strong>User Account &amp; RBAC</strong></div>
-            <div class="aero-pin-chip"><span>STORE 06</span><strong>5-Year Audit Logs</strong></div>
+            <div class="aero-pin-chip"><span>PASSWORD SECURITY</span><strong>PBKDF2-HMAC-SHA256 + Per-User Salts</strong></div>
+            <div class="aero-pin-chip"><span>SQLITE STORAGE</span><strong>Users, Hashes, Roles &amp; Failed Logins</strong></div>
+            <div class="aero-pin-chip"><span>TRACEABILITY</span><strong>25 Functional &amp; 7 Non-Functional Reqs</strong></div>
+            <div class="aero-pin-chip"><span>RBAC INTEGRATION</span><strong>Coordinated with Kojagori’s RBAC Module</strong></div>
+            <div class="aero-pin-chip"><span>ACCOUNTABILITY</span><strong>User-Attributed Audit Logs &amp; Retention</strong></div>
+            <div class="aero-pin-chip"><span>QUALITY &amp; WORKFLOW</span><strong>Secure Logout, Accessibility &amp; DB Perf</strong></div>
           </div>
         </div>
       `,
       campustrade: `
         <div class="drawer-spec-diagram">
-          <div class="drawer-spec-pill">TWO-PERSON POLYGLOT ARCHITECTURE</div>
-          <h4>Next.js + PostgreSQL + MongoDB</h4>
-          <ul>
-            <li>PostgreSQL manages structured relational users, listings, and marketplace transactions.</li>
-            <li>MongoDB handles flexible item metadata, rich attributes, category tags, and peer reviews.</li>
-          </ul>
+          <div class="drawer-spec-pill">COLLABORATIVE TWO-PERSON HYBRID DBMS ARCHITECTURE</div>
+          <h4>Next.js + TypeScript Storefront · PostgreSQL + MongoDB Split</h4>
+          <div class="aero-pinout-grid">
+            <div class="aero-pin-chip"><span>POSTGRESQL</span><strong>Users, Items, Orders &amp; NUMERIC(12,2)</strong></div>
+            <div class="aero-pin-chip"><span>MONGODB</span><strong>postgresItemId Specs &amp; Reviews</strong></div>
+            <div class="aero-pin-chip"><span>VERIFICATION</span><strong>Migration, Seed &amp; DB Test Scripts</strong></div>
+          </div>
         </div>
       `,
       tio2: `
         <div class="drawer-spec-diagram">
-          <div class="drawer-spec-pill">MATERIAL SYNTHESIS &amp; CHARACTERIZATION</div>
-          <h4>Ag/PPy–TiO₂ Nanocomposite (NCQTAM-2026)</h4>
-          <ul>
-            <li>Green combustion synthesis using Tulsi leaf extract (2–10 wt% loading) achieving ~18 nm Anatase crystallites.</li>
-            <li>Confirmed via XRD, SEM, EDS, FTIR with reversible 13–97% RH humidity response and S-band (2–3 GHz) EMI shielding.</li>
-          </ul>
+          <div class="drawer-spec-pill">EXPERIMENTAL PARAMETERS · NCQTAM-2026 (REVA UNIVERSITY)</div>
+          <h4>Ag/PPy–TiO₂ Nanocomposite Summary</h4>
+          <div class="aero-pinout-grid">
+            <div class="aero-pin-chip"><span>SYNTHESIS</span><strong>Tulsi Leaf Green Combustion</strong></div>
+            <div class="aero-pin-chip"><span>COMPOSITION</span><strong>2–10 wt% TiO₂ in Ag/PPy</strong></div>
+            <div class="aero-pin-chip"><span>CHARACTERIZATION</span><strong>XRD · SEM/EDS · FTIR</strong></div>
+            <div class="aero-pin-chip"><span>HUMIDITY SENSING</span><strong>13–97% RH Resistive Range</strong></div>
+            <div class="aero-pin-chip"><span>EMI SHIELDING</span><strong>2–3 GHz S-Band Investigation</strong></div>
+            <div class="aero-pin-chip"><span>COLLABORATION</span><strong>3-Student Team · Faculty Mentored</strong></div>
+          </div>
         </div>
       `
     };

@@ -245,15 +245,15 @@
       shortName: 'PathSnap',
       title: 'PathSnap',
       role: 'Team Project — Team 2',
-      duration: 'Systems & Report · FastAPI + Evaluator UI',
+      duration: 'Collaborative Team Development · ML + HMM/Viterbi',
       domain: 'Research & ML',
       categoryLabel: 'Machine Learning & Route Reconstruction',
       layout: 'geospatial-lab',
-      attribution: '04 / 07 · Team Project — Team 2 · Systems & Report',
+      attribution: '04 / 07 · Team Project — Team 2 · Route Reconstruction',
       summary:
         'Machine-learning map-matching and route reconstruction system resolving noisy vehicle GPS traces onto connected road segments across a two-laptop deployment.',
       detailOverview:
-        'PathSnap (Team 2) reconstructs a vehicle’s likely road trajectory from noisy GPS observations by combining candidate road-segment generation, ML candidate scoring, and HMM/Viterbi sequential decoding, served across a two-laptop FastAPI + evaluator UI architecture.',
+        'PathSnap is a collaboratively developed Team 2 project that reconstructs a vehicle’s likely route from noisy GPS observations using road candidate matching, ML classification, and HMM/Viterbi sequential decoding across a two-laptop FastAPI and evaluator UI setup.',
       tech: [
         'Python',
         'FastAPI',
@@ -271,7 +271,7 @@
         'Folium'
       ],
       metrics: [
-        { label: 'TEAM ROLE', value: 'Systems & Report' },
+        { label: 'COLLABORATION', value: 'Team 2 · Shared Dev' },
         { label: 'DECODING', value: 'ML + HMM / Viterbi' },
         { label: 'DEPLOYMENT', value: '2-Laptop Distributed' }
       ],
@@ -294,19 +294,19 @@
         },
         {
           heading: 'Two-Laptop Distributed Architecture',
-          html: '<p>The system is structured for live cross-machine evaluation across two networked laptops: <strong>Laptop 1</strong> hosts the <code>FastAPI</code> + <code>Uvicorn</code> backend serving the exported ML classifier, HMM/Viterbi decoding bridge, and request logs; <strong>Laptop 2</strong> runs the evaluator-facing web interface (<code>React</code> + <code>Vite</code> + <code>Tailwind CSS</code> in <code>ui/</code>, with <code>Streamlit</code> also included in the Python environment) communicating with Laptop 1 over LAN.</p>'
+          html: '<p>The system is structured for cross-machine evaluation across two networked laptops: <strong>Laptop 1</strong> runs the <code>FastAPI</code> + <code>Uvicorn</code> backend hosting the exported ML classifier, HMM/Viterbi decoding bridge, and request logs; <strong>Laptop 2</strong> runs the evaluator-facing web interface (<code>React</code> + <code>Vite</code> + <code>Tailwind CSS</code>, with <code>Streamlit</code> also included in the Python environment) communicating with Laptop 1 over LAN.</p>'
         },
         {
-          heading: 'My Assigned Team Role — Systems & Report',
-          html: '<p>Within the four-member Team 2 split documented in the repository, my assigned role was <strong>Systems &amp; Report</strong>, with responsibility for:</p><ul class="detail-bullet-list"><li><strong>FastAPI Backend &amp; Evaluator Pipeline (<code>api/</code>):</strong> Hosting the exported classifier and HMM/Viterbi pipeline behind structured API schemas, evaluation endpoints, and request logging.</li><li><strong>Evaluator-Facing UI (<code>ui/</code>):</strong> Interface for browsing evaluation trips, inspecting reconstructed routes, and monitoring backend connection status.</li><li><strong>Two-Laptop Deployment &amp; Documentation (<code>deployment/</code>, <code>report/</code>):</strong> Cross-laptop network configuration, startup scripts, execution guide, and contributions to the consolidated technical report (data engineering, classifier training/tuning, and core HMM/Viterbi algorithms were led by the respective domain teammates).</li></ul>'
+          heading: 'Team Contribution',
+          html: '<p>PathSnap was collaboratively developed as a <strong>Team 2</strong> project reconstructing vehicle routes from noisy GPS observations using road candidate matching, ML classification, and HMM/Viterbi decoding. Development and implementation were shared across the team, with no separately defined individual module or exclusive implementation ownership to highlight.</p>'
         }
       ],
       problem:
         'Urban GPS recordings frequently drift away from real streets, breaking downstream route replay unless decoded back onto connected road topology.',
       implementation:
-        'Assigned the Systems & Report role in Team 2: responsible for the FastAPI backend and evaluator pipeline, evaluator-facing UI, and two-laptop deployment configuration alongside shared technical reporting.',
+        'Collaboratively developed as a Team 2 project with shared development and implementation across road candidate matching, ML classification, HMM/Viterbi decoding, and evaluation workflows.',
       status:
-        'End-to-end ML + HMM/Viterbi route reconstruction pipeline and two-laptop FastAPI/UI setup documented in the Team 2 repository.',
+        'Collaborative Team 2 route reconstruction system and evaluation pipeline published in the shared GitHub repository.',
       liveUrl: null,
       githubUrl: 'https://github.com/Hemaksh-b/PATHSNAP_TEAM2'
     },
@@ -316,74 +316,73 @@
       shortName: 'Student Records',
       title: 'Student Record System',
       role: 'Team Project — Team 11',
-      duration: 'SRS & SADS Documentation · C++ Desktop Design',
+      duration: 'Standalone C/C++ & SQLite · Auth, Security & Audit',
       domain: 'Systems & DBMS',
       categoryLabel: 'Software Engineering & Desktop Application',
       layout: 'records-console',
       attribution: '05 / 07 · Team Project — Team 11 · Software Engineering & SADS',
       summary:
-        'Structured software engineering specification and four-layer architecture for a standalone C/C++ desktop student records and RBAC management system.',
+        'Standalone C/C++ desktop application using SQLite for student record management, authentication, role-based access control, and security audit logging.',
       detailOverview:
-        'Developed by Team 11 following a formal software engineering process, this project defines the requirements (SRS), layered software architecture, RBAC security model, and persistent data-store design (SADS) for a standalone C/C++ desktop student record management system.',
+        'Developed by Team 11, the Student Record System is a standalone C/C++ desktop application backed by SQLite with authentication, role-based access, and student record management. My work focused on authentication, password security, SRS traceability, security controls, and user-attributed audit logging across Sprint 1 and Sprint 2.',
       tech: [
-        'Software Engineering (SRS & SADS)',
-        'C / C++ (Specified Target)',
-        'Layered Architecture',
-        'Role-Based Access Control (RBAC)',
-        'UML Component & Sequence Diagrams',
-        'DBMS Persistent Storage Design',
-        'Requirements Traceability (RTM)',
-        'WCAG 2.1 AA UX Guidelines'
+        'C / C++',
+        'SQLite',
+        'PBKDF2-HMAC-SHA256 (Individual Salts)',
+        'Authentication & Failed-Login Controls',
+        'Security Controls & Audit Logging',
+        'Role-Based Access Control (Team RBAC)',
+        'SRS-to-Backlog Traceability',
+        'Git Feature-Branch Workflow'
       ],
       metrics: [
-        { label: 'TEAM', value: 'Team 11 · 4 Members' },
-        { label: 'MY FOCUS', value: 'SRS & SADS Docs' },
-        { label: 'ARCHITECTURE', value: '4-Layer C/C++ Spec' }
+        { label: 'PROJECT', value: 'Team 11 · C/C++ & SQLite' },
+        { label: 'SPRINT 1', value: 'Auth · PBKDF2 · SRS' },
+        { label: 'SPRINT 2', value: 'Security & Audit Logs' }
       ],
       detailSections: [
         {
-          heading: 'Problem Being Addressed & System Scope',
-          html: '<p>Academic institutions require structured, auditable management of student personal profiles, course enrollments, grades, and attendance without exposing sensitive student records to unauthorized users. The specified standalone desktop system covers student, subject, grade, and attendance management, search and reporting, user/access administration, and persistent record storage—explicitly excluding external LMS integrations, fee/scholarship finance, and network dependencies in its baseline scope.</p>'
+          heading: 'Project Context & Team Scope',
+          html: '<p><strong>Team 11 — Student Record System</strong> is a standalone <code>C/C++</code> desktop application using <code>SQLite</code>, combining user authentication, role-based access control, and student, subject, and grade record management across collaborative team modules.</p>'
         },
         {
-          heading: 'User Roles & Access Control (RBAC)',
-          html: '<p>The specification defines four strictly separated roles enforced by a cross-cutting <strong>Authentication &amp; RBAC</strong> component: <strong>Administrator</strong> (full system, record, and user-account management), <strong>Faculty / Teacher</strong> (grade and attendance entry plus permitted academic lookup), <strong>Authorized Staff</strong> (assigned student-record search, viewing, and updates), and <strong>Student</strong> (read-only access restricted strictly to their own permitted record). Security requirements specify <code>bcrypt/Argon2</code> password hashing, a 15-minute inactivity timeout, 5-attempt failed-login lockouts, and 5-year CRUD audit retention.</p>'
-        },
-        {
-          heading: 'Software Architecture',
-          html: '<p>Designed around a four-tier <strong>Layered Architecture</strong>: <strong>Presentation Layer (User Interface)</strong> → <strong>Application / Logic Layer</strong> (Application Services + Authentication &amp; RBAC via internal C/C++ module interfaces such as <code>authenticateUser()</code>, <code>addStudent()</code>, and <code>updateGradeAttendance()</code>) → <strong>Data Management Layer</strong> (field, duplicate-ID, and referential validation) → <strong>Persistent Storage Layer</strong> (six logical stores covering Student, Subject, Grade, Attendance, User Account, and Audit records).</p>'
-        },
-        {
-          heading: 'My Documentation Contribution',
-          html: '<p>In Team 11, I contributed to the <strong>Software Requirements Specification (SRS)</strong> and authored <strong>Sections 1, 2, 4.5, 4.6, and 5</strong> of the <strong>Software Architecture and Design Specification (SADS)</strong>—covering the system introduction and scope, document overview, role-aware UX and validation/accessibility design, open issues and pre-implementation next steps, and technical appendices.</p>'
-        },
-        {
-          heading: 'Documented Requirements vs. Implementation Status',
+          heading: 'Sprint 1 — Authentication & Requirements Traceability',
           html: `
-            <div class="detail-status-split">
-              <div class="status-split-card is-complete">
-                <span class="status-split-tag">COMPLETED IN REPOSITORY</span>
-                <ul>
-                  <li>Software Architecture &amp; Design Specification (SADS) with 4-layer decomposition, UML component &amp; sequence diagrams, and internal C/C++ interface definitions.</li>
-                  <li>RBAC permission matrix, security/error-handling rules, UX design guidelines, and forward/backward Requirements Traceability Matrix (RTM) mapping to SRS test cases.</li>
-                </ul>
-              </div>
-              <div class="status-split-card is-future">
-                <span class="status-split-tag">SPECIFIED TARGET IMPLEMENTATION</span>
-                <ul>
-                  <li>The linked repository is a formal design and specification artifact repository; compiled C/C++ desktop application source code and live DBMS tables represent the planned target implementation defined by the SRS/SADS rather than code committed in this repo.</li>
-                </ul>
-              </div>
-            </div>
+            <ul class="detail-bullet-list">
+              <li>Worked on authentication and login functionality, along with subject and grade management.</li>
+              <li>Worked with separate authentication and password-hashing modules, using <code>PBKDF2-HMAC-SHA256</code> with individual salts for password protection.</li>
+              <li>Used <code>SQLite</code> to store user information, password hashes, roles, and failed-login counters, and worked on restrictions against repeated failed login attempts.</li>
+              <li>Reviewed all <strong>25 functional requirements</strong> and <strong>7 non-functional requirements</strong> in the SRS against the GitHub backlog to identify missing requirements and improve traceability.</li>
+            </ul>
+          `
+        },
+        {
+          heading: 'Sprint 2 — Security Controls & Audit Logging',
+          html: `
+            <p>My primary responsibility in Sprint 2 was <strong>security controls and audit logging</strong>:</p>
+            <ul class="detail-bullet-list">
+              <li>Coordinated with <strong>Kojagori</strong>, who handled the main RBAC permission implementation, to integrate security checks and user attribution.</li>
+              <li>Worked on recording important application activities and tracking which user performed each action, and contributed to audit retention and secure logout.</li>
+              <li>Contributed to accessibility documentation and database-query performance testing.</li>
+            </ul>
+          `
+        },
+        {
+          heading: 'Development Workflow & Overall Contribution',
+          html: `
+            <ul class="detail-bullet-list">
+              <li><strong>Git Feature-Branch Workflow:</strong> Used a separate Git feature branch with meaningful commits rather than directly modifying the shared <code>main</code> branch, collaborating with teammates to integrate security-related functionality.</li>
+              <li><strong>Overall Objective:</strong> Help protect student information, restrict unauthorized access, and maintain accountability for important application operations while preserving clear boundaries with the rest of Team 11’s modules.</li>
+            </ul>
           `
         }
       ],
       problem:
-        'Managing academic records across multiple institutional roles requires strict separation of concerns, input validation, role-based access control, and traceable engineering specifications.',
+        'Desktop student record systems must protect sensitive academic data against unauthorized access while maintaining reliable authentication and user accountability.',
       implementation:
-        'Contributed to Team 11 SRS and SADS documentation (Sections 1, 2, 4.5, 4.6 & 5: introduction, document overview, UX design, open issues/next steps, and appendices) defining a 4-layer C/C++ desktop system.',
+        'Contributed Sprint 1 authentication (PBKDF2-HMAC-SHA256 with individual salts, SQLite user/failed-login storage), subject/grade work, and SRS backlog traceability (25 FRs, 7 NFRs), followed by Sprint 2 security controls, audit logging, secure logout, accessibility docs, and DB query performance testing.',
       status:
-        'Complete SADS architecture specification, UML diagrams, RBAC security design, and requirements traceability published on GitHub.',
+        'Sprint 1 and Sprint 2 authentication, security integration with team RBAC, audit logging, and engineering documentation completed within Team 11.',
       liveUrl: null,
       githubUrl: 'https://github.com/Himani-PES2UG24CS194/Software-engineering-'
     },
@@ -391,26 +390,73 @@
       id: 'campustrade',
       number: '06',
       shortName: 'CampusTrade',
-      title: 'CampusTrade',
+      title: 'CampusTrade — Campus Marketplace',
       role: 'Two-Person Collaborative Project',
-      duration: 'Next.js · PostgreSQL · MongoDB',
+      duration: 'Next.js · React · TypeScript · PostgreSQL · MongoDB',
       domain: 'Systems & DBMS',
-      layout: 'split-strata',
-      attribution: '06 / 07 · Two-Person Collaborative Project · Polyglot DBMS',
+      categoryLabel: 'Digital Marketplace & Hybrid DBMS',
+      layout: 'commerce-atrium',
+      attribution: '06 / 07 · Two-Person Collaborative Project · Campus Marketplace',
       summary:
-        'Full-stack campus marketplace co-developed with a teammate, uniting PostgreSQL relational integrity with MongoDB flexible item schemas.',
-      tech: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'MongoDB'],
+        'Collaborative two-person campus marketplace exploring student-to-student exchange with Next.js, TypeScript, PostgreSQL relational schemas, and MongoDB flexible metadata.',
+      detailOverview:
+        'CampusTrade — Campus Marketplace is a collaborative two-person project exploring a digital marketplace for students to buy and sell books, electronics, and everyday essentials within their campus community, built together using Next.js, React, TypeScript, PostgreSQL, and MongoDB.',
+      tech: [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'PostgreSQL',
+        'MongoDB',
+        'SQL Migrations & Triggers',
+        'JSON Schema Validation'
+      ],
       metrics: [
-        { label: 'APP TIER', value: 'Next.js · TS' },
-        { label: 'SQL STORE', value: 'PostgreSQL' },
-        { label: 'DOC STORE', value: 'MongoDB' }
+        { label: 'COLLABORATION', value: '2-Person Shared Project' },
+        { label: 'RELATIONAL DB', value: 'PostgreSQL' },
+        { label: 'DOCUMENT DB', value: 'MongoDB' }
+      ],
+      detailSections: [
+        {
+          heading: 'Campus Marketplace Concept & Collaborative Scope',
+          html: '<p><strong>CampusTrade</strong> explores how students can discover, list, and exchange pre-owned textbooks, calculators, electronics, and campus essentials within their university community. This was a <strong>collaborative two-person project</strong> developed jointly without separate exclusive individual ownership—we worked together across the marketplace concept, application structure, and dual-database design.</p>'
+        },
+        {
+          heading: 'Hybrid PostgreSQL & MongoDB Database Design',
+          html: `
+            <ul class="detail-bullet-list">
+              <li><strong>PostgreSQL (Authoritative Relational Store):</strong> Owns <code>users</code>, <code>sessions</code>, seller-owned <code>items</code> with exact <code>NUMERIC(12, 2)</code> pricing and availability state, <code>orders</code>, <code>order_items</code> (with a unique <code>item_id</code> constraint and completion trigger preventing double-sales), simulated <code>payment_logs</code>, participant conversations/notifications, and admin audit events.</li>
+              <li><strong>MongoDB (Flexible Companion Store):</strong> Stores evolving category-specific listing attributes, rich descriptions, image metadata, and student reviews linked back to PostgreSQL via a unique <code>postgresItemId</code> reference.</li>
+              <li><strong>Reconciliation Policy:</strong> Rather than assuming a cross-database ACID transaction, PostgreSQL commits authoritative inventory/order state first and surfaces a <code>syncWarning</code> for retry/reconciliation if a companion MongoDB write fails.</li>
+            </ul>
+          `
+        },
+        {
+          heading: 'Repository Scope & Implementation Status',
+          html: `
+            <div class="detail-status-split">
+              <div class="status-split-card is-complete">
+                <span class="status-split-tag">VERIFIED IN REPOSITORY</span>
+                <ul>
+                  <li>Next.js App Router storefront, listing views, and API routes paired with PostgreSQL SQL migrations/seeds and MongoDB collection validators/indexes.</li>
+                  <li>Automated verification scripts (<code>db:postgres:test</code>, <code>db:mongodb:test</code>, <code>auth:test</code>, <code>marketplace:test</code>) exercising constraints, invalid/duplicate writes, and clearly labeled simulated checkout.</li>
+                </ul>
+              </div>
+              <div class="status-split-card is-future">
+                <span class="status-split-tag">LOCAL DEV &amp; PREVIEW BOUNDARIES</span>
+                <ul>
+                  <li>Built as a local-development project (<code>localhost:3000</code>), not a live deployed commercial platform; selected frontend views also include <code>mock-data.ts</code> sample preview data, browser-only image previews, and simulated payment logs without real payment gateways or external cloud storage.</li>
+                </ul>
+              </div>
+            </div>
+          `
+        }
       ],
       problem:
-        'Campus buy-and-sell platforms must guarantee ACID-safe accounts and transaction state while letting diverse student items store custom specifications and review payloads.',
+        'Student marketplaces need strict relational integrity for inventory state and orders alongside flexible schemas for diverse item categories and reviews.',
       implementation:
-        'Jointly designed and built by a two-person team using Next.js, React, and TypeScript, routing transactional relational entities to PostgreSQL and flexible listing metadata and reviews to MongoDB.',
+        'Collaboratively developed as a two-person project using Next.js, React, TypeScript, PostgreSQL migrations/triggers, and MongoDB companion collections with automated database verification scripts.',
       status:
-        'Collaborative two-person polyglot marketplace source code and schemas hosted on GitHub.',
+        'Local-development application, hybrid database schemas, seed workflows, and verification scripts published on GitHub.',
       liveUrl: null,
       githubUrl: 'https://github.com/Progamer24/CampusTrade-DBMS-Project'
     },
@@ -418,26 +464,68 @@
       id: 'tio2',
       number: '07',
       shortName: 'TiO₂ Research',
-      title: 'TiO₂ Nanoparticle Research',
+      title: 'Ag/PPy–TiO₂ Nanocomposite Research',
       role: 'Team Research · NCQTAM-2026',
-      duration: 'Experimental Materials Research',
+      duration: 'Materials Science · Humidity Sensing & S-Band EMI',
       domain: 'Research & ML',
-      layout: 'specimen-zen',
+      categoryLabel: 'Nanomaterials & Experimental Physics Research',
+      layout: 'research-chamber',
       attribution: '07 / 07 · Team Research · Presented at NCQTAM-2026',
       summary:
-        'Green-synthesized Ag/PPy–TiO₂ nanocomposites (2–10 wt% loading via Tulsi extract) demonstrating 13–97% RH sensing and S-band EMI shielding.',
-      tech: ['TiO₂ (~18 nm)', 'Ag/PPy Matrix', 'Tulsi Green Route', 'XRD · SEM · EDS · FTIR', 'EMI S-Band'],
+        'Team materials-science research on green-synthesized TiO₂ nanoparticles (2–10 wt%) in a silver-decorated polypyrrole matrix for 13–97% RH humidity sensing and 2–3 GHz S-band EMI shielding.',
+      detailOverview:
+        'Completed as a three-student team research project under faculty mentorship and presented at NCQTAM-2026 (REVA University), this study investigates green combustion synthesis of titanium dioxide nanoparticles and their incorporation into a silver-decorated polypyrrole (Ag/PPy–TiO₂) nanocomposite.',
+      tech: [
+        'Ag/PPy–TiO₂ (2–10 wt%)',
+        'Tulsi Green Combustion Synthesis',
+        'XRD · SEM/EDS · FTIR',
+        'Resistive Sensing (13–97% RH)',
+        'S-Band EMI (2–3 GHz)',
+        'NCQTAM-2026 · REVA University'
+      ],
       metrics: [
-        { label: 'CRYSTALLITE', value: '~18 nm Anatase' },
-        { label: 'SENSING', value: '13–97% RH' },
-        { label: 'EMI BAND', value: 'S-Band 2–3 GHz' }
+        { label: 'LOADING RANGE', value: '2–10 wt% TiO₂' },
+        { label: 'HUMIDITY RANGE', value: '13–97% RH' },
+        { label: 'EMI BAND', value: 'S-Band · 2–3 GHz' }
+      ],
+      detailSections: [
+        {
+          heading: '1. Research Overview',
+          html: '<p>This team research project developed a silver-decorated polypyrrole–titanium dioxide (<strong>Ag/PPy–TiO₂</strong>) nanocomposite with TiO₂ loading across <strong>2–10 wt%</strong> to investigate multifunctional material behavior across resistive environmental humidity sensing and electromagnetic interference (EMI) shielding.</p>'
+        },
+        {
+          heading: '2. Green Synthesis',
+          html: '<p>Titanium dioxide (<strong>TiO₂</strong>) nanoparticles (~18 nm anatase crystallite scale) were prepared via a green combustion synthesis route utilizing <em>Ocimum tenuiflorum</em> (<strong>Tulsi</strong>) leaf extract, then incorporated at <strong>2–10 wt%</strong> into a silver-decorated polypyrrole (<strong>Ag/PPy</strong>) conducting polymer matrix.</p>'
+        },
+        {
+          heading: '3. Material Characterization',
+          html: `
+            <ul class="detail-bullet-list">
+              <li><strong>XRD (X-Ray Diffraction):</strong> Structural and crystalline phase confirmation of the synthesized TiO₂ and composite system.</li>
+              <li><strong>SEM / EDS (Scanning Electron Microscopy &amp; Energy-Dispersive X-Ray Spectroscopy):</strong> Surface morphology inspection and elemental composition verification across the Ag/PPy–TiO₂ matrix.</li>
+              <li><strong>FTIR (Fourier-Transform Infrared Spectroscopy):</strong> Chemical bonding and functional-group characterization of the polymer–oxide nanocomposite.</li>
+            </ul>
+          `
+        },
+        {
+          heading: '4. Humidity Sensing',
+          html: '<p>The nanocomposite series was evaluated for <strong>resistive humidity sensing</strong> across an investigated relative humidity window of <strong>13–97% RH</strong>, tracking electrical resistance response across low-to-high moisture environments.</p>'
+        },
+        {
+          heading: '5. EMI Shielding',
+          html: '<p>Electromagnetic interference shielding behavior of the <strong>Ag/PPy–TiO₂</strong> nanocomposite samples was investigated across the <strong>S-band frequency range (2–3 GHz)</strong>.</p>'
+        },
+        {
+          heading: '6. Research Presentation',
+          html: '<p>Completed collaboratively with two peers under faculty mentorship and presented at <strong>NCQTAM-2026</strong>, hosted at <strong>REVA University</strong>.</p>'
+        }
       ],
       problem:
-        'Conventional oxide nanocomposite synthesis often uses hazardous reductants while struggling to maintain uniform dispersion and dual-functional EMI attenuation and humidity sensitivity.',
+        'Developing multifunctional polymer–oxide nanocomposites via greener synthesis routes enables combined investigation of humidity sensitivity and microwave-band EMI attenuation.',
       implementation:
-        'Executed as a team research project with two peers under faculty mentorship: synthesized Anatase TiO₂ via Tulsi (Ocimum tenuiflorum) green combustion, embedded 2–10 wt% into an Ag/PPy matrix, and verified morphology with XRD, SEM, EDS, and FTIR.',
+        'Collaborated in a three-member student research team under faculty mentorship on Tulsi-mediated green combustion synthesis of TiO₂, 2–10 wt% Ag/PPy–TiO₂ composite preparation, and XRD, SEM/EDS, and FTIR characterization.',
       status:
-        'Achieved reversible 13–97% RH humidity response and S-band (2–3 GHz) EMI shielding; presented at NCQTAM-2026, REVA University.',
+        'Investigated across 13–97% RH resistive humidity sensing and 2–3 GHz S-band EMI shielding; presented at NCQTAM-2026, REVA University.',
       liveUrl: null,
       githubUrl: null
     }
@@ -500,12 +588,18 @@
         html += `<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-exhibit-textlink">GitHub Repo ↗</a>`;
       } else if (project.liveUrl && project.id !== 'pictournic') {
         html += `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-exhibit-textlink">Visit Site ↗</a>`;
+      } else if (project.id === 'tio2') {
+        html += `<button type="button" class="btn-exhibit-textlink btn-inline-trigger" id="btn-tio2-deep-dive">Research Deep Dive →</button>`;
       }
       actionsEl.innerHTML = html;
 
       const detailsBtn = document.getElementById('btn-explore-details');
       if (detailsBtn) {
         detailsBtn.addEventListener('click', () => openProjectModal(project, detailsBtn));
+      }
+      const deepDiveBtn = document.getElementById('btn-tio2-deep-dive');
+      if (deepDiveBtn) {
+        deepDiveBtn.addEventListener('click', () => openProjectModal(project, deepDiveBtn));
       }
     }
   }

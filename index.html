@@ -32,7 +32,7 @@
   <link rel="apple-touch-icon" href="favicon.png?v=2">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=6.1">
+  <link rel="stylesheet" href="css/style.css?v=6.2">
 </head>
 <body class="theme-space">
   <a href="#scroll-container" class="skip-link">Skip to main content</a>
@@ -851,20 +851,23 @@
 
         <div class="detail-content">
           <div id="modal-visual-wrap"></div>
+          <div class="detail-sections-stack" id="modal-default-sections">
+            <section class="drawer-detail-block">
+              <h4>The Challenge</h4>
+              <p id="modal-problem"></p>
+            </section>
+            <section class="drawer-detail-block">
+              <h4>Implementation &amp; Role</h4>
+              <p id="modal-implementation"></p>
+            </section>
+            <section class="drawer-detail-block">
+              <h4>Outcome &amp; Verified Status</h4>
+              <p id="modal-outcome"></p>
+            </section>
+          </div>
+          <div class="detail-sections-stack" id="modal-custom-sections" hidden></div>
           <section class="drawer-detail-block">
-            <h4>The Challenge</h4>
-            <p id="modal-problem"></p>
-          </section>
-          <section class="drawer-detail-block">
-            <h4>Implementation &amp; Role</h4>
-            <p id="modal-implementation"></p>
-          </section>
-          <section class="drawer-detail-block">
-            <h4>Outcome &amp; Verified Status</h4>
-            <p id="modal-outcome"></p>
-          </section>
-          <section class="drawer-detail-block">
-            <h4>Technologies</h4>
+            <h4>Technologies Used</h4>
             <div class="drawer-tech-list" id="modal-tech-tags"></div>
           </section>
         </div>
@@ -979,10 +982,10 @@
             </div>
             <div class="resume-entry">
               <div class="resume-entry-header">
-                <strong>AeroFresh — IoT Storage Monitoring Prototype (Group Project)</strong>
+                <strong>AeroFresh — IoT Environmental Monitoring Prototype (Team IoT Project)</strong>
                 <span class="resume-entry-date">ESP32 DevKit · Sensors · MQTT</span>
               </div>
-              <p>Integrated ESP32 DevKit hardware with DHT22, MQ-135 gas, LDR light sensors, indicator LEDs, and buzzer alongside working MQTT sensor monitoring.</p>
+              <p>Handled hardware integration and ESP32/MQTT implementation across DHT22 (GPIO 4), MQ-135 (GPIO 34), LDR (GPIO 35), status LEDs (GPIO 32/33), and buzzer (GPIO 26), tested over Wi-Fi with a working MQTT broker.</p>
             </div>
             <div class="resume-entry">
               <div class="resume-entry-header">
@@ -1059,8 +1062,8 @@
   <!-- Scripts -->
   <script src="js/space-canvas.js?v=3.5"></script>
   <script src="js/audio.js?v=3.3"></script>
-  <script src="js/lab-visuals.js?v=3.1"></script>
-  <script src="js/projects.js?v=6.1"></script>
+  <script src="js/lab-visuals.js?v=3.2"></script>
+  <script src="js/projects.js?v=6.2"></script>
   <script src="js/collage.js?v=3.3"></script>
   <script src="js/main.js?v=3.4"></script>
 </body>

@@ -164,25 +164,78 @@
       number: '03',
       shortName: 'AeroFresh',
       title: 'AeroFresh',
-      role: 'Group Project',
-      duration: 'ESP32 DevKit · MQTT',
+      role: 'Team IoT Project',
+      duration: 'Hardware Integration & ESP32/MQTT',
       domain: 'IoT & Hardware',
-      layout: 'workbench-asymmetric',
-      attribution: '03 / 07 · Group Project · IoT Hardware & MQTT',
+      categoryLabel: 'IoT & Environmental Monitoring',
+      layout: 'control-room',
+      attribution: '03 / 07 · Team IoT Project · IoT & Environmental Monitoring',
       summary:
-        'Group IoT hardware prototype integrating an ESP32 DevKit with DHT22, MQ-135 gas, LDR light sensors, LEDs, buzzer, and MQTT transport.',
-      tech: ['ESP32 DevKit', 'DHT22', 'MQ-135', 'LDR', 'LEDs & Buzzer', 'MQTT'],
+        'Environmental monitoring prototype using an ESP32 DevKit, multi-sensor array, LED/buzzer alerts, and MQTT telemetry to track storage conditions associated with food spoilage risk.',
+      detailOverview:
+        'AeroFresh is a team IoT prototype that monitors ambient storage parameters—temperature, relative humidity, volatile air quality, and light intensity—associated with food spoilage risk. My contribution focused on physical hardware integration and ESP32/MQTT firmware implementation.',
+      tech: [
+        'ESP32 DevKit',
+        'Embedded C++ (Arduino)',
+        'DHT22 (GPIO 4)',
+        'MQ-135 (GPIO 34)',
+        'LDR (GPIO 35)',
+        'Buzzer (GPIO 26)',
+        'Red & Green LEDs (GPIO 33/32)',
+        'Wi-Fi',
+        'MQTT'
+      ],
       metrics: [
-        { label: 'MCU', value: 'ESP32 DevKit' },
+        { label: 'MY ROLE', value: 'Hardware & ESP32/MQTT' },
         { label: 'SENSORS', value: 'DHT22 · MQ-135 · LDR' },
-        { label: 'TRANSPORT', value: 'MQTT Broker' }
+        { label: 'TELEMETRY', value: 'Wi-Fi · MQTT Broker' }
+      ],
+      detailSections: [
+        {
+          heading: 'The Problem Being Addressed',
+          html: '<p>Perishable food deteriorates faster when storage temperature, relative humidity, volatile gas buildup, or light exposure drift outside safe ranges. Continuous embedded sensing provides early visibility into environmental shifts associated with elevated spoilage risk instead of relying on periodic manual checks.</p>'
+        },
+        {
+          heading: 'Hardware & Sensor Setup',
+          html: '<p>The prototype is wired around an <strong>ESP32 DevKit</strong> interfacing three environmental sensing stages and three local alert outputs: <strong>DHT22</strong> on <code>GPIO 4</code> for temperature and humidity, <strong>MQ-135</strong> on <code>GPIO 34</code> for air-quality/gas readings, <strong>LDR</strong> on <code>GPIO 35</code> for ambient light intensity, <strong>Green LED</strong> on <code>GPIO 32</code>, <strong>Red LED</strong> on <code>GPIO 33</code>, and a <strong>Buzzer</strong> on <code>GPIO 26</code>.</p>'
+        },
+        {
+          heading: 'My Implementation & Contribution',
+          html: '<p>I handled the physical <strong>hardware integration</strong> and <strong>ESP32/MQTT firmware implementation</strong>—assembling and testing sensor and LED/buzzer circuits across the ESP32 GPIO/ADC pins, writing firmware routines to acquire sensor readings and drive local alert indicators, and implementing Wi-Fi + MQTT client publishing.</p>'
+        },
+        {
+          heading: 'MQTT Communication',
+          html: '<p>Over Wi-Fi, the ESP32 formats sampled temperature, humidity, air-quality, and light readings alongside threshold indicator states and publishes them to an MQTT broker. End-to-end sensor acquisition and MQTT message delivery were verified against a working broker setup.</p>'
+        },
+        {
+          heading: 'Current Implementation Status',
+          html: `
+            <div class="detail-status-split">
+              <div class="status-split-card is-complete">
+                <span class="status-split-tag">COMPLETED &amp; VERIFIED</span>
+                <ul>
+                  <li>ESP32 DevKit wiring with DHT22 (GPIO 4), MQ-135 (GPIO 34), LDR (GPIO 35), Buzzer (GPIO 26), Red LED (GPIO 33), and Green LED (GPIO 32).</li>
+                  <li>Live on-board sensor readings and local LED/buzzer alert signaling.</li>
+                  <li>Wi-Fi connectivity and MQTT topic communication tested with a working broker.</li>
+                </ul>
+              </div>
+              <div class="status-split-card is-future">
+                <span class="status-split-tag">FUTURE BACKEND SCOPE</span>
+                <ul>
+                  <li>Downstream Python data-processing service and SQLite persistence remain future work.</li>
+                  <li>Cloud broker deployment, automated analytics pipelines, and calibrated food-spoilage detection are outside the current hardware/MQTT build.</li>
+                </ul>
+              </div>
+            </div>
+          `
+        }
       ],
       problem:
         'Capturing temperature, humidity, gas levels, ambient light, and local alert states in storage environments demands clean embedded sensor integration paired with lightweight wireless telemetry.',
       implementation:
-        'Worked collaboratively as a group integrating physical hardware around an ESP32 DevKit—connecting DHT22, MQ-135, LDR, indicator LEDs, and a buzzer—while implementing ESP32 sensor monitoring and MQTT communication.',
+        'Handled physical hardware integration around an ESP32 DevKit—connecting DHT22 (GPIO 4), MQ-135 (GPIO 34), LDR (GPIO 35), Green/Red LEDs (GPIO 32/33), and Buzzer (GPIO 26)—and implemented ESP32 sensor monitoring and MQTT communication.',
       status:
-        'Physical hardware integration and MQTT communication working in the group build; downstream Python analytics and SQLite storage remain incomplete.',
+        'Hardware integration and ESP32 MQTT communication tested with a working broker; downstream Python processing and SQLite persistence remain future scope.',
       liveUrl: null,
       githubUrl: 'https://github.com/Himani-ai/AeroFresh'
     },
@@ -414,6 +467,8 @@
     const role = document.getElementById('modal-project-role');
     const summary = document.getElementById('modal-project-summary');
     const metricsWrap = document.getElementById('modal-metrics-row');
+    const defaultSections = document.getElementById('modal-default-sections');
+    const customSections = document.getElementById('modal-custom-sections');
     const problem = document.getElementById('modal-problem');
     const impl = document.getElementById('modal-implementation');
     const outcome = document.getElementById('modal-outcome');
@@ -421,10 +476,10 @@
     const techTags = document.getElementById('modal-tech-tags');
     const links = document.getElementById('modal-links');
 
-    if (badge) badge.textContent = `${project.number} / 07 · ${project.domain}`;
+    if (badge) badge.textContent = `${project.number} / 07 · ${project.categoryLabel || project.domain}`;
     if (title) title.textContent = project.title;
     if (role) role.textContent = `${project.role} · ${project.duration}`;
-    if (summary) summary.textContent = project.summary;
+    if (summary) summary.textContent = project.detailOverview || project.summary;
 
     if (metricsWrap) {
       metricsWrap.innerHTML = project.metrics
@@ -439,9 +494,29 @@
         .join('');
     }
 
-    if (problem) problem.textContent = project.problem;
-    if (impl) impl.textContent = project.implementation;
-    if (outcome) outcome.textContent = project.status;
+    if (Array.isArray(project.detailSections) && project.detailSections.length && customSections && defaultSections) {
+      defaultSections.hidden = true;
+      customSections.hidden = false;
+      customSections.innerHTML = project.detailSections
+        .map(
+          (sec) => `
+          <section class="drawer-detail-block">
+            <h4>${escapeHtml(sec.heading)}</h4>
+            ${sec.html}
+          </section>
+        `
+        )
+        .join('');
+    } else {
+      if (defaultSections) defaultSections.hidden = false;
+      if (customSections) {
+        customSections.hidden = true;
+        customSections.innerHTML = '';
+      }
+      if (problem) problem.textContent = project.problem;
+      if (impl) impl.textContent = project.implementation;
+      if (outcome) outcome.textContent = project.status;
+    }
 
     if (visualWrap) {
       visualWrap.innerHTML =

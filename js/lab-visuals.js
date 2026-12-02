@@ -1162,106 +1162,904 @@
   /* ========================================================================
      03–07 RETAINED INTERACTIVE VISUALS (PENDING USER REVIEW BEFORE STAGE 2)
      ======================================================================== */
+  function buildAeroFreshTextures(THREE) {
+    // 1. Carrier PCB silkscreen texture
+    const pcbCanvas = document.createElement('canvas');
+    pcbCanvas.width = 1024;
+    pcbCanvas.height = 700;
+    const pCtx = pcbCanvas.getContext('2d');
+
+    pCtx.fillStyle = '#071713';
+    pCtx.fillRect(0, 0, 1024, 700);
+
+    pCtx.strokeStyle = 'rgba(16, 185, 129, 0.11)';
+    pCtx.lineWidth = 1;
+    for (let x = 32; x < 1024; x += 32) {
+      pCtx.beginPath();
+      pCtx.moveTo(x, 0);
+      pCtx.lineTo(x, 700);
+      pCtx.stroke();
+    }
+    for (let y = 32; y < 700; y += 32) {
+      pCtx.beginPath();
+      pCtx.moveTo(0, y);
+      pCtx.lineTo(1024, y);
+      pCtx.stroke();
+    }
+
+    pCtx.strokeStyle = 'rgba(52, 211, 153, 0.28)';
+    pCtx.lineWidth = 3;
+    pCtx.strokeRect(20, 20, 984, 660);
+
+    // Corner mounting pads
+    [[48, 48], [976, 48], [48, 652], [976, 652]].forEach(([cx, cy]) => {
+      pCtx.strokeStyle = '#d97706';
+      pCtx.lineWidth = 4;
+      pCtx.beginPath();
+      pCtx.arc(cx, cy, 13, 0, Math.PI * 2);
+      pCtx.stroke();
+    });
+
+    pCtx.font = '600 18px monospace';
+    pCtx.fillStyle = 'rgba(167, 243, 208, 0.58)';
+    pCtx.fillText('AEROFRESH ENV-NODE REV 1.0', 56, 56);
+    pCtx.font = '500 15px monospace';
+    pCtx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+    pCtx.fillText('DHT22 [GPIO 4]', 110, 155);
+    pCtx.fillText('MQ-135 [GPIO 34]', 735, 155);
+    pCtx.fillText('LDR [GPIO 35]', 120, 595);
+    pCtx.fillText('LEDs [32/33] · BUZZ [26]', 685, 595);
+
+    const pcbTex = new THREE.CanvasTexture(pcbCanvas);
+    pcbTex.colorSpace = THREE.SRGBColorSpace;
+
+    // 2. DHT22 perforated housing grill texture
+    const dhtCanvas = document.createElement('canvas');
+    dhtCanvas.width = 256;
+    dhtCanvas.height = 256;
+    const dCtx = dhtCanvas.getContext('2d');
+    dCtx.fillStyle = '#e2eef4';
+    dCtx.fillRect(0, 0, 256, 256);
+    dCtx.fillStyle = '#334155';
+    for (let y = 36; y < 220; y += 26) {
+      for (let x = 32; x < 224; x += 28) {
+        dCtx.fillRect(x, y, 16, 12);
+      }
+    }
+    const dhtTex = new THREE.CanvasTexture(dhtCanvas);
+    dhtTex.colorSpace = THREE.SRGBColorSpace;
+
+    // 3. MQ-135 stainless steel mesh dome texture
+    const mqCanvas = document.createElement('canvas');
+    mqCanvas.width = 256;
+    mqCanvas.height = 256;
+    const mCtx = mqCanvas.getContext('2d');
+    mCtx.fillStyle = '#94a3b8';
+    mCtx.fillRect(0, 0, 256, 256);
+    mCtx.strokeStyle = '#475569';
+    mCtx.lineWidth = 2;
+    for (let i = -256; i < 512; i += 14) {
+      mCtx.beginPath();
+      mCtx.moveTo(i, 0);
+      mCtx.lineTo(i + 256, 256);
+      mCtx.stroke();
+      mCtx.beginPath();
+      mCtx.moveTo(i + 256, 0);
+      mCtx.lineTo(i, 256);
+      mCtx.stroke();
+    }
+    const mqTex = new THREE.CanvasTexture(mqCanvas);
+    mqTex.colorSpace = THREE.SRGBColorSpace;
+
+    // 4. LDR serpentine cadmium-sulfide wafer texture
+    const ldrCanvas = document.createElement('canvas');
+    ldrCanvas.width = 256;
+    ldrCanvas.height = 256;
+    const lCtx = ldrCanvas.getContext('2d');
+    lCtx.fillStyle = '#fef3c7';
+    lCtx.fillRect(0, 0, 256, 256);
+    lCtx.strokeStyle = '#d97706';
+    lCtx.lineWidth = 10;
+    lCtx.beginPath();
+    for (let y = 48; y <= 208; y += 32) {
+      lCtx.moveTo(44, y);
+      lCtx.lineTo(212, y);
+    }
+    lCtx.stroke();
+    const ldrTex = new THREE.CanvasTexture(ldrCanvas);
+    ldrTex.colorSpace = THREE.SRGBColorSpace;
+
+    return { pcbTex, dhtTex, mqTex, ldrTex };
+  }
+
   function mountAeroFreshVisual(container, project, session) {
     const hardwareNodes = {
+      esp32: {
+        title: 'ESP32 DevKit Controller',
+        pin: 'Wi-Fi · MQTT Client',
+        detail: 'Samples DHT22 (GPIO 4), MQ-135 (GPIO 34), and LDR (GPIO 35), drives GPIO 26/32/33 alerts, and publishes telemetry over Wi-Fi to a tested MQTT broker.'
+      },
       dht22: {
-        title: 'DHT22 Sensor',
-        badge: 'TEMPERATURE & HUMIDITY',
-        detail: 'Digital ambient temperature and relative humidity acquisition wired directly to ESP32 DevKit GPIO.'
+        title: 'DHT22 Temperature & Humidity',
+        pin: 'GPIO 4 · Digital Bus',
+        detail: 'Reads ambient enclosure temperature and relative humidity on ESP32 GPIO 4 to track thermal and moisture conditions.'
       },
       mq135: {
-        title: 'MQ-135 Gas Sensor',
-        badge: 'VOLATILE / AIR QUALITY',
-        detail: 'Analog gas/volatile compound sensing stage reading enclosure air changes via ESP32 ADC.'
+        title: 'MQ-135 Air Quality Sensor',
+        pin: 'GPIO 34 · ADC1 Input',
+        detail: 'Monitors volatile gas and air-quality concentration changes inside the storage chamber via analog input GPIO 34.'
       },
       ldr: {
-        title: 'LDR Photoresistor',
-        badge: 'AMBIENT LIGHT',
-        detail: 'Detects storage enclosure light exposure shifts during handling or lid opening.'
+        title: 'LDR Light Intensity Sensor',
+        pin: 'GPIO 35 · ADC1 Input',
+        detail: 'Tracks ambient illumination shifts on analog input GPIO 35 to detect lid opening or prolonged light exposure.'
       },
       alerts: {
-        title: 'LEDs & Buzzer',
-        badge: 'LOCAL HARDWARE ALERTS',
-        detail: 'Immediate visual status LEDs and audible buzzer feedback mounted alongside the ESP32 prototype.'
+        title: 'Status LEDs & Piezo Buzzer',
+        pin: 'Green GPIO 32 · Red GPIO 33 · Buzzer GPIO 26',
+        detail: 'Green LED (GPIO 32) indicates nominal range; Red LED (GPIO 33) and Buzzer (GPIO 26) signal threshold excursions locally.'
       },
       mqtt: {
-        title: 'ESP32 DevKit + MQTT',
-        badge: 'GROUP HARDWARE INTEGRATION',
-        detail: 'Wi-Fi telemetry transport publishing synchronized sensor payloads cleanly over MQTT.'
+        title: 'Wi-Fi & MQTT Broker Link',
+        pin: 'Tested MQTT Publish Flow',
+        detail: 'Serializes multi-sensor readings on the ESP32 and publishes structured MQTT topics over Wi-Fi to a working broker.'
       }
     };
 
+    const demoScenarios = {
+      nominal: {
+        temp: { val: '6.4 °C', pct: 28 },
+        hum: { val: '58 % RH', pct: 58 },
+        gas: { val: '410 ADC', pct: 24 },
+        light: { val: '135 ADC', pct: 15 },
+        greenText: 'ON',
+        redText: 'OFF',
+        buzzerText: 'STANDBY',
+        topicText: 'aerofresh/telemetry · nominal'
+      },
+      alert: {
+        temp: { val: '21.6 °C', pct: 80 },
+        hum: { val: '87 % RH', pct: 87 },
+        gas: { val: '1860 ADC', pct: 78 },
+        light: { val: '2690 ADC', pct: 84 },
+        greenText: 'OFF',
+        redText: 'ACTIVE',
+        buzzerText: 'PULSING',
+        topicText: 'aerofresh/telemetry · alert'
+      }
+    };
+
+    let selectedNode = 'esp32';
+    let currentScenario = 'nominal';
+
     container.innerHTML = `
       <div class="exhibit-world exhibit-aerofresh" data-world="aerofresh">
-        <div class="aerofresh-spatial-stage" id="aerofresh-stage-3d">
-          <svg class="aerofresh-bus-svg" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
-            <path class="aero-trace" d="M 140 95 Q 230 140 300 200" />
-            <path class="aero-trace" d="M 465 95 Q 375 140 300 200" />
-            <path class="aero-trace" d="M 135 305 Q 220 250 300 200" />
-            <path class="aero-trace" d="M 465 305 Q 380 250 300 200" />
-          </svg>
-
-          <button type="button" class="aero-hub-core is-selected" data-aero-node="mqtt" aria-pressed="true">
-            <span class="aero-node-kicker">CORE CONTROLLER</span>
-            <strong>ESP32 DevKit</strong>
-            <span class="aero-node-sub">MQTT Transport Active</span>
-          </button>
-
-          <button type="button" class="aero-sat-node aero-pos-tl" data-aero-node="dht22" aria-pressed="false">
-            <span class="aero-node-kicker">GPIO</span>
-            <strong>DHT22</strong>
-            <span class="aero-node-sub">Temp · Humidity</span>
-          </button>
-
-          <button type="button" class="aero-sat-node aero-pos-tr" data-aero-node="mq135" aria-pressed="false">
-            <span class="aero-node-kicker">ADC</span>
-            <strong>MQ-135</strong>
-            <span class="aero-node-sub">Gas / Volatile</span>
-          </button>
-
-          <button type="button" class="aero-sat-node aero-pos-bl" data-aero-node="ldr" aria-pressed="false">
-            <span class="aero-node-kicker">OPTICAL</span>
-            <strong>LDR</strong>
-            <span class="aero-node-sub">Ambient Light</span>
-          </button>
-
-          <button type="button" class="aero-sat-node aero-pos-br" data-aero-node="alerts" aria-pressed="false">
-            <span class="aero-node-kicker">OUTPUT</span>
-            <strong>LEDs &amp; Buzzer</strong>
-            <span class="aero-node-sub">Hardware Alert</span>
-          </button>
+        <div class="exhibit-canvas-wrap" id="aerofresh-canvas-wrap">
+          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D ESP32 DevKit environmental monitoring hardware rig"></canvas>
         </div>
 
-        <div class="aero-inspector-card" id="aero-inspector-card">
-          <span class="aero-insp-badge" id="aero-insp-badge">${hardwareNodes.mqtt.badge}</span>
-          <h4 id="aero-insp-title">${hardwareNodes.mqtt.title}</h4>
-          <p id="aero-insp-detail">${hardwareNodes.mqtt.detail}</p>
+        <div class="aero-ui-layer">
+          <!-- Bottom-Left Hardware Module Selector & Active Pinout Inspector -->
+          <div class="aero-module-dock">
+            <div class="aero-node-pills" role="group" aria-label="Inspect AeroFresh hardware modules">
+              <button type="button" class="aero-pill-btn is-selected" data-aero-node="esp32" aria-pressed="true">ESP32</button>
+              <button type="button" class="aero-pill-btn" data-aero-node="dht22" aria-pressed="false">DHT22 · G4</button>
+              <button type="button" class="aero-pill-btn" data-aero-node="mq135" aria-pressed="false">MQ-135 · G34</button>
+              <button type="button" class="aero-pill-btn" data-aero-node="ldr" aria-pressed="false">LDR · G35</button>
+              <button type="button" class="aero-pill-btn" data-aero-node="alerts" aria-pressed="false">LEDs &amp; Buzzer</button>
+              <button type="button" class="aero-pill-btn" data-aero-node="mqtt" aria-pressed="false">MQTT</button>
+            </div>
+
+            <div class="aero-inspector-readout" id="aero-inspector-card">
+              <div class="aero-insp-head">
+                <strong id="aero-insp-title">${escapeHtml(hardwareNodes.esp32.title)}</strong>
+                <span class="aero-insp-pin" id="aero-insp-badge">${escapeHtml(hardwareNodes.esp32.pin)}</span>
+              </div>
+              <p id="aero-insp-detail">${escapeHtml(hardwareNodes.esp32.detail)}</p>
+            </div>
+          </div>
+
+          <!-- Right-Side IoT Monitoring Control Room Telemetry Console -->
+          <aside class="aero-control-panel" aria-label="Illustrative environmental monitoring panel">
+            <div class="aero-panel-top">
+              <span class="aero-demo-disclaimer">ILLUSTRATIVE DEMO · NOT LIVE HARDWARE DATA</span>
+              <div class="aero-scenario-switch" role="group" aria-label="Preview illustrative storage condition">
+                <button type="button" class="aero-scenario-btn is-active" data-aero-scenario="nominal" aria-pressed="true">Nominal Storage</button>
+                <button type="button" class="aero-scenario-btn" data-aero-scenario="alert" aria-pressed="false">Threshold Alert</button>
+              </div>
+            </div>
+
+            <div class="aero-telemetry-grid">
+              <button type="button" class="aero-channel-card" data-aero-channel="dht22">
+                <div class="channel-meta">
+                  <span class="channel-name">Temperature</span>
+                  <span class="channel-pin">DHT22 · GPIO 4</span>
+                </div>
+                <strong class="channel-val" id="aero-val-temp">6.4 °C</strong>
+                <div class="channel-bar"><span id="aero-bar-temp" style="width: 28%"></span></div>
+              </button>
+
+              <button type="button" class="aero-channel-card" data-aero-channel="dht22">
+                <div class="channel-meta">
+                  <span class="channel-name">Humidity</span>
+                  <span class="channel-pin">DHT22 · GPIO 4</span>
+                </div>
+                <strong class="channel-val" id="aero-val-hum">58 % RH</strong>
+                <div class="channel-bar"><span id="aero-bar-hum" style="width: 58%"></span></div>
+              </button>
+
+              <button type="button" class="aero-channel-card" data-aero-channel="mq135">
+                <div class="channel-meta">
+                  <span class="channel-name">Air Quality</span>
+                  <span class="channel-pin">MQ-135 · GPIO 34</span>
+                </div>
+                <strong class="channel-val" id="aero-val-gas">410 ADC</strong>
+                <div class="channel-bar"><span id="aero-bar-gas" style="width: 24%"></span></div>
+              </button>
+
+              <button type="button" class="aero-channel-card" data-aero-channel="ldr">
+                <div class="channel-meta">
+                  <span class="channel-name">Light Intensity</span>
+                  <span class="channel-pin">LDR · GPIO 35</span>
+                </div>
+                <strong class="channel-val" id="aero-val-light">135 ADC</strong>
+                <div class="channel-bar"><span id="aero-bar-light" style="width: 15%"></span></div>
+              </button>
+            </div>
+
+            <div class="aero-actuator-strip" id="aero-actuator-strip" data-state="nominal">
+              <div class="actuator-item">
+                <span class="led-dot led-green is-on" id="aero-ui-green" aria-hidden="true"></span>
+                <div>
+                  <span class="act-pin-label">GREEN · G32</span>
+                  <strong id="aero-txt-green">ON</strong>
+                </div>
+              </div>
+
+              <div class="actuator-item">
+                <span class="led-dot led-red" id="aero-ui-red" aria-hidden="true"></span>
+                <div>
+                  <span class="act-pin-label">RED · G33</span>
+                  <strong id="aero-txt-red">OFF</strong>
+                </div>
+              </div>
+
+              <div class="actuator-item">
+                <span class="led-dot led-buzzer" id="aero-ui-buzzer" aria-hidden="true"></span>
+                <div>
+                  <span class="act-pin-label">BUZZER · G26</span>
+                  <strong id="aero-txt-buzzer">STANDBY</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="aero-mqtt-footer">
+              <span class="mqtt-pulse-dot" aria-hidden="true"></span>
+              <code id="aero-mqtt-topic">aerofresh/telemetry · nominal</code>
+            </div>
+          </aside>
         </div>
       </div>
     `;
 
-    const stage3d = container.querySelector('#aerofresh-stage-3d');
-    attachSpatialParallax(container, stage3d, session);
-
+    const wrap = container.querySelector('#aerofresh-canvas-wrap');
     const nodeButtons = container.querySelectorAll('[data-aero-node]');
-    const badgeEl = container.querySelector('#aero-insp-badge');
+    const channelCards = container.querySelectorAll('[data-aero-channel]');
+    const scenarioButtons = container.querySelectorAll('[data-aero-scenario]');
+
     const titleEl = container.querySelector('#aero-insp-title');
+    const badgeEl = container.querySelector('#aero-insp-badge');
     const detailEl = container.querySelector('#aero-insp-detail');
 
-    nodeButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.aeroNode;
-        const info = hardwareNodes[key];
-        if (!info) return;
-        nodeButtons.forEach((b) => {
-          const active = b.dataset.aeroNode === key;
-          b.classList.toggle('is-selected', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        badgeEl.textContent = info.badge;
-        titleEl.textContent = info.title;
-        detailEl.textContent = info.detail;
+    const valTemp = container.querySelector('#aero-val-temp');
+    const valHum = container.querySelector('#aero-val-hum');
+    const valGas = container.querySelector('#aero-val-gas');
+    const valLight = container.querySelector('#aero-val-light');
+    const barTemp = container.querySelector('#aero-bar-temp');
+    const barHum = container.querySelector('#aero-bar-hum');
+    const barGas = container.querySelector('#aero-bar-gas');
+    const barLight = container.querySelector('#aero-bar-light');
+
+    const stripEl = container.querySelector('#aero-actuator-strip');
+    const uiGreen = container.querySelector('#aero-ui-green');
+    const uiRed = container.querySelector('#aero-ui-red');
+    const uiBuzzer = container.querySelector('#aero-ui-buzzer');
+    const txtGreen = container.querySelector('#aero-txt-green');
+    const txtRed = container.querySelector('#aero-txt-red');
+    const txtBuzzer = container.querySelector('#aero-txt-buzzer');
+    const topicEl = container.querySelector('#aero-mqtt-topic');
+
+    const viewState = {
+      rotY: -0.32,
+      rotX: 0.08,
+      targetRotY: -0.32,
+      targetRotX: 0.08,
+      dragging: false
+    };
+
+    function selectHardwareNode(key) {
+      if (!hardwareNodes[key]) return;
+      selectedNode = key;
+      const info = hardwareNodes[key];
+      nodeButtons.forEach((b) => {
+        const active = b.dataset.aeroNode === key;
+        b.classList.toggle('is-selected', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      if (titleEl) titleEl.textContent = info.title;
+      if (badgeEl) badgeEl.textContent = info.pin;
+      if (detailEl) detailEl.textContent = info.detail;
+
+      // Subtle camera angle emphasis per selected component
+      const angles = {
+        esp32: [-0.28, 0.08],
+        dht22: [0.22, 0.12],
+        mq135: [-0.52, 0.12],
+        ldr: [0.32, 0.16],
+        alerts: [-0.58, 0.15],
+        mqtt: [-0.18, -0.05]
+      };
+      if (angles[key]) {
+        viewState.targetRotY = angles[key][0];
+        viewState.targetRotX = angles[key][1];
+      }
+    }
+
+    function applyScenario(mode) {
+      const sc = demoScenarios[mode];
+      if (!sc) return;
+      currentScenario = mode;
+      scenarioButtons.forEach((b) => {
+        const active = b.dataset.aeroScenario === mode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      if (valTemp) valTemp.textContent = sc.temp.val;
+      if (valHum) valHum.textContent = sc.hum.val;
+      if (valGas) valGas.textContent = sc.gas.val;
+      if (valLight) valLight.textContent = sc.light.val;
+
+      if (barTemp) barTemp.style.width = `${sc.temp.pct}%`;
+      if (barHum) barHum.style.width = `${sc.hum.pct}%`;
+      if (barGas) barGas.style.width = `${sc.gas.pct}%`;
+      if (barLight) barLight.style.width = `${sc.light.pct}%`;
+
+      const isAlert = mode === 'alert';
+      if (stripEl) stripEl.dataset.state = mode;
+      if (uiGreen) uiGreen.classList.toggle('is-on', !isAlert);
+      if (uiRed) uiRed.classList.toggle('is-on', isAlert);
+      if (uiBuzzer) uiBuzzer.classList.toggle('is-on', isAlert);
+      if (txtGreen) txtGreen.textContent = sc.greenText;
+      if (txtRed) txtRed.textContent = sc.redText;
+      if (txtBuzzer) txtBuzzer.textContent = sc.buzzerText;
+      if (topicEl) topicEl.textContent = sc.topicText;
+    }
+
+    nodeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => selectHardwareNode(btn.dataset.aeroNode));
+    });
+
+    channelCards.forEach((card) => {
+      card.addEventListener('click', () => selectHardwareNode(card.dataset.aeroChannel));
+    });
+
+    scenarioButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyScenario(btn.dataset.aeroScenario));
+    });
+
+    loadThreeOnce().then((THREE) => {
+      if (!THREE || session.isDisposed() || !wrap.isConnected) return;
+
+      let renderer;
+      let scene;
+      try {
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(300, rect.width);
+        const h = Math.max(250, rect.height);
+
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.domElement.className = 'exhibit-3d-canvas';
+        renderer.domElement.dataset.renderer = 'three';
+        renderer.domElement.setAttribute('aria-label', 'Interactive 3D AeroFresh ESP32 and sensor hardware rig');
+
+        wrap.innerHTML = '';
+        wrap.appendChild(renderer.domElement);
+
+        scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(37, w / h, 0.1, 100);
+
+        scene.add(new THREE.AmbientLight(0x94a3b8, 0.95));
+        const keyLight = new THREE.DirectionalLight(0xd1fae5, 1.95);
+        keyLight.position.set(3.5, 6.0, 4.5);
+        scene.add(keyLight);
+        const warmRim = new THREE.DirectionalLight(0xfbbf24, 0.9);
+        warmRim.position.set(-4.5, 2.5, -3.5);
+        scene.add(warmRim);
+
+        const statusPointLight = new THREE.PointLight(0x22c55e, 1.35, 3.2);
+        statusPointLight.position.set(1.25, 0.65, 0.72);
+        scene.add(statusPointLight);
+
+        const rigPivot = new THREE.Group();
+        scene.add(rigPivot);
+
+        const rigGroup = new THREE.Group();
+        rigGroup.rotation.set(viewState.rotX, viewState.rotY, 0);
+        rigPivot.add(rigGroup);
+
+        const { pcbTex, dhtTex, mqTex, ldrTex } = buildAeroFreshTextures(THREE);
+
+        // 1. Carrier PCB Baseplate
+        const baseBoard = new THREE.Mesh(
+          new THREE.BoxGeometry(3.85, 0.09, 2.65),
+          new THREE.MeshStandardMaterial({
+            map: pcbTex,
+            roughness: 0.55,
+            metalness: 0.22
+          })
+        );
+        rigGroup.add(baseBoard);
+
+        const baseRim = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(3.87, 0.095, 2.67)),
+          new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.36 })
+        );
+        rigGroup.add(baseRim);
+
+        const hitMeshes = [];
+        const focusRings = {};
+
+        function makeFocusRing(key, x, y, z, radius) {
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(radius * 0.86, radius, 36),
+            new THREE.MeshBasicMaterial({
+              color: 0x34d399,
+              side: THREE.DoubleSide,
+              transparent: true,
+              opacity: 0
+            })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(x, y, z);
+          rigGroup.add(ring);
+          focusRings[key] = ring;
+        }
+
+        function addHitBox(parent, key, sx, sy, sz, py) {
+          const hit = new THREE.Mesh(
+            new THREE.BoxGeometry(sx, sy, sz),
+            new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+          );
+          hit.position.y = py || 0.2;
+          hit.userData = { nodeKey: key };
+          parent.add(hit);
+          hitMeshes.push(hit);
+        }
+
+        // 2. Central ESP32 DevKit Module
+        const espGroup = new THREE.Group();
+        espGroup.position.set(0, 0.1, 0.08);
+        rigGroup.add(espGroup);
+
+        const espPcb = new THREE.Mesh(
+          new THREE.BoxGeometry(1.32, 0.08, 0.76),
+          new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.42, metalness: 0.38 })
+        );
+        espGroup.add(espPcb);
+
+        const wroomShield = new THREE.Mesh(
+          new THREE.BoxGeometry(0.62, 0.11, 0.52),
+          new THREE.MeshStandardMaterial({ color: 0xdbe4f0, roughness: 0.22, metalness: 0.88 })
+        );
+        wroomShield.position.set(0.12, 0.08, 0);
+        espGroup.add(wroomShield);
+
+        const usbPort = new THREE.Mesh(
+          new THREE.BoxGeometry(0.18, 0.09, 0.26),
+          new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.85 })
+        );
+        usbPort.position.set(-0.62, 0.06, 0);
+        espGroup.add(usbPort);
+
+        // Dual gold header pin rails
+        const pinMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.3, metalness: 0.85 });
+        for (let i = -5; i <= 5; i++) {
+          [-0.31, 0.31].forEach((zOff) => {
+            const p = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.09, 0.03), pinMat);
+            p.position.set(i * 0.095, -0.02, zOff);
+            espGroup.add(p);
+          });
+        }
+
+        const espPowerLed = new THREE.Mesh(
+          new THREE.SphereGeometry(0.03, 12, 12),
+          new THREE.MeshBasicMaterial({ color: 0x34d399 })
+        );
+        espPowerLed.position.set(-0.44, 0.06, 0.22);
+        espGroup.add(espPowerLed);
+
+        addHitBox(espGroup, 'esp32', 1.48, 0.45, 0.92, 0.1);
+        makeFocusRing('esp32', 0, 0.055, 0.08, 0.85);
+
+        // 3. DHT22 — GPIO 4 (Front-Left)
+        const dhtGroup = new THREE.Group();
+        dhtGroup.position.set(-1.32, 0.06, -0.72);
+        rigGroup.add(dhtGroup);
+
+        const dhtBody = new THREE.Mesh(
+          new THREE.BoxGeometry(0.46, 0.36, 0.34),
+          new THREE.MeshStandardMaterial({ map: dhtTex, roughness: 0.48, metalness: 0.08 })
+        );
+        dhtBody.position.y = 0.22;
+        dhtGroup.add(dhtBody);
+
+        const dhtBase = new THREE.Mesh(
+          new THREE.BoxGeometry(0.54, 0.05, 0.44),
+          new THREE.MeshStandardMaterial({ color: 0x0e7490, roughness: 0.5, metalness: 0.3 })
+        );
+        dhtBase.position.y = 0.02;
+        dhtGroup.add(dhtBase);
+
+        addHitBox(dhtGroup, 'dht22', 0.72, 0.55, 0.62, 0.22);
+        makeFocusRing('dht22', -1.32, 0.055, -0.72, 0.44);
+
+        // 4. MQ-135 — GPIO 34 (Front-Right)
+        const mqGroup = new THREE.Group();
+        mqGroup.position.set(1.32, 0.06, -0.72);
+        rigGroup.add(mqGroup);
+
+        const mqPcb = new THREE.Mesh(
+          new THREE.BoxGeometry(0.54, 0.05, 0.54),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.3 })
+        );
+        mqPcb.position.y = 0.02;
+        mqGroup.add(mqPcb);
+
+        const mqCylinder = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.19, 0.19, 0.3, 28),
+          new THREE.MeshStandardMaterial({ map: mqTex, roughness: 0.32, metalness: 0.78 })
+        );
+        mqCylinder.position.y = 0.2;
+        mqGroup.add(mqCylinder);
+
+        const mqCap = new THREE.Mesh(
+          new THREE.TorusGeometry(0.18, 0.02, 10, 28),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.6 })
+        );
+        mqCap.rotation.x = Math.PI / 2;
+        mqCap.position.y = 0.35;
+        mqGroup.add(mqCap);
+
+        addHitBox(mqGroup, 'mq135', 0.72, 0.55, 0.72, 0.22);
+        makeFocusRing('mq135', 1.32, 0.055, -0.72, 0.44);
+
+        // 5. LDR — GPIO 35 (Back-Left)
+        const ldrGroup = new THREE.Group();
+        ldrGroup.position.set(-1.32, 0.06, 0.78);
+        rigGroup.add(ldrGroup);
+
+        const ldrPcb = new THREE.Mesh(
+          new THREE.BoxGeometry(0.5, 0.05, 0.46),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.3 })
+        );
+        ldrPcb.position.y = 0.02;
+        ldrGroup.add(ldrPcb);
+
+        const ldrDisc = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.17, 0.17, 0.09, 28),
+          new THREE.MeshStandardMaterial({ map: ldrTex, roughness: 0.35, metalness: 0.2 })
+        );
+        ldrDisc.position.y = 0.14;
+        ldrGroup.add(ldrDisc);
+
+        const lightCone = new THREE.Mesh(
+          new THREE.ConeGeometry(0.24, 0.52, 24, 1, true),
+          new THREE.MeshBasicMaterial({
+            color: 0xfde68a,
+            transparent: true,
+            opacity: 0.14,
+            side: THREE.DoubleSide,
+            depthWrite: false
+          })
+        );
+        lightCone.position.y = 0.42;
+        ldrGroup.add(lightCone);
+
+        addHitBox(ldrGroup, 'ldr', 0.7, 0.62, 0.68, 0.24);
+        makeFocusRing('ldr', -1.32, 0.055, 0.78, 0.44);
+
+        // 6. Alerts Cluster — Green LED (GPIO 32), Red LED (GPIO 33), Buzzer (GPIO 26)
+        const alertGroup = new THREE.Group();
+        alertGroup.position.set(1.32, 0.06, 0.78);
+        rigGroup.add(alertGroup);
+
+        const alertPcb = new THREE.Mesh(
+          new THREE.BoxGeometry(0.68, 0.05, 0.52),
+          new THREE.MeshStandardMaterial({ color: 0x172536, roughness: 0.5, metalness: 0.3 })
+        );
+        alertPcb.position.y = 0.02;
+        alertGroup.add(alertPcb);
+
+        const greenLedMat = new THREE.MeshStandardMaterial({
+          color: 0x22c55e,
+          emissive: 0x22c55e,
+          emissiveIntensity: 1.2,
+          roughness: 0.2,
+          transparent: true,
+          opacity: 0.95
+        });
+        const greenLedMesh = new THREE.Mesh(new THREE.SphereGeometry(0.065, 18, 18), greenLedMat);
+        greenLedMesh.position.set(-0.2, 0.13, -0.08);
+        alertGroup.add(greenLedMesh);
+
+        const redLedMat = new THREE.MeshStandardMaterial({
+          color: 0x7f1d1d,
+          emissive: 0xef4444,
+          emissiveIntensity: 0.08,
+          roughness: 0.25,
+          transparent: true,
+          opacity: 0.88
+        });
+        const redLedMesh = new THREE.Mesh(new THREE.SphereGeometry(0.065, 18, 18), redLedMat);
+        redLedMesh.position.set(0.0, 0.13, -0.08);
+        alertGroup.add(redLedMesh);
+
+        const buzzerMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.13, 0.13, 0.18, 24),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.45 })
+        );
+        buzzerMesh.position.set(0.19, 0.13, 0.06);
+        alertGroup.add(buzzerMesh);
+
+        const buzzerRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.16, 0.012, 8, 32),
+          new THREE.MeshBasicMaterial({ color: 0xf87171, transparent: true, opacity: 0 })
+        );
+        buzzerRing.rotation.x = Math.PI / 2;
+        buzzerRing.position.set(0.19, 0.25, 0.06);
+        alertGroup.add(buzzerRing);
+
+        addHitBox(alertGroup, 'alerts', 0.8, 0.52, 0.68, 0.2);
+        makeFocusRing('alerts', 1.32, 0.055, 0.78, 0.46);
+
+        // 7. Elevated 3D MQTT Broker Node
+        const mqttGroup = new THREE.Group();
+        mqttGroup.position.set(0, 1.32, -0.78);
+        rigGroup.add(mqttGroup);
+
+        const brokerGeo = new THREE.OctahedronGeometry(0.28, 0);
+        const brokerCore = new THREE.Mesh(
+          brokerGeo,
+          new THREE.MeshStandardMaterial({
+            color: 0x064e3b,
+            emissive: 0x10b981,
+            emissiveIntensity: 0.35,
+            roughness: 0.25,
+            metalness: 0.35,
+            transparent: true,
+            opacity: 0.78
+          })
+        );
+        mqttGroup.add(brokerCore);
+
+        const brokerEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(brokerGeo),
+          new THREE.LineBasicMaterial({ color: 0x6ee7b7, transparent: true, opacity: 0.9 })
+        );
+        mqttGroup.add(brokerEdges);
+
+        const brokerHalo = new THREE.Mesh(
+          new THREE.TorusGeometry(0.42, 0.01, 10, 48),
+          new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.42 })
+        );
+        brokerHalo.rotation.x = Math.PI * 0.46;
+        mqttGroup.add(brokerHalo);
+
+        addHitBox(mqttGroup, 'mqtt', 0.85, 0.85, 0.85, 0);
+        makeFocusRing('mqtt', 0, 0.055, -0.78, 0.45);
+
+        // 8. Signal Traces & Animated Data Pulses
+        const traceDefs = [
+          {
+            key: 'dht22',
+            color: 0x22d3ee,
+            pts: [[-1.08, 0.07, -0.72], [-0.62, 0.07, -0.52], [-0.36, 0.1, -0.18]]
+          },
+          {
+            key: 'mq135',
+            color: 0xf59e0b,
+            pts: [[1.08, 0.07, -0.72], [0.62, 0.07, -0.52], [0.36, 0.1, -0.18]]
+          },
+          {
+            key: 'ldr',
+            color: 0xfde047,
+            pts: [[-1.08, 0.07, 0.78], [-0.62, 0.07, 0.56], [-0.36, 0.1, 0.32]]
+          },
+          {
+            key: 'alerts',
+            color: 0x34d399,
+            reverse: true,
+            pts: [[0.38, 0.1, 0.32], [0.68, 0.07, 0.56], [1.02, 0.07, 0.78]]
+          },
+          {
+            key: 'mqtt',
+            color: 0x10b981,
+            pts: [[0.18, 0.22, 0.06], [0.1, 0.82, -0.35], [0, 1.18, -0.74]]
+          }
+        ];
+
+        const traceObjects = traceDefs.map((td, idx) => {
+          const curve = new THREE.CatmullRomCurve3(td.pts.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+          const mat = new THREE.MeshBasicMaterial({
+            color: td.color,
+            transparent: true,
+            opacity: 0.46
+          });
+          const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.014, 8, false), mat);
+          rigGroup.add(tube);
+
+          const pulseMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+          const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), pulseMat);
+          rigGroup.add(pulse);
+
+          return { key: td.key, curve, mat, pulse, pulseMat, baseColor: td.color, speed: 0.42 + idx * 0.05, offset: idx * 0.21 };
+        });
+
+        // Framing helper so central rig clears left editorial & right telemetry panel on desktop
+        function frameCamera(width, height) {
+          const desktopWide = width > 980;
+          camera.aspect = width / height;
+          camera.position.set(0, desktopWide ? 3.55 : 3.75, desktopWide ? 5.35 : 5.65);
+          camera.lookAt(0, 0.22, 0);
+          camera.updateProjectionMatrix();
+          rigPivot.position.set(desktopWide ? -0.06 : 0, desktopWide ? -0.14 : -0.05, 0);
+        }
+        frameCamera(w, h);
+
+        // Raycaster + Smooth Pointer Orbit
+        const raycaster = new THREE.Raycaster();
+        const pointerNdc = new THREE.Vector2();
+        let dragging = false;
+        let dragDist = 0;
+        let lastX = 0;
+        let lastY = 0;
+
+        const updateNdc = (e) => {
+          const r = renderer.domElement.getBoundingClientRect();
+          pointerNdc.x = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+          pointerNdc.y = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
+        };
+
+        const onPointerDown = (e) => {
+          dragging = true;
+          viewState.dragging = true;
+          dragDist = 0;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          wrap.classList.add('is-dragging');
+        };
+
+        const onPointerMove = (e) => {
+          updateNdc(e);
+          if (dragging) {
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            dragDist += Math.hypot(dx, dy);
+            lastX = e.clientX;
+            lastY = e.clientY;
+            viewState.targetRotY = Math.max(-1.15, Math.min(1.15, viewState.targetRotY + dx * 0.007));
+            viewState.targetRotX = Math.max(-0.22, Math.min(0.45, viewState.targetRotX + dy * 0.005));
+            return;
+          }
+          raycaster.setFromCamera(pointerNdc, camera);
+          const hits = raycaster.intersectObjects(hitMeshes, false);
+          renderer.domElement.style.cursor = hits.length ? 'pointer' : 'grab';
+        };
+
+        const onPointerUp = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          viewState.dragging = false;
+          wrap.classList.remove('is-dragging');
+          if (dragDist < 6) {
+            updateNdc(e);
+            raycaster.setFromCamera(pointerNdc, camera);
+            const hits = raycaster.intersectObjects(hitMeshes, false);
+            if (hits.length && hits[0].object.userData.nodeKey) {
+              selectHardwareNode(hits[0].object.userData.nodeKey);
+            }
+          }
+        };
+
+        const onResize = () => {
+          if (session.isDisposed() || !wrap.isConnected) return;
+          const r2 = wrap.getBoundingClientRect();
+          const nw = Math.max(300, r2.width);
+          const nh = Math.max(250, r2.height);
+          renderer.setSize(nw, nh);
+          frameCamera(nw, nh);
+        };
+
+        renderer.domElement.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+        window.addEventListener('resize', onResize);
+
+        session.onCleanup(() => {
+          renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+          window.removeEventListener('resize', onResize);
+          disposeThreeScene(scene, renderer);
+        });
+
+        session.startLoop((dt, t) => {
+          viewState.rotY += (viewState.targetRotY - viewState.rotY) * Math.min(1, dt * 6);
+          viewState.rotX += (viewState.targetRotX - viewState.rotX) * Math.min(1, dt * 6);
+          rigGroup.rotation.set(viewState.rotX, viewState.rotY, 0);
+
+          const isAlert = currentScenario === 'alert';
+
+          // Update 3D Green LED (GPIO 32), Red LED (GPIO 33) & Buzzer (GPIO 26)
+          greenLedMat.emissiveIntensity = isAlert ? 0.06 : 1.35;
+          greenLedMat.color.setHex(isAlert ? 0x14532d : 0x22c55e);
+
+          const alertBlink = isAlert ? 0.85 + 0.55 * Math.sin(t * 7.5) : 0.06;
+          redLedMat.emissiveIntensity = alertBlink;
+          redLedMat.color.setHex(isAlert ? 0xef4444 : 0x7f1d1d);
+
+          statusPointLight.color.setHex(isAlert ? 0xef4444 : 0x22c55e);
+          statusPointLight.intensity = isAlert ? 1.55 : 1.15;
+
+          if (isAlert) {
+            const waveProg = (t * 1.35) % 1;
+            buzzerRing.scale.setScalar(0.85 + waveProg * 1.35);
+            buzzerRing.material.opacity = (1 - waveProg) * 0.65;
+          } else {
+            buzzerRing.material.opacity = 0;
+          }
+
+          lightCone.material.opacity = isAlert ? 0.28 : 0.11;
+
+          // Rotate floating MQTT broker gently
+          brokerCore.rotation.y = t * 0.55;
+          brokerEdges.rotation.y = t * 0.55;
+          brokerHalo.rotation.z = t * 0.35;
+
+          // Highlight active module ring & traces
+          Object.keys(focusRings).forEach((k) => {
+            const targetOp = k === selectedNode ? 0.78 : 0.0;
+            focusRings[k].material.opacity += (targetOp - focusRings[k].material.opacity) * Math.min(1, dt * 10);
+          });
+
+          traceObjects.forEach((tr) => {
+            const highlighted = selectedNode === 'esp32' || tr.key === selectedNode;
+            tr.mat.opacity = highlighted ? 0.82 : 0.24;
+            if (tr.key === 'alerts') {
+              tr.mat.color.setHex(isAlert ? 0xef4444 : 0x22c55e);
+            }
+            const u = (t * tr.speed + tr.offset) % 1;
+            tr.pulse.position.copy(tr.curve.getPointAt(u));
+          });
+
+          renderer.render(scene, camera);
+        });
+      } catch (_) {
+        if (renderer) disposeThreeScene(scene, renderer);
+        wrap.innerHTML = '<canvas class="exhibit-3d-canvas" aria-hidden="true"></canvas>';
+        const c = wrap.querySelector('canvas');
+        setupHiDpiCanvas(c, session, (width, height, ctx) => {
+          ctx.clearRect(0, 0, width, height);
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(width * 0.28, height * 0.26, width * 0.44, height * 0.48);
+        });
+      }
     });
   }
 
@@ -1797,12 +2595,16 @@
       `,
       aerofresh: `
         <div class="drawer-spec-diagram">
-          <div class="drawer-spec-pill">GROUP HARDWARE PROTOTYPE</div>
-          <h4>Sensor Constellation &amp; MQTT Link</h4>
-          <ul>
-            <li>Integrated ESP32 DevKit with DHT22 temperature/humidity, MQ-135 gas sensor, LDR photoresistor, LEDs, and buzzer.</li>
-            <li>Validated reliable MQTT broker communication and physical sensor acquisition across the group build.</li>
-          </ul>
+          <div class="drawer-spec-pill">VERIFIED HARDWARE PINOUT · ESP32 DEVKIT</div>
+          <h4>Implemented Sensor &amp; Actuator Mapping</h4>
+          <div class="aero-pinout-grid">
+            <div class="aero-pin-chip"><span>GPIO 4</span><strong>DHT22 (Temp &amp; Humidity)</strong></div>
+            <div class="aero-pin-chip"><span>GPIO 34</span><strong>MQ-135 (Air Quality ADC)</strong></div>
+            <div class="aero-pin-chip"><span>GPIO 35</span><strong>LDR (Light Intensity ADC)</strong></div>
+            <div class="aero-pin-chip"><span>GPIO 32</span><strong>Green Status LED</strong></div>
+            <div class="aero-pin-chip"><span>GPIO 33</span><strong>Red Alert LED</strong></div>
+            <div class="aero-pin-chip"><span>GPIO 26</span><strong>Piezo Alert Buzzer</strong></div>
+          </div>
         </div>
       `,
       pathsnap: `

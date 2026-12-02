@@ -1486,7 +1486,22 @@ body {
   padding: 1.5rem 2rem 2.35rem 2.5rem;
 }
 
-/* Distinct Alignment Hooks for Projects 03–07 */
+/* 03 AeroFresh — IoT Monitoring Control Room Composition */
+.exhibition-shell[data-layout="control-room"] {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.exhibition-shell[data-layout="control-room"] .exhibition-scrim {
+  background: radial-gradient(ellipse at 14% 20%, rgba(3, 9, 8, 0.90) 0%, rgba(3, 9, 8, 0.44) 35%, rgba(3, 9, 8, 0) 64%);
+}
+
+.exhibition-shell[data-layout="control-room"] .exhibition-editorial {
+  max-width: 395px;
+  padding: 2.15rem 1.5rem 1rem 2.35rem;
+}
+
+/* Distinct Alignment Hooks for Projects 04–07 */
 .exhibition-shell[data-layout="workbench-asymmetric"],
 .exhibition-shell[data-layout="exploded-vertical"],
 .exhibition-shell[data-layout="specimen-zen"] {
@@ -2001,111 +2016,300 @@ body {
   right: 2rem;
 }
 
-/* 03 AeroFresh Spatial Hardware Constellation */
-.exhibit-aerofresh {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-end;
-  padding-right: clamp(1.5rem, 5vw, 4.5rem);
-}
-
-.aerofresh-spatial-stage {
-  position: relative;
-  width: min(560px, 50vw);
-  height: 360px;
-  transition: transform 0.2s ease-out;
-}
-
-.aerofresh-bus-svg {
+/* 03 — AeroFresh 3D ESP32 Hardware Rig & IoT Monitoring Control Room */
+.aero-ui-layer {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 3;
+  pointer-events: none;
 }
 
-.aero-trace {
-  fill: none;
-  stroke: rgba(16, 185, 129, 0.42);
-  stroke-width: 2;
-  stroke-dasharray: 6 5;
-}
-
-.aero-hub-core,
-.aero-sat-node {
+.aero-module-dock {
   position: absolute;
+  left: 2.35rem;
+  bottom: 1.85rem;
+  width: min(415px, 34vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  pointer-events: auto;
+}
+
+.aero-node-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.aero-pill-btn {
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  background: rgba(5, 14, 16, 0.78);
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  padding: 0.32rem 0.62rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.aero-pill-btn:hover {
+  color: #ecfdf5;
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.aero-pill-btn.is-selected {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.aero-inspector-readout {
+  background: rgba(5, 14, 17, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(16, 185, 129, 0.26);
   border-radius: 14px;
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  background: rgba(8, 18, 22, 0.9);
-  color: #e2e8f0;
-  padding: 0.68rem 0.9rem;
+  padding: 0.78rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.aero-insp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.aero-insp-head strong {
+  font-size: 0.86rem;
+  color: #ffffff;
+}
+
+.aero-insp-pin {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.06em;
+  color: #34d399;
+}
+
+.aero-inspector-readout p {
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.aero-control-panel {
+  position: absolute;
+  right: 1.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(326px, 28vw);
+  background: rgba(5, 13, 17, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  border-radius: 16px;
+  padding: 0.95rem 1.05rem;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  pointer-events: auto;
+}
+
+.aero-panel-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.aero-demo-disclaimer {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+}
+
+.aero-scenario-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.aero-scenario-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 0.36rem 0.5rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.aero-scenario-btn.is-active {
+  background: rgba(16, 185, 129, 0.24);
+  color: #ffffff;
+}
+
+.aero-scenario-btn[data-aero-scenario="alert"].is-active {
+  background: rgba(239, 68, 68, 0.28);
+  color: #fecaca;
+}
+
+.aero-telemetry-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.48rem;
+}
+
+.aero-channel-card {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(10, 20, 26, 0.78);
+  border-radius: 11px;
+  padding: 0.55rem 0.65rem;
   text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  gap: 0.25rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.aero-hub-core {
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  min-width: 170px;
-  text-align: center;
+.aero-channel-card:hover {
+  border-color: rgba(52, 211, 153, 0.45);
+  transform: translateY(-1px);
 }
 
-.aero-pos-tl { left: 4%; top: 10%; }
-.aero-pos-tr { right: 4%; top: 10%; }
-.aero-pos-bl { left: 4%; bottom: 10%; }
-.aero-pos-br { right: 4%; bottom: 10%; }
-
-.aero-hub-core.is-selected,
-.aero-sat-node.is-selected,
-.aero-hub-core:hover,
-.aero-sat-node:hover {
-  border-color: #10b981;
-  box-shadow: 0 0 24px rgba(16, 185, 129, 0.28);
+.channel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
 }
 
-.aero-node-kicker {
+.channel-name {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.channel-pin {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
+  font-size: 0.58rem;
   color: #34d399;
 }
 
-.aero-node-sub {
-  font-size: 0.72rem;
+.channel-val {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.channel-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.channel-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #38bdf8);
+  transition: width 0.35s ease;
+}
+
+.aero-actuator-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.38rem;
+  padding: 0.52rem 0.6rem;
+  border-radius: 11px;
+  background: rgba(9, 17, 23, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aero-actuator-strip[data-state="alert"] {
+  border-color: rgba(239, 68, 68, 0.36);
+}
+
+.actuator-item {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.led-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #334155;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.led-green.is-on {
+  background: #22c55e;
+  box-shadow: 0 0 9px rgba(34, 197, 94, 0.85);
+}
+
+.led-red.is-on {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+}
+
+.led-buzzer.is-on {
+  background: #f59e0b;
+  box-shadow: 0 0 9px rgba(245, 158, 11, 0.85);
+}
+
+.act-pin-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
   color: #94a3b8;
 }
 
-.aero-inspector-card {
-  margin-top: 0.75rem;
-  width: min(560px, 50vw);
-  background: rgba(8, 16, 22, 0.88);
-  border: 1px solid rgba(16, 185, 129, 0.28);
-  border-radius: 14px;
-  padding: 0.85rem 1.05rem;
-}
-
-.aero-insp-badge {
+.actuator-item strong {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  color: #34d399;
-  letter-spacing: 0.1em;
+  font-size: 0.66rem;
+  color: #f8fafc;
 }
 
-.aero-inspector-card h4 {
-  color: #ffffff;
-  font-size: 0.96rem;
-  margin: 0.2rem 0;
+.aero-mqtt-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.aero-inspector-card p {
-  font-size: 0.8rem;
-  color: #cbd5e1;
-  margin: 0;
+.mqtt-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+.aero-mqtt-footer code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #a7f3d0;
 }
 
 /* 05 Student Record System Layered 3D Deck */
@@ -3296,6 +3500,97 @@ body {
   gap: 1.65rem;
 }
 
+.detail-sections-stack[hidden] {
+  display: none !important;
+}
+
+.detail-sections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.drawer-detail-block code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--detail-accent);
+  background: rgba(var(--detail-accent-rgb), 0.12);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+}
+
+.aero-pinout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+}
+
+.aero-pin-chip {
+  background: rgba(6, 14, 20, 0.75);
+  border: 1px solid rgba(var(--detail-accent-rgb), 0.24);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.aero-pin-chip span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--detail-accent);
+}
+
+.aero-pin-chip strong {
+  font-size: 0.8rem;
+  color: #f8fafc;
+}
+
+.detail-status-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.status-split-card {
+  border-radius: 12px;
+  padding: 0.95rem 1.05rem;
+  background: rgba(10, 16, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-split-card.is-complete {
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(6, 22, 19, 0.62);
+}
+
+.status-split-card.is-future {
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+.status-split-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.45rem;
+  color: #34d399;
+}
+
+.status-split-card.is-future .status-split-tag {
+  color: #fbbf24;
+}
+
+.status-split-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: #dbe4f0;
+}
+
 .drawer-spec-diagram {
   background: rgba(var(--detail-accent-rgb), 0.06);
   border: 1px solid rgba(var(--detail-accent-rgb), 0.24);
@@ -3970,8 +4265,39 @@ body {
     width: min(400px, calc(100% - 2rem));
   }
 
-  .aerofresh-spatial-stage,
-  .aero-inspector-card,
+  .exhibition-shell[data-active-project="aerofresh"] .lab-specimen-stage {
+    height: auto;
+  }
+
+  .exhibit-aerofresh {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #aerofresh-canvas-wrap {
+    position: relative;
+    inset: auto;
+    height: 310px;
+  }
+
+  .aero-ui-layer {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem 0.5rem;
+    pointer-events: auto;
+  }
+
+  .aero-module-dock,
+  .aero-control-panel {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
   .srs-3d-deck,
   .campus-3d-architecture,
   .tio2-synthesis-strip {
@@ -3980,7 +4306,6 @@ body {
     margin: 0 auto;
   }
 
-  .exhibit-aerofresh,
   .exhibit-srs,
   .exhibit-campustrade {
     align-items: center;
@@ -4232,19 +4557,20 @@ body {
   }
 
   .drawer-metrics-row,
+  .aero-pinout-grid,
+  .detail-status-split,
   .campus-vault-row,
   .archive-projects-grid,
   .tio2-synthesis-strip {
     grid-template-columns: 1fr;
   }
 
-  .aerofresh-spatial-stage {
+  #aerofresh-canvas-wrap {
     height: 260px;
   }
 
-  .aero-hub-core,
-  .aero-sat-node {
-    padding: 0.45rem 0.58rem;
+  .aero-ui-layer {
+    padding: 0.75rem 0.85rem 0.4rem;
   }
 
   .exhibit-overlay-hud .exhibit-hud-controls {
@@ -4394,8 +4720,9 @@ body {
 .globe-zoom-btn:focus-visible,
 .node-tab-btn:focus-visible,
 .stage-toggle-btn:focus-visible,
-.aero-hub-core:focus-visible,
-.aero-sat-node:focus-visible,
+.aero-pill-btn:focus-visible,
+.aero-scenario-btn:focus-visible,
+.aero-channel-card:focus-visible,
 .srs-tab-pill:focus-visible,
 .campus-vault-card:focus-visible,
 .filter-pill:focus-visible,

@@ -1296,9 +1296,9 @@ body {
 }
 
 .act-lab[data-project-theme="student-records"] {
-  --lab-accent: #34d399;
-  --lab-accent-2: #60a5fa;
-  --lab-accent-rgb: 52, 211, 153;
+  --lab-accent: #60a5fa;
+  --lab-accent-2: #94a3b8;
+  --lab-accent-rgb: 96, 165, 250;
 }
 
 .act-lab[data-project-theme="campustrade"] {
@@ -1501,16 +1501,47 @@ body {
   padding: 2.15rem 1.5rem 1rem 2.35rem;
 }
 
-/* Distinct Alignment Hooks for Projects 04–07 */
-.exhibition-shell[data-layout="workbench-asymmetric"],
-.exhibition-shell[data-layout="exploded-vertical"],
-.exhibition-shell[data-layout="specimen-zen"] {
-  justify-content: center;
-  align-items: flex-start;
+/* 04 PathSnap — Interactive Route Reconstruction Lab (Top-Right Editorial + Map Viewport) */
+.exhibition-shell[data-layout="geospatial-lab"] {
+  justify-content: flex-start;
+  align-items: flex-end;
+  background: radial-gradient(circle at 38% 52%, rgba(20, 184, 166, 0.11) 0%, rgba(5, 11, 20, 0.82) 55%, rgba(3, 6, 12, 0.96) 100%);
 }
 
-.exhibition-shell[data-layout="topographic-right"] {
+.exhibition-shell[data-layout="geospatial-lab"] .exhibition-scrim {
+  background: radial-gradient(ellipse at 86% 18%, rgba(3, 8, 16, 0.92) 0%, rgba(3, 8, 16, 0.48) 38%, rgba(3, 8, 16, 0) 66%);
+}
+
+.exhibition-shell[data-layout="geospatial-lab"] .exhibition-editorial {
+  max-width: 415px;
+  padding: 2.15rem 2.35rem 1rem 1.5rem;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.exhibition-shell[data-layout="geospatial-lab"] .exhibit-actions-row {
+  justify-content: flex-end;
+}
+
+/* 05 Student Record System — Digital Records & Layered Architecture Console */
+.exhibition-shell[data-layout="records-console"] {
   justify-content: flex-start;
+  align-items: flex-start;
+  background: radial-gradient(circle at 38% 48%, rgba(96, 165, 250, 0.09) 0%, rgba(10, 15, 26, 0.86) 56%, rgba(5, 8, 15, 0.96) 100%);
+}
+
+.exhibition-shell[data-layout="records-console"] .exhibition-scrim {
+  background: radial-gradient(ellipse at 14% 20%, rgba(6, 10, 18, 0.92) 0%, rgba(6, 10, 18, 0.46) 36%, rgba(6, 10, 18, 0) 64%);
+}
+
+.exhibition-shell[data-layout="records-console"] .exhibition-editorial {
+  max-width: 390px;
+  padding: 2.05rem 1.5rem 0.75rem 2.35rem;
+}
+
+/* Distinct Alignment Hooks for Projects 06–07 */
+.exhibition-shell[data-layout="specimen-zen"] {
+  justify-content: center;
   align-items: flex-start;
 }
 
@@ -1519,17 +1550,11 @@ body {
   align-items: flex-start;
 }
 
-.exhibition-shell[data-layout="workbench-asymmetric"] .exhibition-scrim,
-.exhibition-shell[data-layout="topographic-right"] .exhibition-scrim,
-.exhibition-shell[data-layout="exploded-vertical"] .exhibition-scrim,
 .exhibition-shell[data-layout="split-strata"] .exhibition-scrim,
 .exhibition-shell[data-layout="specimen-zen"] .exhibition-scrim {
   background: linear-gradient(96deg, rgba(4, 6, 14, 0.88) 0%, rgba(4, 6, 14, 0.56) 34%, rgba(4, 6, 14, 0) 64%);
 }
 
-.exhibition-shell[data-layout="workbench-asymmetric"] .exhibition-editorial,
-.exhibition-shell[data-layout="topographic-right"] .exhibition-editorial,
-.exhibition-shell[data-layout="exploded-vertical"] .exhibition-editorial,
 .exhibition-shell[data-layout="split-strata"] .exhibition-editorial,
 .exhibition-shell[data-layout="specimen-zen"] .exhibition-editorial {
   padding: 2.35rem 2rem 2.35rem 2.5rem;
@@ -2312,112 +2337,462 @@ body {
   color: #a7f3d0;
 }
 
-/* 05 Student Record System Layered 3D Deck */
-.exhibit-srs {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: clamp(1.5rem, 5vw, 4.5rem);
-}
-
-.srs-3d-deck {
-  position: relative;
-  width: min(560px, 50vw);
-  transition: transform 0.2s ease-out;
-}
-
-.srs-layer-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 0.75rem;
-}
-
-.srs-tab-pill {
-  padding: 0.42rem 0.72rem;
-  border-radius: 8px;
-  border: 1px solid rgba(52, 211, 153, 0.25);
-  background: rgba(9, 17, 24, 0.85);
-  color: #94a3b8;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  cursor: pointer;
-}
-
-.srs-tab-pill.is-active {
-  background: rgba(52, 211, 153, 0.18);
-  border-color: #34d399;
-  color: #ffffff;
-}
-
-.srs-terminal-chassis {
-  position: relative;
-  z-index: 3;
-  background: rgba(8, 13, 20, 0.94);
-  border: 1px solid rgba(52, 211, 153, 0.36);
-  border-radius: 16px;
-  padding: 1.15rem 1.25rem;
-  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
-}
-
-.srs-term-header {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  flex-wrap: wrap;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  margin-bottom: 0.75rem;
-}
-
-.srs-term-prompt {
-  color: #34d399;
-  font-family: var(--font-mono);
-  font-weight: 700;
-}
-
-.srs-term-header code {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: #e2e8f0;
-}
-
-.srs-term-badge {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: #60a5fa;
-}
-
-.srs-term-output {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.62;
-  color: #bae6fd;
-  white-space: pre-wrap;
-}
-
-.srs-depth-card-mid,
-.srs-depth-card-back {
+/* 04 — PathSnap 3D Geospatial Map & Route Reconstruction Lab */
+.pathsnap-ui-layer {
   position: absolute;
-  left: 14px;
-  right: -12px;
-  bottom: -14px;
-  height: 100%;
-  border-radius: 16px;
-  border: 1px solid rgba(96, 165, 250, 0.22);
-  background: rgba(12, 20, 34, 0.55);
-  z-index: 2;
+  inset: 0;
+  z-index: 3;
   pointer-events: none;
 }
 
-.srs-depth-card-back {
-  left: 26px;
-  right: -24px;
-  bottom: -26px;
-  z-index: 1;
-  opacity: 0.55;
+.pathsnap-telemetry-hud {
+  position: absolute;
+  left: 2.35rem;
+  top: 1.75rem;
+  max-width: min(390px, 34vw);
+  background: rgba(4, 11, 20, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(20, 184, 166, 0.28);
+  border-radius: 14px;
+  padding: 0.72rem 0.92rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  pointer-events: auto;
+}
+
+.pathsnap-demo-tag {
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+}
+
+.pathsnap-coord-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #cbd5e1;
+}
+
+.pathsnap-seg-chip {
+  padding: 0.16rem 0.48rem;
+  border-radius: 6px;
+  background: rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(20, 184, 166, 0.34);
+  color: #5eead4;
+  font-size: 0.61rem;
+}
+
+.pathsnap-compare-switch {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.24rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgba(10, 19, 32, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.path-cmp-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.path-cmp-btn.is-active {
+  background: rgba(20, 184, 166, 0.24);
+  color: #ffffff;
+}
+
+.path-cmp-btn[data-path-compare="raw"].is-active {
+  background: rgba(251, 113, 133, 0.26);
+  color: #fecdd3;
+}
+
+.pathsnap-pipeline-bar {
+  position: absolute;
+  left: 2.35rem;
+  bottom: 1.85rem;
+  width: min(565px, 48vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  pointer-events: auto;
+}
+
+.pipeline-steps-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.pipe-step-pill {
+  border: 1px solid rgba(20, 184, 166, 0.26);
+  background: rgba(5, 13, 22, 0.82);
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  padding: 0.32rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.pipe-step-pill:hover {
+  color: #f0fdfa;
+  border-color: rgba(45, 212, 191, 0.55);
+}
+
+.pipe-step-pill.is-active {
+  background: rgba(20, 184, 166, 0.22);
+  border-color: #14b8a6;
+  color: #ffffff;
+}
+
+.pipeline-caption-box {
+  background: rgba(4, 11, 20, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(20, 184, 166, 0.26);
+  border-radius: 14px;
+  padding: 0.72rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.pipeline-stage-code {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #2dd4bf;
+}
+
+.pipeline-caption-box p {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: #dbe4f0;
+}
+
+/* 05 — Student Record System: 3D Architecture Stack & Desktop Records Console */
+.srs-ui-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.srs-arch-dock {
+  position: absolute;
+  left: 2.35rem;
+  bottom: 1.85rem;
+  width: min(395px, 33vw);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.srs-layer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.srs-layer-btn {
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  background: rgba(9, 14, 24, 0.84);
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  padding: 0.3rem 0.56rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.srs-layer-btn span {
+  color: #60a5fa;
+  margin-right: 0.2rem;
+}
+
+.srs-layer-btn:hover {
+  color: #eff6ff;
+  border-color: rgba(96, 165, 250, 0.52);
+}
+
+.srs-layer-btn.is-selected {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.srs-arch-readout {
+  background: rgba(9, 14, 24, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(96, 165, 250, 0.26);
+  border-radius: 13px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.srs-arch-code {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.08em;
+  color: #93c5fd;
+}
+
+.srs-arch-readout p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.srs-console-window {
+  position: absolute;
+  right: 1.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(440px, 36vw);
+  background: rgba(9, 14, 24, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  border-radius: 15px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  pointer-events: auto;
+}
+
+.srs-win-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.48rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.srs-win-title {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+}
+
+.srs-fictional-badge {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.07em;
+  padding: 0.14rem 0.44rem;
+  border-radius: 5px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  color: #fcd34d;
+}
+
+.srs-role-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 9px;
+  background: rgba(15, 23, 38, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.srs-role-tab {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  padding: 0.34rem 0.35rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.srs-role-tab:hover {
+  color: #e2e8f0;
+}
+
+.srs-role-tab.is-active {
+  background: rgba(59, 130, 246, 0.26);
+  color: #ffffff;
+}
+
+.srs-role-scope {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.42;
+  color: #cbd5e1;
+}
+
+.srs-perms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.32rem;
+}
+
+.srs-perm-chip {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 0.26rem 0.45rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.srs-perm-chip.is-allowed {
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  color: #bfdbfe;
+}
+
+.srs-perm-chip.is-locked {
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  color: #64748b;
+}
+
+.srs-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  transition: opacity 0.2s ease;
+}
+
+.srs-table-heading {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.srs-dept-pills {
+  display: flex;
+  gap: 0.24rem;
+}
+
+.srs-dept-btn {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 38, 0.75);
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  padding: 0.18rem 0.44rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.srs-dept-btn.is-active {
+  border-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.22);
+  color: #ffffff;
+}
+
+.srs-records-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(6, 10, 18, 0.78);
+}
+
+.srs-records-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  color: #e2e8f0;
+}
+
+.srs-records-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  padding: 0.42rem 0.5rem;
+  background: rgba(15, 23, 38, 0.82);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.srs-records-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  white-space: nowrap;
+}
+
+.srs-records-table tbody tr {
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.srs-records-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.srs-records-table tbody tr.is-selected {
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.srs-records-table td code {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #93c5fd;
+}
+
+.srs-schema-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.srs-schema-footer span {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.srs-schema-footer code {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #bfdbfe;
 }
 
 /* 06 CampusTrade Spatial Dual-DBMS Architecture */
@@ -3374,8 +3749,8 @@ body {
 }
 
 #project-modal[data-project-theme="student-records"] {
-  --detail-accent: #34d399;
-  --detail-accent-rgb: 52, 211, 153;
+  --detail-accent: #60a5fa;
+  --detail-accent-rgb: 96, 165, 250;
 }
 
 #project-modal[data-project-theme="campustrade"] {
@@ -3517,6 +3892,51 @@ body {
   background: rgba(var(--detail-accent-rgb), 0.12);
   padding: 0.12rem 0.38rem;
   border-radius: 5px;
+}
+
+.detail-ordered-list,
+.detail-bullet-list {
+  margin: 0.45rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #dbe4f0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.detail-ordered-list strong,
+.detail-bullet-list strong {
+  color: #ffffff;
+}
+
+.detail-repo-figure {
+  margin: 0.95rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.detail-repo-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--detail-accent-rgb), 0.28);
+  background: #060b14;
+}
+
+.detail-repo-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.detail-repo-figure figcaption code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--detail-accent);
 }
 
 .aero-pinout-grid {
@@ -4229,6 +4649,15 @@ body {
     padding: 1.35rem 1.5rem 1.65rem !important;
   }
 
+  .exhibition-shell[data-layout="geospatial-lab"] .exhibition-editorial {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .exhibition-shell[data-layout="geospatial-lab"] .exhibit-actions-row {
+    justify-content: flex-start;
+  }
+
   .detail-layout {
     grid-template-columns: 1fr;
     gap: 1.75rem;
@@ -4298,7 +4727,46 @@ body {
     max-width: 100%;
   }
 
-  .srs-3d-deck,
+  .exhibition-shell[data-active-project="pathsnap"] .lab-specimen-stage,
+  .exhibition-shell[data-active-project="student-records"] .lab-specimen-stage {
+    height: auto;
+  }
+
+  .exhibit-pathsnap,
+  .exhibit-srs {
+    display: flex;
+    flex-direction: column;
+    padding-right: 0;
+  }
+
+  #pathsnap-canvas-wrap,
+  #srs-canvas-wrap {
+    position: relative;
+    inset: auto;
+    height: 300px;
+  }
+
+  .pathsnap-ui-layer,
+  .srs-ui-layer {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem 0.5rem;
+    pointer-events: auto;
+  }
+
+  .pathsnap-telemetry-hud,
+  .pathsnap-pipeline-bar,
+  .srs-arch-dock,
+  .srs-console-window {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
   .campus-3d-architecture,
   .tio2-synthesis-strip {
     width: min(500px, calc(100% - 2rem));
@@ -4306,7 +4774,6 @@ body {
     margin: 0 auto;
   }
 
-  .exhibit-srs,
   .exhibit-campustrade {
     align-items: center;
     justify-content: center;
@@ -4565,12 +5032,20 @@ body {
     grid-template-columns: 1fr;
   }
 
-  #aerofresh-canvas-wrap {
-    height: 260px;
+  #aerofresh-canvas-wrap,
+  #pathsnap-canvas-wrap,
+  #srs-canvas-wrap {
+    height: 255px;
   }
 
-  .aero-ui-layer {
+  .aero-ui-layer,
+  .pathsnap-ui-layer,
+  .srs-ui-layer {
     padding: 0.75rem 0.85rem 0.4rem;
+  }
+
+  .srs-perms-grid {
+    grid-template-columns: 1fr;
   }
 
   .exhibit-overlay-hud .exhibit-hud-controls {
@@ -4723,7 +5198,12 @@ body {
 .aero-pill-btn:focus-visible,
 .aero-scenario-btn:focus-visible,
 .aero-channel-card:focus-visible,
-.srs-tab-pill:focus-visible,
+.path-cmp-btn:focus-visible,
+.pipe-step-pill:focus-visible,
+.srs-layer-btn:focus-visible,
+.srs-role-tab:focus-visible,
+.srs-dept-btn:focus-visible,
+[data-srs-row]:focus-visible,
 .campus-vault-card:focus-visible,
 .filter-pill:focus-visible,
 .archive-project-card:focus-visible,

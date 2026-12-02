@@ -244,25 +244,69 @@
       number: '04',
       shortName: 'PathSnap',
       title: 'PathSnap',
-      role: 'Group Project',
-      duration: 'Python · FastAPI · React · HMM/Viterbi',
+      role: 'Team Project — Team 2',
+      duration: 'Systems & Report · FastAPI + Evaluator UI',
       domain: 'Research & ML',
-      layout: 'topographic-right',
-      attribution: '04 / 07 · Group Project · HMM / Viterbi Matching',
+      categoryLabel: 'Machine Learning & Route Reconstruction',
+      layout: 'geospatial-lab',
+      attribution: '04 / 07 · Team Project — Team 2 · Systems & Report',
       summary:
-        'Group machine-learning route reconstruction system transforming noisy GPS traces into snapped road paths using HMM & Viterbi decoding.',
-      tech: ['Python', 'FastAPI', 'React', 'Vite', 'HMM / Viterbi'],
+        'Machine-learning map-matching and route reconstruction system resolving noisy vehicle GPS traces onto connected road segments across a two-laptop deployment.',
+      detailOverview:
+        'PathSnap (Team 2) reconstructs a vehicle’s likely road trajectory from noisy GPS observations by combining candidate road-segment generation, ML candidate scoring, and HMM/Viterbi sequential decoding, served across a two-laptop FastAPI + evaluator UI architecture.',
+      tech: [
+        'Python',
+        'FastAPI',
+        'Uvicorn',
+        'Pydantic',
+        'React',
+        'Vite',
+        'Tailwind CSS',
+        'Streamlit',
+        'scikit-learn',
+        'XGBoost / LightGBM / CatBoost',
+        'HMM / Viterbi',
+        'NetworkX',
+        'Shapely & PyProj',
+        'Folium'
+      ],
       metrics: [
-        { label: 'ALGORITHM', value: 'HMM / Viterbi' },
-        { label: 'WEB STACK', value: 'FastAPI · React' },
-        { label: 'DEPLOY', value: '2-Laptop Setup' }
+        { label: 'TEAM ROLE', value: 'Systems & Report' },
+        { label: 'DECODING', value: 'ML + HMM / Viterbi' },
+        { label: 'DEPLOYMENT', value: '2-Laptop Distributed' }
+      ],
+      detailSections: [
+        {
+          heading: 'Problem Statement',
+          html: '<p>Raw urban GPS observations suffer from multipath drift, coordinate jitter, and sampling gaps—placing recorded vehicle positions off street centerlines or onto wrong parallel corridors. Point-by-point nearest-road snapping produces disconnected jumps that violate road-network topology.</p>'
+        },
+        {
+          heading: 'Map-Matching Methodology & ML + HMM/Viterbi Pipeline',
+          html: `
+            <ol class="detail-ordered-list">
+              <li><strong>GPS Observation Processing &amp; Candidate Generation:</strong> Projects raw coordinates and queries nearby road-network arcs within a search radius around each observation.</li>
+              <li><strong>Feature Extraction:</strong> Computes spatial, geometric, heading-alignment, and temporal transition features for candidate segments.</li>
+              <li><strong>ML Candidate Scoring:</strong> Uses a trained machine-learning classifier to score candidate road segments per observation.</li>
+              <li><strong>HMM &amp; Viterbi Route Reconstruction:</strong> Combines classifier emission probabilities with road-graph transition constraints in a Hidden Markov Model decoded via Viterbi to recover a continuous, connected route.</li>
+              <li><strong>Backend &amp; Evaluator Interface:</strong> Exposes trip evaluation endpoints over FastAPI to an interactive route-inspection UI.</li>
+            </ol>
+          `
+        },
+        {
+          heading: 'Two-Laptop Distributed Architecture',
+          html: '<p>The system is structured for live cross-machine evaluation across two networked laptops: <strong>Laptop 1</strong> hosts the <code>FastAPI</code> + <code>Uvicorn</code> backend serving the exported ML classifier, HMM/Viterbi decoding bridge, and request logs; <strong>Laptop 2</strong> runs the evaluator-facing web interface (<code>React</code> + <code>Vite</code> + <code>Tailwind CSS</code> in <code>ui/</code>, with <code>Streamlit</code> also included in the Python environment) communicating with Laptop 1 over LAN.</p>'
+        },
+        {
+          heading: 'My Assigned Team Role — Systems & Report',
+          html: '<p>Within the four-member Team 2 split documented in the repository, my assigned role was <strong>Systems &amp; Report</strong>, with responsibility for:</p><ul class="detail-bullet-list"><li><strong>FastAPI Backend &amp; Evaluator Pipeline (<code>api/</code>):</strong> Hosting the exported classifier and HMM/Viterbi pipeline behind structured API schemas, evaluation endpoints, and request logging.</li><li><strong>Evaluator-Facing UI (<code>ui/</code>):</strong> Interface for browsing evaluation trips, inspecting reconstructed routes, and monitoring backend connection status.</li><li><strong>Two-Laptop Deployment &amp; Documentation (<code>deployment/</code>, <code>report/</code>):</strong> Cross-laptop network configuration, startup scripts, execution guide, and contributions to the consolidated technical report (data engineering, classifier training/tuning, and core HMM/Viterbi algorithms were led by the respective domain teammates).</li></ul>'
+        }
       ],
       problem:
-        'Urban GPS recordings frequently drift away from real streets, breaking downstream route replay and corridor analytics unless decoded back onto road topology.',
+        'Urban GPS recordings frequently drift away from real streets, breaking downstream route replay unless decoded back onto connected road topology.',
       implementation:
-        'Built collaboratively as a hackathon-style group project spanning a FastAPI backend, machine-learning HMM/Viterbi map matching, a React/Vite evaluator UI, cross-laptop deployment, and technical docs.',
+        'Assigned the Systems & Report role in Team 2: responsible for the FastAPI backend and evaluator pipeline, evaluator-facing UI, and two-laptop deployment configuration alongside shared technical reporting.',
       status:
-        'End-to-end HMM/Viterbi map-matching pipeline and interactive evaluator UI completed on GitHub.',
+        'End-to-end ML + HMM/Viterbi route reconstruction pipeline and two-laptop FastAPI/UI setup documented in the Team 2 repository.',
       liveUrl: null,
       githubUrl: 'https://github.com/Hemaksh-b/PATHSNAP_TEAM2'
     },
@@ -271,25 +315,75 @@
       number: '05',
       shortName: 'Student Records',
       title: 'Student Record System',
-      role: 'Group Project',
-      duration: 'C / C++ · SRS & SADS',
+      role: 'Team Project — Team 11',
+      duration: 'SRS & SADS Documentation · C++ Desktop Design',
       domain: 'Systems & DBMS',
-      layout: 'exploded-vertical',
-      attribution: '05 / 07 · Group Project · C/C++ + SRS/SADS',
+      categoryLabel: 'Software Engineering & Desktop Application',
+      layout: 'records-console',
+      attribution: '05 / 07 · Team Project — Team 11 · Software Engineering & SADS',
       summary:
-        'Group C/C++ academic record management application pairing admin authentication and CLI record workflows with formal SRS & SADS docs.',
-      tech: ['C', 'C++', 'File Persistence', 'SRS', 'SADS Architecture'],
+        'Structured software engineering specification and four-layer architecture for a standalone C/C++ desktop student records and RBAC management system.',
+      detailOverview:
+        'Developed by Team 11 following a formal software engineering process, this project defines the requirements (SRS), layered software architecture, RBAC security model, and persistent data-store design (SADS) for a standalone C/C++ desktop student record management system.',
+      tech: [
+        'Software Engineering (SRS & SADS)',
+        'C / C++ (Specified Target)',
+        'Layered Architecture',
+        'Role-Based Access Control (RBAC)',
+        'UML Component & Sequence Diagrams',
+        'DBMS Persistent Storage Design',
+        'Requirements Traceability (RTM)',
+        'WCAG 2.1 AA UX Guidelines'
+      ],
       metrics: [
-        { label: 'LANGUAGE', value: 'C / C++' },
-        { label: 'FEATURES', value: 'Auth · CRUD · Search' },
-        { label: 'SPECS', value: 'SRS & SADS' }
+        { label: 'TEAM', value: 'Team 11 · 4 Members' },
+        { label: 'MY FOCUS', value: 'SRS & SADS Docs' },
+        { label: 'ARCHITECTURE', value: '4-Layer C/C++ Spec' }
+      ],
+      detailSections: [
+        {
+          heading: 'Problem Being Addressed & System Scope',
+          html: '<p>Academic institutions require structured, auditable management of student personal profiles, course enrollments, grades, and attendance without exposing sensitive student records to unauthorized users. The specified standalone desktop system covers student, subject, grade, and attendance management, search and reporting, user/access administration, and persistent record storage—explicitly excluding external LMS integrations, fee/scholarship finance, and network dependencies in its baseline scope.</p>'
+        },
+        {
+          heading: 'User Roles & Access Control (RBAC)',
+          html: '<p>The specification defines four strictly separated roles enforced by a cross-cutting <strong>Authentication &amp; RBAC</strong> component: <strong>Administrator</strong> (full system, record, and user-account management), <strong>Faculty / Teacher</strong> (grade and attendance entry plus permitted academic lookup), <strong>Authorized Staff</strong> (assigned student-record search, viewing, and updates), and <strong>Student</strong> (read-only access restricted strictly to their own permitted record). Security requirements specify <code>bcrypt/Argon2</code> password hashing, a 15-minute inactivity timeout, 5-attempt failed-login lockouts, and 5-year CRUD audit retention.</p>'
+        },
+        {
+          heading: 'Software Architecture',
+          html: '<p>Designed around a four-tier <strong>Layered Architecture</strong>: <strong>Presentation Layer (User Interface)</strong> → <strong>Application / Logic Layer</strong> (Application Services + Authentication &amp; RBAC via internal C/C++ module interfaces such as <code>authenticateUser()</code>, <code>addStudent()</code>, and <code>updateGradeAttendance()</code>) → <strong>Data Management Layer</strong> (field, duplicate-ID, and referential validation) → <strong>Persistent Storage Layer</strong> (six logical stores covering Student, Subject, Grade, Attendance, User Account, and Audit records).</p>'
+        },
+        {
+          heading: 'My Documentation Contribution',
+          html: '<p>In Team 11, I contributed to the <strong>Software Requirements Specification (SRS)</strong> and authored <strong>Sections 1, 2, 4.5, 4.6, and 5</strong> of the <strong>Software Architecture and Design Specification (SADS)</strong>—covering the system introduction and scope, document overview, role-aware UX and validation/accessibility design, open issues and pre-implementation next steps, and technical appendices.</p>'
+        },
+        {
+          heading: 'Documented Requirements vs. Implementation Status',
+          html: `
+            <div class="detail-status-split">
+              <div class="status-split-card is-complete">
+                <span class="status-split-tag">COMPLETED IN REPOSITORY</span>
+                <ul>
+                  <li>Software Architecture &amp; Design Specification (SADS) with 4-layer decomposition, UML component &amp; sequence diagrams, and internal C/C++ interface definitions.</li>
+                  <li>RBAC permission matrix, security/error-handling rules, UX design guidelines, and forward/backward Requirements Traceability Matrix (RTM) mapping to SRS test cases.</li>
+                </ul>
+              </div>
+              <div class="status-split-card is-future">
+                <span class="status-split-tag">SPECIFIED TARGET IMPLEMENTATION</span>
+                <ul>
+                  <li>The linked repository is a formal design and specification artifact repository; compiled C/C++ desktop application source code and live DBMS tables represent the planned target implementation defined by the SRS/SADS rather than code committed in this repo.</li>
+                </ul>
+              </div>
+            </div>
+          `
+        }
       ],
       problem:
-        'Managing structured student records reliably at the systems level requires input validation, role-gated access control, and formal software engineering specifications.',
+        'Managing academic records across multiple institutional roles requires strict separation of concerns, input validation, role-based access control, and traceable engineering specifications.',
       implementation:
-        'Group software engineering project implementing admin authentication, role-based CLI menu routing, and student record create/view/search workflows in C/C++, paired with structured SRS and SADS documentation.',
+        'Contributed to Team 11 SRS and SADS documentation (Sections 1, 2, 4.5, 4.6 & 5: introduction, document overview, UX design, open issues/next steps, and appendices) defining a 4-layer C/C++ desktop system.',
       status:
-        'Complete C/C++ source code and engineering documentation hosted on GitHub.',
+        'Complete SADS architecture specification, UML diagrams, RBAC security design, and requirements traceability published on GitHub.',
       liveUrl: null,
       githubUrl: 'https://github.com/Himani-PES2UG24CS194/Software-engineering-'
     },

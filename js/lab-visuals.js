@@ -2067,273 +2067,1107 @@
     });
   }
 
+  /* ========================================================================
+     04 — PATHSNAP: Interactive Three.js 3D Route Reconstruction Lab
+     ======================================================================== */
+  function buildPathSnapMapTexture(THREE) {
+    const W = 1024;
+    const H = 1024;
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#040b14';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle river / transit channel in northeast quadrant
+    ctx.fillStyle = 'rgba(14, 116, 144, 0.14)';
+    ctx.beginPath();
+    ctx.moveTo(740, 0);
+    ctx.bezierCurveTo(790, 260, 880, 420, 1024, 560);
+    ctx.lineTo(1024, 430);
+    ctx.bezierCurveTo(910, 320, 845, 190, 815, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    // Fine survey sub-grid
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= W; i += 32) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, H);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, i);
+      ctx.lineTo(W, i);
+      ctx.stroke();
+    }
+
+    // Major UTM coordinate grid + ticks
+    ctx.strokeStyle = 'rgba(20, 184, 166, 0.15)';
+    ctx.lineWidth = 1.5;
+    for (let i = 128; i < W; i += 128) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, H);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, i);
+      ctx.lineTo(W, i);
+      ctx.stroke();
+    }
+
+    ctx.font = '500 14px monospace';
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.42)';
+    ctx.fillText('N 12.97° · E 77.59° LOCAL PROJECTION', 36, 44);
+    ctx.fillText('CORRIDOR GRID · 100m SCALE', 36, 988);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
   function mountPathSnapVisual(container, project, session) {
-    let viewMode = 'hmm';
+    const stageDescriptions = {
+      auto: {
+        code: 'STAGE · PROGRESSIVE RECONSTRUCTION',
+        desc: 'Cycling illustrative pipeline: noisy GPS points generate candidate road arcs, ML scores candidates, and HMM/Viterbi reconstructs a connected route.'
+      },
+      gps: {
+        code: 'STAGE 01 · NOISY GPS OBSERVATIONS',
+        desc: 'Raw vehicle GPS samples scatter off street centerlines due to urban multipath drift and sampling gaps.'
+      },
+      candidates: {
+        code: 'STAGE 02 · CANDIDATE GENERATION',
+        desc: 'Spatial search radius queries nearby road-network arcs around each projected GPS observation.'
+      },
+      classifier: {
+        code: 'STAGE 03 · ML CLASSIFIER SCORING',
+        desc: 'Trained classifier scores candidate road segments using spatial, geometric, and heading/temporal features.'
+      },
+      viterbi: {
+        code: 'STAGE 04 · HMM & VITERBI DECODING',
+        desc: 'Emission scores and road-connectivity transition probabilities resolve the globally consistent trajectory.'
+      },
+      route: {
+        code: 'STAGE 05 · RECONSTRUCTED ROUTE',
+        desc: 'Connected road-segment sequence served by the FastAPI backend to the evaluator interface.'
+      }
+    };
+
+    let activeStage = 'auto';
+    let compareMode = 'matched';
 
     container.innerHTML = `
       <div class="exhibit-world exhibit-pathsnap" data-world="pathsnap">
-        <div class="exhibit-canvas-wrap">
-          <canvas class="exhibit-3d-canvas" aria-label="3D road network map showing noisy GPS points snapping onto HMM Viterbi path"></canvas>
+        <div class="exhibit-canvas-wrap" id="pathsnap-canvas-wrap">
+          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D geospatial route reconstruction map"></canvas>
         </div>
-        <div class="exhibit-overlay-hud">
-          <div class="exhibit-hud-controls" role="group" aria-label="PathSnap route decoding mode">
-            <button type="button" class="stage-toggle-btn is-active" data-path-mode="hmm" aria-pressed="true">HMM Matched Path</button>
-            <button type="button" class="stage-toggle-btn" data-path-mode="raw" aria-pressed="false">Raw Noisy GPS</button>
+
+        <div class="pathsnap-ui-layer">
+          <!-- Top-Left Technical Geospatial Telemetry Overlay -->
+          <div class="pathsnap-telemetry-hud">
+            <span class="pathsnap-demo-tag">ILLUSTRATIVE GEOSPATIAL SIMULATION · NOT LIVE GPS DATA</span>
+            <div class="pathsnap-coord-row">
+              <span id="pathsnap-coord-readout">UTM (+240m, -110m) · 8 GPS OBS</span>
+              <span class="pathsnap-seg-chip" id="pathsnap-seg-readout">ARC_104 → ARC_209</span>
+            </div>
+            <div class="pathsnap-compare-switch" role="group" aria-label="Compare raw GPS vs reconstructed path">
+              <button type="button" class="path-cmp-btn is-active" data-path-compare="matched" aria-pressed="true">Reconstructed + Raw</button>
+              <button type="button" class="path-cmp-btn" data-path-compare="raw" aria-pressed="false">Raw GPS Only</button>
+            </div>
+          </div>
+
+          <!-- Bottom-Left 5-Stage Pipeline Controller -->
+          <div class="pathsnap-pipeline-bar">
+            <div class="pipeline-steps-row" role="group" aria-label="Map-matching pipeline stages">
+              <button type="button" class="pipe-step-pill is-active" data-path-stage="auto" aria-pressed="true">Auto</button>
+              <button type="button" class="pipe-step-pill" data-path-stage="gps" aria-pressed="false">1 · GPS Obs</button>
+              <button type="button" class="pipe-step-pill" data-path-stage="candidates" aria-pressed="false">2 · Candidates</button>
+              <button type="button" class="pipe-step-pill" data-path-stage="classifier" aria-pressed="false">3 · ML Score</button>
+              <button type="button" class="pipe-step-pill" data-path-stage="viterbi" aria-pressed="false">4 · HMM/Viterbi</button>
+              <button type="button" class="pipe-step-pill" data-path-stage="route" aria-pressed="false">5 · Route</button>
+            </div>
+            <div class="pipeline-caption-box">
+              <span class="pipeline-stage-code" id="pathsnap-stage-code">${escapeHtml(stageDescriptions.auto.code)}</span>
+              <p id="pathsnap-stage-desc">${escapeHtml(stageDescriptions.auto.desc)}</p>
+            </div>
           </div>
         </div>
       </div>
     `;
 
-    const canvas = container.querySelector('.exhibit-3d-canvas');
-    const modeBtns = container.querySelectorAll('[data-path-mode]');
-    const tilt = { px: 0, py: 0 };
+    const wrap = container.querySelector('#pathsnap-canvas-wrap');
+    const stageBtns = container.querySelectorAll('[data-path-stage]');
+    const cmpBtns = container.querySelectorAll('[data-path-compare]');
+    const stageCodeEl = container.querySelector('#pathsnap-stage-code');
+    const stageDescEl = container.querySelector('#pathsnap-stage-desc');
+    const coordEl = container.querySelector('#pathsnap-coord-readout');
+    const segEl = container.querySelector('#pathsnap-seg-readout');
 
-    const onMove = (e) => {
-      const rect = container.getBoundingClientRect();
-      tilt.px = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-      tilt.py = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
-    };
-    container.addEventListener('pointermove', onMove);
-    session.onCleanup(() => container.removeEventListener('pointermove', onMove));
-
-    const canvasCtrl = setupHiDpiCanvas(canvas, session);
-
-    const roads = [
-      [[-1.0, -0.75], [1.0, -0.75]],
-      [[-1.0, -0.20], [1.0, -0.20]],
-      [[-1.0, 0.35], [1.0, 0.35]],
-      [[-1.0, 0.80], [1.0, 0.80]],
-      [[-0.75, -1.0], [-0.75, 1.0]],
-      [[-0.15, -1.0], [-0.15, 1.0]],
-      [[0.45, -1.0], [0.45, 1.0]],
-      [[0.88, -1.0], [0.88, 1.0]]
-    ];
-
-    const matchedRoute = [
-      [-0.75, 0.80],
-      [-0.75, 0.35],
-      [-0.15, 0.35],
-      [-0.15, -0.20],
-      [0.45, -0.20],
-      [0.45, -0.75],
-      [0.88, -0.75]
-    ];
-
-    const noisyOffsets = [
-      [-0.22, 0.14],
-      [-0.18, -0.15],
-      [0.16, 0.22],
-      [-0.24, 0.18],
-      [0.19, -0.16],
-      [-0.16, 0.18],
-      [0.21, 0.14]
-    ];
-
-    function drawMap(t) {
-      if (!canvasCtrl) return;
-      const { width, height, ctx } = canvasCtrl.getSize();
-      ctx.clearRect(0, 0, width, height);
-
-      const cx = width > 780 ? width * 0.62 : width * 0.5;
-      const cy = height * 0.52;
-      const scale = Math.min(width, height) * 0.38;
-      const rotX = 0.76 + tilt.py * 0.08;
-      const rotY = -0.45 + tilt.px * 0.15;
-
-      roads.forEach((seg) => {
-        const p1 = project3D(seg[0][0], 0.06, seg[0][1], rotX, rotY, cx, cy, scale, 5.0);
-        const p2 = project3D(seg[1][0], 0.06, seg[1][1], rotX, rotY, cx, cy, scale, 5.0);
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.20)';
-        ctx.lineWidth = 2.0;
-        ctx.stroke();
+    function setStage(stageKey) {
+      if (!stageDescriptions[stageKey]) return;
+      activeStage = stageKey;
+      if (stageKey !== 'auto') compareMode = 'matched';
+      cmpBtns.forEach((b) => {
+        const active = b.dataset.pathCompare === compareMode;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-
-      const snappedPts = matchedRoute.map((pt) => project3D(pt[0], 0.03, pt[1], rotX, rotY, cx, cy, scale, 5.0));
-      const rawPts = matchedRoute.map((pt, i) =>
-        project3D(pt[0] + noisyOffsets[i][0], -0.28, pt[1] + noisyOffsets[i][1], rotX, rotY, cx, cy, scale, 5.0)
-      );
-
-      matchedRoute.forEach((_, i) => {
-        ctx.beginPath();
-        ctx.moveTo(rawPts[i].x, rawPts[i].y);
-        ctx.lineTo(snappedPts[i].x, snappedPts[i].y);
-        ctx.strokeStyle = viewMode === 'hmm' ? 'rgba(56, 189, 248, 0.38)' : 'rgba(248, 113, 113, 0.35)';
-        ctx.setLineDash([3, 3]);
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-        ctx.setLineDash([]);
+      stageBtns.forEach((b) => {
+        const active = b.dataset.pathStage === stageKey;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-
-      ctx.beginPath();
-      rawPts.forEach((p, idx) => {
-        if (idx === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      });
-      ctx.strokeStyle = viewMode === 'raw' ? 'rgba(248, 113, 113, 0.85)' : 'rgba(248, 113, 113, 0.35)';
-      ctx.lineWidth = viewMode === 'raw' ? 2.6 : 1.3;
-      ctx.stroke();
-
-      rawPts.forEach((p) => {
-        ctx.fillStyle = viewMode === 'raw' ? '#f87171' : 'rgba(248, 113, 113, 0.65)';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, viewMode === 'raw' ? 5 : 3.5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      if (viewMode === 'hmm') {
-        ctx.beginPath();
-        snappedPts.forEach((p, idx) => {
-          if (idx === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        });
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.25)';
-        ctx.lineWidth = 9;
-        ctx.stroke();
-
-        ctx.strokeStyle = '#22d3ee';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        snappedPts.forEach((p) => {
-          ctx.fillStyle = '#0f172a';
-          ctx.strokeStyle = '#22d3ee';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        });
-
-        const progress = (t * 0.28) % (snappedPts.length - 1);
-        const segIdx = Math.floor(progress);
-        const frac = progress - segIdx;
-        const a = snappedPts[segIdx];
-        const b = snappedPts[Math.min(snappedPts.length - 1, segIdx + 1)];
-        const vx = a.x + (b.x - a.x) * frac;
-        const vy = a.y + (b.y - a.y) * frac;
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(vx, vy, 5.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      if (stageCodeEl) stageCodeEl.textContent = stageDescriptions[stageKey].code;
+      if (stageDescEl) stageDescEl.textContent = stageDescriptions[stageKey].desc;
     }
 
-    modeBtns.forEach((btn) => {
+    stageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setStage(btn.dataset.pathStage));
+    });
+
+    cmpBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        viewMode = btn.dataset.pathMode;
-        modeBtns.forEach((b) => {
-          const active = b.dataset.pathMode === viewMode;
+        compareMode = btn.dataset.pathCompare;
+        cmpBtns.forEach((b) => {
+          const active = b.dataset.pathCompare === compareMode;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-        if (prefersReducedMotion.matches) drawMap(0.6);
       });
     });
 
-    session.startLoop((_, t) => drawMap(t));
+    const camState = {
+      rotY: -0.26,
+      rotX: 0.0,
+      targetRotY: -0.26,
+      targetRotX: 0.0,
+      dragging: false
+    };
+
+    loadThreeOnce().then((THREE) => {
+      if (!THREE || session.isDisposed() || !wrap.isConnected) return;
+
+      let renderer;
+      let scene;
+      try {
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(300, rect.width);
+        const h = Math.max(250, rect.height);
+
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.domElement.className = 'exhibit-3d-canvas';
+        renderer.domElement.dataset.renderer = 'three';
+        renderer.domElement.setAttribute('aria-label', 'Interactive 3D geospatial route reconstruction map');
+
+        wrap.innerHTML = '';
+        wrap.appendChild(renderer.domElement);
+
+        scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
+
+        scene.add(new THREE.AmbientLight(0x94a3b8, 0.92));
+        const keyLight = new THREE.DirectionalLight(0xccfbf1, 1.85);
+        keyLight.position.set(-4, 6.5, 4);
+        scene.add(keyLight);
+        const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.95);
+        rimLight.position.set(5, 3, -4);
+        scene.add(rimLight);
+
+        const mapPivot = new THREE.Group();
+        scene.add(mapPivot);
+
+        const mapGroup = new THREE.Group();
+        mapPivot.add(mapGroup);
+
+        // 1. Cartographic Terrain Plane
+        const mapTex = buildPathSnapMapTexture(THREE);
+        const ground = new THREE.Mesh(
+          new THREE.PlaneGeometry(6.8, 5.2),
+          new THREE.MeshStandardMaterial({ map: mapTex, roughness: 0.72, metalness: 0.15 })
+        );
+        ground.rotation.x = -Math.PI / 2;
+        mapGroup.add(ground);
+
+        const borderEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(6.82, 0.03, 5.22)),
+          new THREE.LineBasicMaterial({ color: 0x14b8a6, transparent: true, opacity: 0.32 })
+        );
+        mapGroup.add(borderEdges);
+
+        // 2. Urban Road Network Grid
+        const xStreets = [-2.4, -1.2, 0.0, 1.2, 2.4];
+        const zStreets = [-1.8, -0.9, 0.0, 0.9, 1.8];
+        const roadMat = new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.75 });
+
+        xStreets.forEach((x) => {
+          const strip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.012, 4.4), roadMat);
+          strip.position.set(x, 0.01, 0);
+          mapGroup.add(strip);
+        });
+        zStreets.forEach((z) => {
+          const strip = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.012, 0.08), roadMat);
+          strip.position.set(0, 0.01, z);
+          mapGroup.add(strip);
+        });
+
+        // 3. Low-relief Extruded City Blocks between streets
+        const blockMat = new THREE.MeshStandardMaterial({
+          color: 0x0b1624,
+          roughness: 0.65,
+          metalness: 0.25,
+          transparent: true,
+          opacity: 0.88
+        });
+        for (let xi = 0; xi < xStreets.length - 1; xi++) {
+          for (let zi = 0; zi < zStreets.length - 1; zi++) {
+            const bx = (xStreets[xi] + xStreets[xi + 1]) * 0.5;
+            const bz = (zStreets[zi] + zStreets[zi + 1]) * 0.5;
+            const bh = 0.08 + ((xi * 3 + zi * 5) % 4) * 0.055;
+            const bw = 0.78;
+            const bd = 0.54;
+            const block = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), blockMat);
+            block.position.set(bx, bh * 0.5, bz);
+            mapGroup.add(block);
+          }
+        }
+
+        // 4. True Matched Route Waypoints along Street Network + Noisy GPS Drifts
+        const routeNodes = [
+          [-2.4, 1.8],
+          [-2.4, 0.9],
+          [-1.2, 0.9],
+          [-1.2, 0.0],
+          [0.0, 0.0],
+          [0.0, -0.9],
+          [1.2, -0.9],
+          [2.4, -0.9]
+        ];
+
+        const gpsDrifts = [
+          [-0.28, 0.22],
+          [0.31, 0.18],
+          [-0.22, -0.26],
+          [-0.34, 0.24],
+          [0.27, 0.29],
+          [-0.29, -0.22],
+          [0.19, 0.31],
+          [0.26, -0.25]
+        ];
+
+        // Candidate Road Segments (Distractor nearby segments + True segments)
+        const distractorSegments = [
+          [[-2.4, 1.8], [-1.2, 1.8]],
+          [[-2.4, 0.9], [-2.4, 0.0]],
+          [[-1.2, 0.9], [0.0, 0.9]],
+          [[-1.2, 0.0], [-1.2, -0.9]],
+          [[0.0, 0.0], [1.2, 0.0]],
+          [[0.0, -0.9], [0.0, -1.8]],
+          [[1.2, -0.9], [1.2, 0.0]]
+        ];
+
+        const candGroup = new THREE.Group();
+        mapGroup.add(candGroup);
+
+        const distractorMeshes = distractorSegments.map(([a, b]) => {
+          const curve = new THREE.LineCurve3(new THREE.Vector3(a[0], 0.03, a[1]), new THREE.Vector3(b[0], 0.03, b[1]));
+          const mat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.45 });
+          const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 8, 0.022, 6, false), mat);
+          candGroup.add(mesh);
+          return { mesh, mat };
+        });
+
+        const winnerCandMeshes = [];
+        for (let i = 0; i < routeNodes.length - 1; i++) {
+          const a = routeNodes[i];
+          const b = routeNodes[i + 1];
+          const curve = new THREE.LineCurve3(new THREE.Vector3(a[0], 0.032, a[1]), new THREE.Vector3(b[0], 0.032, b[1]));
+          const mat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 });
+          const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 8, 0.026, 6, false), mat);
+          candGroup.add(mesh);
+          winnerCandMeshes.push({ mesh, mat });
+        }
+
+        // Noisy GPS Pins, Search Radius Rings & Snap Drop-Lines
+        const gpsGroup = new THREE.Group();
+        const snapGroup = new THREE.Group();
+        mapGroup.add(gpsGroup);
+        mapGroup.add(snapGroup);
+
+        const rawPoints3D = [];
+        const searchRings = [];
+        const snapLines = [];
+
+        routeNodes.forEach(([rx, rz], idx) => {
+          const gx = rx + gpsDrifts[idx][0];
+          const gz = rz + gpsDrifts[idx][1];
+          const gy = 0.28;
+          rawPoints3D.push(new THREE.Vector3(gx, gy, gz));
+
+          const pin = new THREE.Mesh(
+            new THREE.SphereGeometry(0.062, 16, 16),
+            new THREE.MeshBasicMaterial({ color: 0xfb7185 })
+          );
+          pin.position.set(gx, gy, gz);
+          gpsGroup.add(pin);
+
+          const stemGeo = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(gx, gy, gz),
+            new THREE.Vector3(gx, 0.02, gz)
+          ]);
+          gpsGroup.add(
+            new THREE.Line(stemGeo, new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.45 }))
+          );
+
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(0.32, 0.35, 32),
+            new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide, transparent: true, opacity: 0.35 })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(gx, 0.022, gz);
+          gpsGroup.add(ring);
+          searchRings.push(ring);
+
+          const snapGeo = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(gx, gy, gz),
+            new THREE.Vector3(rx, 0.05, rz)
+          ]);
+          const snapLine = new THREE.Line(
+            snapGeo,
+            new THREE.LineBasicMaterial({ color: 0x2dd4bf, transparent: true, opacity: 0.65 })
+          );
+          snapGroup.add(snapLine);
+          snapLines.push(snapLine);
+        });
+
+        // Raw noisy polyline
+        const rawTrailMat = new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.45 });
+        const rawTrail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(rawPoints3D), rawTrailMat);
+        gpsGroup.add(rawTrail);
+
+        // 5. Progressive Reconstructed Route Tube + Travelling Probe
+        const sharpRoutePoints = [];
+        for (let i = 0; i < routeNodes.length - 1; i++) {
+          const a = routeNodes[i];
+          const b = routeNodes[i + 1];
+          const steps = 16;
+          for (let s = 0; s < steps; s++) {
+            const u = s / steps;
+            sharpRoutePoints.push(new THREE.Vector3(a[0] + (b[0] - a[0]) * u, 0.05, a[1] + (b[1] - a[1]) * u));
+          }
+        }
+        sharpRoutePoints.push(new THREE.Vector3(routeNodes[routeNodes.length - 1][0], 0.05, routeNodes[routeNodes.length - 1][1]));
+
+        const routeCurve = new THREE.CatmullRomCurve3(sharpRoutePoints, false, 'catmullrom', 0.02);
+        const routeTubeGeo = new THREE.TubeGeometry(routeCurve, 140, 0.042, 10, false);
+        const totalIndices = routeTubeGeo.index ? routeTubeGeo.index.count : routeTubeGeo.attributes.position.count;
+
+        const routeMat = new THREE.MeshStandardMaterial({
+          color: 0x14b8a6,
+          emissive: 0x14b8a6,
+          emissiveIntensity: 0.75,
+          roughness: 0.25,
+          metalness: 0.2,
+          transparent: true,
+          opacity: 0.95
+        });
+        const routeMesh = new THREE.Mesh(routeTubeGeo, routeMat);
+        mapGroup.add(routeMesh);
+
+        const vehicleProbe = new THREE.Mesh(
+          new THREE.SphereGeometry(0.085, 18, 18),
+          new THREE.MeshBasicMaterial({ color: 0xffffff })
+        );
+        mapGroup.add(vehicleProbe);
+
+        function frameMap(width, height) {
+          const wide = width > 980;
+          camera.aspect = width / height;
+          camera.position.set(0, wide ? 4.35 : 4.85, wide ? 5.25 : 5.85);
+          camera.lookAt(0, 0, 0);
+          camera.updateProjectionMatrix();
+          // Shift slightly left on wide desktop so top-right editorial has clear dark space
+          mapPivot.position.set(wide ? -0.35 : 0, wide ? -0.08 : 0.05, 0);
+        }
+        frameMap(w, h);
+
+        // Pointer drag orbit + live ground coordinate projection
+        const raycaster = new THREE.Raycaster();
+        const pointerNdc = new THREE.Vector2();
+        const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+        const hitPt = new THREE.Vector3();
+
+        let dragging = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        const onPointerDown = (e) => {
+          dragging = true;
+          camState.dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          wrap.classList.add('is-dragging');
+        };
+
+        const onPointerMove = (e) => {
+          const r = renderer.domElement.getBoundingClientRect();
+          pointerNdc.x = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+          pointerNdc.y = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
+
+          if (dragging) {
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            camState.targetRotY = Math.max(-0.95, Math.min(0.65, camState.targetRotY + dx * 0.006));
+            camState.targetRotX = Math.max(-0.2, Math.min(0.32, camState.targetRotX + dy * 0.0045));
+            return;
+          }
+
+          raycaster.setFromCamera(pointerNdc, camera);
+          if (raycaster.ray.intersectPlane(groundPlane, hitPt) && coordEl) {
+            const ux = Math.round(hitPt.x * 180);
+            const uz = Math.round(hitPt.z * 180);
+            coordEl.textContent = `UTM (${ux >= 0 ? '+' : ''}${ux}m, ${uz >= 0 ? '+' : ''}${uz}m) · 8 GPS OBS`;
+          }
+        };
+
+        const onPointerUp = () => {
+          dragging = false;
+          camState.dragging = false;
+          wrap.classList.remove('is-dragging');
+        };
+
+        const onResize = () => {
+          if (session.isDisposed() || !wrap.isConnected) return;
+          const r2 = wrap.getBoundingClientRect();
+          const nw = Math.max(300, r2.width);
+          const nh = Math.max(250, r2.height);
+          renderer.setSize(nw, nh);
+          frameMap(nw, nh);
+        };
+
+        renderer.domElement.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+        window.addEventListener('resize', onResize);
+
+        session.onCleanup(() => {
+          renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+          window.removeEventListener('resize', onResize);
+          disposeThreeScene(scene, renderer);
+        });
+
+        session.startLoop((dt, t) => {
+          camState.rotY += (camState.targetRotY - camState.rotY) * Math.min(1, dt * 6);
+          camState.rotX += (camState.targetRotX - camState.rotX) * Math.min(1, dt * 6);
+          mapGroup.rotation.set(camState.rotX, camState.rotY, 0);
+
+          const rawOnly = compareMode === 'raw' || activeStage === 'gps';
+          const showCands = !rawOnly && (activeStage === 'auto' || activeStage === 'candidates' || activeStage === 'classifier');
+          const showScored = !rawOnly && (activeStage === 'classifier' || activeStage === 'viterbi');
+          const showSnaps = !rawOnly && (activeStage === 'auto' || activeStage === 'viterbi' || activeStage === 'route');
+          const showRoute = !rawOnly && (activeStage === 'auto' || activeStage === 'viterbi' || activeStage === 'route');
+
+          rawTrailMat.opacity = rawOnly ? 0.85 : 0.34;
+          searchRings.forEach((ring, idx) => {
+            ring.visible = activeStage === 'gps' || activeStage === 'candidates' || rawOnly;
+            ring.material.opacity = 0.25 + 0.12 * Math.sin(t * 2.5 + idx);
+          });
+
+          distractorMeshes.forEach(({ mesh, mat }) => {
+            mesh.visible = showCands;
+            mat.opacity = activeStage === 'classifier' ? 0.16 : 0.45;
+          });
+
+          winnerCandMeshes.forEach(({ mesh, mat }) => {
+            mesh.visible = showCands || showScored;
+            mat.opacity = showScored ? 0.82 : 0.5;
+          });
+
+          snapGroup.visible = showSnaps;
+
+          if (showRoute) {
+            routeMesh.visible = true;
+            vehicleProbe.visible = true;
+            const prog = activeStage === 'route' ? 1.0 : 0.18 + ((t * 0.22) % 0.82);
+            const count = Math.max(3, Math.floor((totalIndices * prog) / 3) * 3);
+            routeTubeGeo.setDrawRange(0, activeStage === 'route' ? totalIndices : count);
+
+            const probeU = activeStage === 'route' ? (t * 0.18) % 1 : prog;
+            vehicleProbe.position.copy(routeCurve.getPointAt(Math.min(0.999, probeU)));
+
+            const segNum = Math.min(7, Math.floor(probeU * 7) + 1);
+            if (segEl) segEl.textContent = `SEG_0${segNum} / 07 · VITERBI`;
+          } else {
+            routeMesh.visible = false;
+            vehicleProbe.visible = false;
+            if (segEl) segEl.textContent = rawOnly ? 'RAW UNMATCHED DRIFT' : 'SCORING CANDIDATE ARCS';
+          }
+
+          renderer.render(scene, camera);
+        });
+      } catch (_) {
+        if (renderer) disposeThreeScene(scene, renderer);
+        wrap.innerHTML = '<canvas class="exhibit-3d-canvas" aria-hidden="true"></canvas>';
+      }
+    });
+  }
+
+  /* ========================================================================
+     05 — STUDENT RECORD SYSTEM: Three.js Layered Architecture & Desktop Console
+     ======================================================================== */
+  function buildSrsLayerTexture(THREE, code, title) {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#0d1526';
+    ctx.fillRect(0, 0, 512, 256);
+
+    ctx.strokeStyle = 'rgba(96, 165, 250, 0.28)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(12, 12, 488, 232);
+
+    ctx.font = '600 20px monospace';
+    ctx.fillStyle = '#60a5fa';
+    ctx.fillText(code, 34, 62);
+
+    ctx.font = '600 26px sans-serif';
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillText(title, 34, 112);
+
+    // Subtle index bars
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+    ctx.fillRect(34, 152, 280, 10);
+    ctx.fillRect(34, 174, 190, 10);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
   }
 
   function mountStudentRecordsVisual(container, project, session) {
-    const layers = {
-      auth: {
-        cmd: './srs_cli --auth admin',
-        title: 'Admin Authentication',
-        lines: [
-          '[AUTH] Verifying administrator credentials...',
-          '[ROLE] Session granted: Role-based C/C++ CLI menu',
-          '[LOG]  Audit pointer initialized for student store'
-        ]
+    const archLayers = [
+      {
+        id: 'ui',
+        num: 'L1',
+        code: 'LAYER 01 · PRESENTATION',
+        title: 'User Interface',
+        desc: 'Presents role-aware desktop menus, record forms, search queries, academic reports, and validation prompts.'
       },
-      create: {
-        cmd: './srs_cli --create-record',
-        title: 'Create & Validate Record',
-        lines: [
-          'struct StudentRecord { char id[16]; char name[64]; float gpa; };',
-          '[WRITE] Structured binary / file stream commit ready',
-          '[CHECK] Input sanitization & duplicate ID guard active'
-        ]
+      {
+        id: 'app',
+        num: 'L2',
+        code: 'LAYER 02 · LOGIC & RBAC',
+        title: 'Application Services & Auth',
+        desc: 'Enforces authenticateUser() & RBAC permissions across Student, Subject, Grade, Attendance, and Search services.'
       },
-      view: {
-        cmd: './srs_cli --list-records',
-        title: 'Structured Directory View',
-        lines: [
-          'ID          DEPARTMENT     SEM   STATUS',
-          'PES2UG24CS  CSE            04    ENROLLED',
-          '[PAGE] Formatted tabular memory buffer rendered'
-        ]
+      {
+        id: 'data',
+        num: 'L3',
+        code: 'LAYER 03 · VALIDATION',
+        title: 'Data Management',
+        desc: 'Validates required fields, duplicate IDs, and student–subject–grade referential consistency before storage.'
       },
-      search: {
-        cmd: './srs_cli --find PES2UG24CS194',
-        title: 'Indexed Search Lookup',
-        lines: [
-          '[SCAN] Scanning indexed student record key...',
-          '[HIT]  Exact record matched in indexed pass',
-          '[OUT]  Student academic summary loaded cleanly'
-        ]
+      {
+        id: 'store',
+        num: 'L4',
+        code: 'LAYER 04 · PERSISTENCE',
+        title: 'Persistent Storage (DBMS)',
+        desc: 'Specified data stores for Student, Subject, Grade, Attendance, User Account, and 5-year Audit records.'
+      }
+    ];
+
+    const roleConfigs = {
+      admin: {
+        label: 'Administrator',
+        scopeNote: 'Full controlled access: student records, subjects, grades, attendance & user accounts.',
+        perms: [
+          { name: 'addStudent()', allowed: true },
+          { name: 'updateGradeAttendance()', allowed: true },
+          { name: 'User Account Admin', allowed: true },
+          { name: 'Audit Log Review', allowed: true }
+        ],
+        selfOnly: false
       },
-      docs: {
-        cmd: 'open docs/SRS_and_SADS_Architecture.md',
-        title: 'SRS & SADS Documentation',
-        lines: [
-          'SRS: System Overview · User Roles · Functional Specs',
-          'SADS: Layered UX Flows · Open Issues · Appendices',
-          'Repo: Himani-PES2UG24CS194/Software-engineering-'
-        ]
+      faculty: {
+        label: 'Faculty / Teacher',
+        scopeNote: 'Academic access: enter/update grades & attendance and retrieve permitted student records.',
+        perms: [
+          { name: 'updateGradeAttendance()', allowed: true },
+          { name: 'Search & Academic Reports', allowed: true },
+          { name: 'User Account Admin', allowed: false },
+          { name: 'System Configuration', allowed: false }
+        ],
+        selfOnly: false
+      },
+      staff: {
+        label: 'Authorized Staff',
+        scopeNote: 'Registry access: search, view, and update permitted student records; out-of-scope grade/admin locked.',
+        perms: [
+          { name: 'addStudent() / Update Info', allowed: true },
+          { name: 'Search & Reports', allowed: true },
+          { name: 'Unassigned Grade Mod', allowed: false },
+          { name: 'User Account Admin', allowed: false }
+        ],
+        selfOnly: false
+      },
+      student: {
+        label: 'Student',
+        scopeNote: 'Restricted self-view (SRS-SR-005): read-only access to own record only; all modifications blocked.',
+        perms: [
+          { name: 'View Own Record', allowed: true },
+          { name: 'Modify Grades / Attendance', allowed: false },
+          { name: 'View Other Students', allowed: false },
+          { name: 'User Account Admin', allowed: false }
+        ],
+        selfOnly: true
       }
     };
 
+    // 100% fictional demonstration records
+    const fictionalRecords = [
+      { id: 'STU-2401', name: 'Aarav Kulkarni', dept: 'CSE', sem: '04', cgpa: '8.82', att: '92%', store: 'Student + Grade + Attendance Stores' },
+      { id: 'STU-2402', name: 'Diya Menon', dept: 'ECE', sem: '04', cgpa: '9.14', att: '95%', store: 'Student + Subject + Grade Stores' },
+      { id: 'STU-2403', name: 'Rohan Deshmukh', dept: 'CSE', sem: '06', cgpa: '8.45', att: '88%', store: 'Student + Attendance + Audit Stores' },
+      { id: 'STU-2404', name: 'Meera Nair', dept: 'ME', sem: '02', cgpa: '8.96', att: '94%', store: 'Student + Subject + Grade Stores' }
+    ];
+
+    let selectedLayer = 'ui';
+    let selectedRole = 'admin';
+    let selectedDept = 'ALL';
+    let selectedRecordId = 'STU-2401';
+
     container.innerHTML = `
       <div class="exhibit-world exhibit-srs" data-world="student-records">
-        <div class="srs-3d-deck" id="srs-deck-3d">
-          <div class="srs-layer-stack" role="tablist" aria-label="Student Record System modules">
-            <button type="button" class="srs-tab-pill is-active" role="tab" aria-selected="true" data-srs-tab="auth">01 · AUTH</button>
-            <button type="button" class="srs-tab-pill" role="tab" aria-selected="false" data-srs-tab="create">02 · CREATE</button>
-            <button type="button" class="srs-tab-pill" role="tab" aria-selected="false" data-srs-tab="view">03 · VIEW</button>
-            <button type="button" class="srs-tab-pill" role="tab" aria-selected="false" data-srs-tab="search">04 · SEARCH</button>
-            <button type="button" class="srs-tab-pill" role="tab" aria-selected="false" data-srs-tab="docs">05 · SRS &amp; SADS</button>
-          </div>
+        <div class="exhibit-canvas-wrap" id="srs-canvas-wrap">
+          <canvas class="exhibit-3d-canvas" aria-label="Interactive 3D four-layer software architecture stack"></canvas>
+        </div>
 
-          <div class="srs-terminal-chassis">
-            <div class="srs-term-header">
-              <span class="srs-term-prompt">$</span>
-              <code id="srs-term-cmd">${layers.auth.cmd}</code>
-              <span class="srs-term-badge" id="srs-term-badge">${layers.auth.title}</span>
+        <div class="srs-ui-layer">
+          <!-- Bottom-Left 4-Layer Architecture Selector -->
+          <div class="srs-arch-dock">
+            <div class="srs-layer-buttons" role="group" aria-label="Inspect SADS layered architecture">
+              ${archLayers
+                .map(
+                  (l, idx) => `
+                  <button type="button" class="srs-layer-btn ${idx === 0 ? 'is-selected' : ''}" data-srs-layer="${l.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+                    <span>${l.num}</span> ${escapeHtml(l.title)}
+                  </button>
+                `
+                )
+                .join('')}
             </div>
-            <pre class="srs-term-output" id="srs-term-output">${escapeHtml(layers.auth.lines.join('\n'))}</pre>
+            <div class="srs-arch-readout">
+              <span class="srs-arch-code" id="srs-arch-code">${escapeHtml(archLayers[0].code)}</span>
+              <p id="srs-arch-desc">${escapeHtml(archLayers[0].desc)}</p>
+            </div>
           </div>
 
-          <div class="srs-depth-card-back" aria-hidden="true"></div>
-          <div class="srs-depth-card-mid" aria-hidden="true"></div>
+          <!-- Right-Side Desktop Records & RBAC Console -->
+          <aside class="srs-console-window" aria-label="Conceptual Student Record System desktop console">
+            <div class="srs-win-topbar">
+              <span class="srs-win-title">STUDENT RECORD SYSTEM · SADS DESIGN MODEL</span>
+              <span class="srs-fictional-badge">FICTIONAL DEMO DATA</span>
+            </div>
+
+            <div class="srs-role-bar" role="tablist" aria-label="Role-Based Access Control preview">
+              <button type="button" class="srs-role-tab is-active" role="tab" aria-selected="true" data-srs-role="admin">Admin</button>
+              <button type="button" class="srs-role-tab" role="tab" aria-selected="false" data-srs-role="faculty">Faculty</button>
+              <button type="button" class="srs-role-tab" role="tab" aria-selected="false" data-srs-role="staff">Staff</button>
+              <button type="button" class="srs-role-tab" role="tab" aria-selected="false" data-srs-role="student">Student</button>
+            </div>
+
+            <p class="srs-role-scope" id="srs-role-scope">${escapeHtml(roleConfigs.admin.scopeNote)}</p>
+
+            <div class="srs-perms-grid" id="srs-perms-grid"></div>
+
+            <div class="srs-filter-row" id="srs-filter-row">
+              <span class="srs-table-heading">Fictional Student Directory</span>
+              <div class="srs-dept-pills" role="group" aria-label="Filter fictional records by department">
+                <button type="button" class="srs-dept-btn is-active" data-srs-dept="ALL">All</button>
+                <button type="button" class="srs-dept-btn" data-srs-dept="CSE">CSE</button>
+                <button type="button" class="srs-dept-btn" data-srs-dept="ECE">ECE</button>
+                <button type="button" class="srs-dept-btn" data-srs-dept="ME">ME</button>
+              </div>
+            </div>
+
+            <div class="srs-records-table-wrap">
+              <table class="srs-records-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Student (Fictional)</th>
+                    <th>Dept</th>
+                    <th>CGPA</th>
+                    <th>Att.</th>
+                  </tr>
+                </thead>
+                <tbody id="srs-records-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="srs-schema-footer" id="srs-schema-footer">
+              <span>DATA STORE TRACE</span>
+              <code id="srs-trace-code">STU-2401 → Student + Grade + Attendance Stores</code>
+            </div>
+          </aside>
         </div>
       </div>
     `;
 
-    const deck = container.querySelector('#srs-deck-3d');
-    attachSpatialParallax(container, deck, session);
+    const wrap = container.querySelector('#srs-canvas-wrap');
+    const layerBtns = container.querySelectorAll('[data-srs-layer]');
+    const archCodeEl = container.querySelector('#srs-arch-code');
+    const archDescEl = container.querySelector('#srs-arch-desc');
 
-    const tabs = container.querySelectorAll('[data-srs-tab]');
-    const cmdEl = container.querySelector('#srs-term-cmd');
-    const badgeEl = container.querySelector('#srs-term-badge');
-    const outEl = container.querySelector('#srs-term-output');
+    const roleTabs = container.querySelectorAll('[data-srs-role]');
+    const roleScopeEl = container.querySelector('#srs-role-scope');
+    const permsGridEl = container.querySelector('#srs-perms-grid');
+    const deptBtns = container.querySelectorAll('[data-srs-dept]');
+    const filterRowEl = container.querySelector('#srs-filter-row');
+    const tbodyEl = container.querySelector('#srs-records-tbody');
+    const traceCodeEl = container.querySelector('#srs-trace-code');
 
-    tabs.forEach((tab) => {
+    function setLayer(layerId) {
+      const layer = archLayers.find((l) => l.id === layerId);
+      if (!layer) return;
+      selectedLayer = layerId;
+      layerBtns.forEach((b) => {
+        const active = b.dataset.srsLayer === layerId;
+        b.classList.toggle('is-selected', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (archCodeEl) archCodeEl.textContent = layer.code;
+      if (archDescEl) archDescEl.textContent = layer.desc;
+    }
+
+    function renderConsoleState() {
+      const rc = roleConfigs[selectedRole];
+      if (!rc) return;
+
+      if (roleScopeEl) roleScopeEl.textContent = rc.scopeNote;
+      if (permsGridEl) {
+        permsGridEl.innerHTML = rc.perms
+          .map(
+            (p) => `
+            <span class="srs-perm-chip ${p.allowed ? 'is-allowed' : 'is-locked'}">
+              ${p.allowed ? '✓' : '✕'} ${escapeHtml(p.name)}
+            </span>
+          `
+          )
+          .join('');
+      }
+
+      if (filterRowEl) {
+        filterRowEl.style.opacity = rc.selfOnly ? '0.55' : '1';
+      }
+
+      const visibleRows = rc.selfOnly
+        ? fictionalRecords.slice(0, 1)
+        : selectedDept === 'ALL'
+          ? fictionalRecords
+          : fictionalRecords.filter((r) => r.dept === selectedDept);
+
+      if (!visibleRows.some((r) => r.id === selectedRecordId) && visibleRows.length) {
+        selectedRecordId = visibleRows[0].id;
+      }
+
+      if (tbodyEl) {
+        tbodyEl.innerHTML = visibleRows
+          .map(
+            (r) => `
+            <tr class="${r.id === selectedRecordId ? 'is-selected' : ''}" data-srs-row="${r.id}" tabindex="0">
+              <td><code>${escapeHtml(r.id)}</code></td>
+              <td>${escapeHtml(r.name)}</td>
+              <td>${escapeHtml(r.dept)}</td>
+              <td>${escapeHtml(r.cgpa)}</td>
+              <td>${escapeHtml(r.att)}</td>
+            </tr>
+          `
+          )
+          .join('');
+
+        tbodyEl.querySelectorAll('[data-srs-row]').forEach((tr) => {
+          const selectRow = () => {
+            selectedRecordId = tr.dataset.srsRow;
+            const rec = fictionalRecords.find((item) => item.id === selectedRecordId);
+            if (rec && traceCodeEl) {
+              traceCodeEl.textContent = `${rec.id} → ${rec.store}`;
+            }
+            setLayer('store');
+            renderConsoleState();
+          };
+          tr.addEventListener('click', selectRow);
+          tr.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectRow();
+            }
+          });
+        });
+      }
+
+      const activeRec = fictionalRecords.find((item) => item.id === selectedRecordId) || visibleRows[0];
+      if (activeRec && traceCodeEl) {
+        traceCodeEl.textContent = `${activeRec.id} → ${activeRec.store}`;
+      }
+    }
+
+    layerBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setLayer(btn.dataset.srsLayer));
+    });
+
+    roleTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const key = tab.dataset.srsTab;
-        const data = layers[key];
-        if (!data) return;
-        tabs.forEach((t) => {
-          const active = t.dataset.srsTab === key;
+        selectedRole = tab.dataset.srsRole;
+        roleTabs.forEach((t) => {
+          const active = t.dataset.srsRole === selectedRole;
           t.classList.toggle('is-active', active);
           t.setAttribute('aria-selected', active ? 'true' : 'false');
         });
-        cmdEl.textContent = data.cmd;
-        badgeEl.textContent = data.title;
-        outEl.textContent = data.lines.join('\n');
+        setLayer('app');
+        renderConsoleState();
       });
+    });
+
+    deptBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedDept = btn.dataset.srsDept;
+        deptBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.srsDept === selectedDept));
+        setLayer('data');
+        renderConsoleState();
+      });
+    });
+
+    renderConsoleState();
+
+    // Three.js 3D Layered Architecture Stack
+    loadThreeOnce().then((THREE) => {
+      if (!THREE || session.isDisposed() || !wrap.isConnected) return;
+
+      let renderer;
+      let scene;
+      try {
+        const rect = wrap.getBoundingClientRect();
+        const w = Math.max(300, rect.width);
+        const h = Math.max(250, rect.height);
+
+        renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+        renderer.domElement.className = 'exhibit-3d-canvas';
+        renderer.domElement.dataset.renderer = 'three';
+        renderer.domElement.setAttribute('aria-label', '3D layered software architecture stack');
+
+        wrap.innerHTML = '';
+        wrap.appendChild(renderer.domElement);
+
+        scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+
+        scene.add(new THREE.AmbientLight(0x94a3b8, 0.95));
+        const keyLight = new THREE.DirectionalLight(0xdbeafe, 1.9);
+        keyLight.position.set(3, 5, 5);
+        scene.add(keyLight);
+        const accentLight = new THREE.DirectionalLight(0x60a5fa, 1.15);
+        accentLight.position.set(-4, 2, -3);
+        scene.add(accentLight);
+
+        const stackPivot = new THREE.Group();
+        scene.add(stackPivot);
+
+        const stackGroup = new THREE.Group();
+        stackGroup.rotation.set(0.22, -0.48, 0);
+        stackPivot.add(stackGroup);
+
+        const slabSpecs = [
+          { id: 'ui', y: 0.96, code: 'LAYER 01 · UI', label: 'User Interface' },
+          { id: 'app', y: 0.32, code: 'LAYER 02 · LOGIC & RBAC', label: 'Application Services' },
+          { id: 'data', y: -0.32, code: 'LAYER 03 · VALIDATION', label: 'Data Management' },
+          { id: 'store', y: -0.96, code: 'LAYER 04 · DBMS', label: 'Persistent Storage' }
+        ];
+
+        const slabs = [];
+        const hitBoxes = [];
+
+        slabSpecs.forEach((sp) => {
+          const g = new THREE.Group();
+          g.position.y = sp.y;
+          stackGroup.add(g);
+
+          const topTex = buildSrsLayerTexture(THREE, sp.code, sp.label);
+          const sideMat = new THREE.MeshStandardMaterial({
+            color: 0x0f172a,
+            roughness: 0.35,
+            metalness: 0.45,
+            transparent: true,
+            opacity: 0.9
+          });
+          const topMat = new THREE.MeshStandardMaterial({
+            map: topTex,
+            roughness: 0.4,
+            metalness: 0.25
+          });
+
+          const boxGeo = new THREE.BoxGeometry(1.95, 0.14, 1.28);
+          const mesh = new THREE.Mesh(boxGeo, [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]);
+          mesh.userData = { layerId: sp.id };
+          g.add(mesh);
+          hitBoxes.push(mesh);
+
+          const edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(boxGeo),
+            new THREE.LineBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.42 })
+          );
+          g.add(edges);
+
+          slabs.push({ id: sp.id, group: g, baseY: sp.y, edges, sideMat });
+        });
+
+        // Vertical data-bus pillars & flowing record tokens
+        const busOffsets = [
+          [-0.78, -0.48],
+          [0.78, -0.48],
+          [-0.78, 0.48],
+          [0.78, 0.48]
+        ];
+        const tokens = [];
+        busOffsets.forEach(([bx, bz], idx) => {
+          const rod = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.012, 0.012, 2.05, 8),
+            new THREE.MeshBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.28 })
+          );
+          rod.position.set(bx, 0, bz);
+          stackGroup.add(rod);
+
+          const tok = new THREE.Mesh(
+            new THREE.SphereGeometry(0.036, 12, 12),
+            new THREE.MeshBasicMaterial({ color: 0x93c5fd })
+          );
+          tok.position.set(bx, 0, bz);
+          stackGroup.add(tok);
+          tokens.push({ mesh: tok, offset: idx * 0.25 });
+        });
+
+        function frameStack(width, height) {
+          const wide = width > 980;
+          camera.aspect = width / height;
+          camera.position.set(0, wide ? 0.55 : 0.7, wide ? 5.15 : 5.45);
+          camera.lookAt(0, 0, 0);
+          camera.updateProjectionMatrix();
+          stackPivot.position.set(wide ? -0.26 : 0, wide ? 0.04 : 0.02, 0);
+        }
+        frameStack(w, h);
+
+        const raycaster = new THREE.Raycaster();
+        const pointerNdc = new THREE.Vector2();
+        let dragging = false;
+        let dragDist = 0;
+        let lastX = 0;
+        let targetRotY = -0.48;
+        let curRotY = -0.48;
+
+        const onPointerDown = (e) => {
+          dragging = true;
+          dragDist = 0;
+          lastX = e.clientX;
+          wrap.classList.add('is-dragging');
+        };
+
+        const onPointerMove = (e) => {
+          const r = renderer.domElement.getBoundingClientRect();
+          pointerNdc.x = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+          pointerNdc.y = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
+
+          if (dragging) {
+            const dx = e.clientX - lastX;
+            dragDist += Math.abs(dx);
+            lastX = e.clientX;
+            targetRotY = Math.max(-1.05, Math.min(0.25, targetRotY + dx * 0.007));
+            return;
+          }
+
+          raycaster.setFromCamera(pointerNdc, camera);
+          const hits = raycaster.intersectObjects(hitBoxes, false);
+          renderer.domElement.style.cursor = hits.length ? 'pointer' : 'grab';
+        };
+
+        const onPointerUp = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          wrap.classList.remove('is-dragging');
+          if (dragDist < 6) {
+            const r = renderer.domElement.getBoundingClientRect();
+            pointerNdc.x = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+            pointerNdc.y = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
+            raycaster.setFromCamera(pointerNdc, camera);
+            const hits = raycaster.intersectObjects(hitBoxes, false);
+            if (hits.length && hits[0].object.userData.layerId) {
+              setLayer(hits[0].object.userData.layerId);
+            }
+          }
+        };
+
+        const onResize = () => {
+          if (session.isDisposed() || !wrap.isConnected) return;
+          const r2 = wrap.getBoundingClientRect();
+          const nw = Math.max(300, r2.width);
+          const nh = Math.max(250, r2.height);
+          renderer.setSize(nw, nh);
+          frameStack(nw, nh);
+        };
+
+        renderer.domElement.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('pointercancel', onPointerUp);
+        window.addEventListener('resize', onResize);
+
+        session.onCleanup(() => {
+          renderer.domElement.removeEventListener('pointerdown', onPointerDown);
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', onPointerUp);
+          window.removeEventListener('pointercancel', onPointerUp);
+          window.removeEventListener('resize', onResize);
+          disposeThreeScene(scene, renderer);
+        });
+
+        session.startLoop((dt, t) => {
+          curRotY += (targetRotY - curRotY) * Math.min(1, dt * 6);
+          stackGroup.rotation.y = curRotY;
+
+          slabs.forEach((s) => {
+            const active = s.id === selectedLayer;
+            const targetX = active ? 0.18 : 0;
+            s.group.position.x += (targetX - s.group.position.x) * Math.min(1, dt * 8);
+            s.edges.material.opacity = active ? 0.98 : 0.32;
+            s.edges.material.color.setHex(active ? 0x60a5fa : 0x475569);
+          });
+
+          tokens.forEach((tk, idx) => {
+            const u = (t * 0.35 + tk.offset) % 1;
+            tk.mesh.position.y = 0.95 - u * 1.9;
+            if (idx % 2 === 1) tk.mesh.position.y = -0.95 + u * 1.9;
+          });
+
+          renderer.render(scene, camera);
+        });
+      } catch (_) {
+        if (renderer) disposeThreeScene(scene, renderer);
+        wrap.innerHTML = '<canvas class="exhibit-3d-canvas" aria-hidden="true"></canvas>';
+      }
     });
   }
 
@@ -2603,8 +3437,8 @@
           <h4>Implemented Sensor &amp; Actuator Mapping</h4>
           <div class="aero-pinout-grid">
             <div class="aero-pin-chip"><span>GPIO 4</span><strong>DHT22 (Temp &amp; Humidity)</strong></div>
-            <div class="aero-pin-chip"><span>GPIO 34</span><strong>MQ-135 (Air Quality ADC)</strong></div>
-            <div class="aero-pin-chip"><span>GPIO 35</span><strong>LDR (Light Intensity ADC)</strong></div>
+            <div class="aero-pin-chip"><span>GPIO 34</span><strong>MQ-135 (Gas Sensor ADC)</strong></div>
+            <div class="aero-pin-chip"><span>GPIO 35</span><strong>LDR (Light Sensor ADC)</strong></div>
             <div class="aero-pin-chip"><span>GPIO 32</span><strong>Green Status LED</strong></div>
             <div class="aero-pin-chip"><span>GPIO 33</span><strong>Red Alert LED</strong></div>
             <div class="aero-pin-chip"><span>GPIO 26</span><strong>Piezo Alert Buzzer</strong></div>
@@ -2613,22 +3447,31 @@
       `,
       pathsnap: `
         <div class="drawer-spec-diagram">
-          <div class="drawer-spec-pill">COLLABORATIVE GROUP BUILD</div>
-          <h4>Noisy GPS → HMM / Viterbi Road Matching</h4>
-          <ul>
-            <li>Group machine-learning pipeline snapping noisy GPS traces onto connected road networks using HMM &amp; Viterbi decoding.</li>
-            <li>Evaluated across FastAPI services, a React/Vite evaluator interface, and a two-laptop deployment setup.</li>
-          </ul>
+          <div class="drawer-spec-pill">TWO-LAPTOP DISTRIBUTED PIPELINE · TEAM 2</div>
+          <h4>GPS Observations → Candidate Generation → ML Classifier → HMM / Viterbi</h4>
+          <div class="aero-pinout-grid">
+            <div class="aero-pin-chip"><span>LAPTOP 1 · API</span><strong>FastAPI + Model &amp; Viterbi Bridge</strong></div>
+            <div class="aero-pin-chip"><span>LAPTOP 2 · UI</span><strong>React/Vite Evaluator Interface</strong></div>
+            <div class="aero-pin-chip"><span>NETWORK</span><strong>Cross-Laptop LAN Deployment</strong></div>
+          </div>
+          <figure class="detail-repo-figure">
+            <img src="assets/pathsnap-trip-00000077.png" alt="PathSnap repository evaluation map comparing GPS observations, classifier-only route, and HMM predicted route on Trip 00000077" loading="lazy">
+            <figcaption>Repository evaluation artifact (<code>visualisations/maps/compare_00000077.png</code>): Trip 00000077 comparing raw GPS observations, pointwise classifier segments, and HMM/Viterbi reconstructed route.</figcaption>
+          </figure>
         </div>
       `,
       'student-records': `
         <div class="drawer-spec-diagram">
-          <div class="drawer-spec-pill">C/C++ &amp; SOFTWARE ENGINEERING</div>
-          <h4>Role-Based Record Operations &amp; Specs</h4>
-          <ul>
-            <li>Group software engineering application supporting admin authentication, role-based menu routing, and student record create/view/search workflows.</li>
-            <li>Paired with structured SRS &amp; SADS documentation covering system overview, UX design, open issues, and appendices.</li>
-          </ul>
+          <div class="drawer-spec-pill">LAYERED ARCHITECTURE &amp; DATA STORES · TEAM 11 SADS</div>
+          <h4>User Interface → Application Services &amp; RBAC → Data Management → Persistent Storage</h4>
+          <div class="aero-pinout-grid">
+            <div class="aero-pin-chip"><span>STORE 01</span><strong>Student Records</strong></div>
+            <div class="aero-pin-chip"><span>STORE 02</span><strong>Subject Records</strong></div>
+            <div class="aero-pin-chip"><span>STORE 03</span><strong>Grade Records</strong></div>
+            <div class="aero-pin-chip"><span>STORE 04</span><strong>Attendance Records</strong></div>
+            <div class="aero-pin-chip"><span>STORE 05</span><strong>User Account &amp; RBAC</strong></div>
+            <div class="aero-pin-chip"><span>STORE 06</span><strong>5-Year Audit Logs</strong></div>
+          </div>
         </div>
       `,
       campustrade: `

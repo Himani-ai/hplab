@@ -1310,22 +1310,22 @@
       nominal: {
         temp: { val: '6.4 °C', pct: 28 },
         hum: { val: '58 % RH', pct: 58 },
-        gas: { val: '410 ADC', pct: 24 },
-        light: { val: '135 ADC', pct: 15 },
+        gas: { val: 'Raw ADC: 410', pct: 24 },
+        light: { val: 'Raw ADC: 135', pct: 15 },
         greenText: 'ON',
         redText: 'OFF',
         buzzerText: 'STANDBY',
-        topicText: 'aerofresh/telemetry · nominal'
+        topicText: 'aerofresh/telemetry · normal (demo)'
       },
       alert: {
         temp: { val: '21.6 °C', pct: 80 },
         hum: { val: '87 % RH', pct: 87 },
-        gas: { val: '1860 ADC', pct: 78 },
-        light: { val: '2690 ADC', pct: 84 },
+        gas: { val: 'Raw ADC: 1860', pct: 78 },
+        light: { val: 'Raw ADC: 2690', pct: 84 },
         greenText: 'OFF',
-        redText: 'ACTIVE',
-        buzzerText: 'PULSING',
-        topicText: 'aerofresh/telemetry · alert'
+        redText: 'SIMULATED',
+        buzzerText: 'SIMULATED',
+        topicText: 'aerofresh/telemetry · simulated alert (demo)'
       }
     };
 
@@ -1364,8 +1364,8 @@
             <div class="aero-panel-top">
               <span class="aero-demo-disclaimer">ILLUSTRATIVE DEMO · NOT LIVE HARDWARE DATA</span>
               <div class="aero-scenario-switch" role="group" aria-label="Preview illustrative storage condition">
-                <button type="button" class="aero-scenario-btn is-active" data-aero-scenario="nominal" aria-pressed="true">Nominal Storage</button>
-                <button type="button" class="aero-scenario-btn" data-aero-scenario="alert" aria-pressed="false">Threshold Alert</button>
+                <button type="button" class="aero-scenario-btn is-active" data-aero-scenario="nominal" aria-pressed="true">Normal Conditions</button>
+                <button type="button" class="aero-scenario-btn" data-aero-scenario="alert" aria-pressed="false">Simulated Alert</button>
               </div>
             </div>
 
@@ -1390,19 +1390,19 @@
 
               <button type="button" class="aero-channel-card" data-aero-channel="mq135">
                 <div class="channel-meta">
-                  <span class="channel-name">Air Quality</span>
+                  <span class="channel-name">Gas Sensor</span>
                   <span class="channel-pin">MQ-135 · GPIO 34</span>
                 </div>
-                <strong class="channel-val" id="aero-val-gas">410 ADC</strong>
+                <strong class="channel-val" id="aero-val-gas">Raw ADC: 410</strong>
                 <div class="channel-bar"><span id="aero-bar-gas" style="width: 24%"></span></div>
               </button>
 
               <button type="button" class="aero-channel-card" data-aero-channel="ldr">
                 <div class="channel-meta">
-                  <span class="channel-name">Light Intensity</span>
+                  <span class="channel-name">Light Sensor</span>
                   <span class="channel-pin">LDR · GPIO 35</span>
                 </div>
-                <strong class="channel-val" id="aero-val-light">135 ADC</strong>
+                <strong class="channel-val" id="aero-val-light">Raw ADC: 135</strong>
                 <div class="channel-bar"><span id="aero-bar-light" style="width: 15%"></span></div>
               </button>
             </div>
@@ -1435,7 +1435,7 @@
 
             <div class="aero-mqtt-footer">
               <span class="mqtt-pulse-dot" aria-hidden="true"></span>
-              <code id="aero-mqtt-topic">aerofresh/telemetry · nominal</code>
+              <code id="aero-mqtt-topic">aerofresh/telemetry · normal (demo)</code>
             </div>
           </aside>
         </div>
@@ -1571,13 +1571,17 @@
         scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(37, w / h, 0.1, 100);
 
-        scene.add(new THREE.AmbientLight(0x94a3b8, 0.95));
-        const keyLight = new THREE.DirectionalLight(0xd1fae5, 1.95);
+        scene.add(new THREE.AmbientLight(0xa3b5c9, 1.25));
+        const keyLight = new THREE.DirectionalLight(0xd1fae5, 2.3);
         keyLight.position.set(3.5, 6.0, 4.5);
         scene.add(keyLight);
-        const warmRim = new THREE.DirectionalLight(0xfbbf24, 0.9);
+        const warmRim = new THREE.DirectionalLight(0xfbbf24, 1.05);
         warmRim.position.set(-4.5, 2.5, -3.5);
         scene.add(warmRim);
+        // Soft low front fill to lift component faces against the dark board
+        const frontFill = new THREE.DirectionalLight(0x99f6e4, 0.8);
+        frontFill.position.set(0, 2.2, 6.5);
+        scene.add(frontFill);
 
         const statusPointLight = new THREE.PointLight(0x22c55e, 1.35, 3.2);
         statusPointLight.position.set(1.25, 0.65, 0.72);
@@ -1646,13 +1650,13 @@
 
         const espPcb = new THREE.Mesh(
           new THREE.BoxGeometry(1.32, 0.08, 0.76),
-          new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.42, metalness: 0.38 })
+          new THREE.MeshStandardMaterial({ color: 0x1b2638, roughness: 0.42, metalness: 0.3 })
         );
         espGroup.add(espPcb);
 
         const wroomShield = new THREE.Mesh(
           new THREE.BoxGeometry(0.62, 0.11, 0.52),
-          new THREE.MeshStandardMaterial({ color: 0xdbe4f0, roughness: 0.22, metalness: 0.88 })
+          new THREE.MeshStandardMaterial({ color: 0xdbe4f0, roughness: 0.3, metalness: 0.6 })
         );
         wroomShield.position.set(0.12, 0.08, 0);
         espGroup.add(wroomShield);
@@ -1691,7 +1695,7 @@
 
         const dhtBody = new THREE.Mesh(
           new THREE.BoxGeometry(0.46, 0.36, 0.34),
-          new THREE.MeshStandardMaterial({ map: dhtTex, roughness: 0.48, metalness: 0.08 })
+          new THREE.MeshStandardMaterial({ map: dhtTex, roughness: 0.48, metalness: 0.08, emissive: 0x2a3a44, emissiveIntensity: 0.35 })
         );
         dhtBody.position.y = 0.22;
         dhtGroup.add(dhtBody);
@@ -1720,7 +1724,7 @@
 
         const mqCylinder = new THREE.Mesh(
           new THREE.CylinderGeometry(0.19, 0.19, 0.3, 28),
-          new THREE.MeshStandardMaterial({ map: mqTex, roughness: 0.32, metalness: 0.78 })
+          new THREE.MeshStandardMaterial({ map: mqTex, roughness: 0.38, metalness: 0.55 })
         );
         mqCylinder.position.y = 0.2;
         mqGroup.add(mqCylinder);
@@ -1809,7 +1813,7 @@
 
         const buzzerMesh = new THREE.Mesh(
           new THREE.CylinderGeometry(0.13, 0.13, 0.18, 24),
-          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.45 })
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.38, metalness: 0.35 })
         );
         buzzerMesh.position.set(0.19, 0.13, 0.06);
         alertGroup.add(buzzerMesh);
